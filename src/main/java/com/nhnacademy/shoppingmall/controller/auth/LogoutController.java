@@ -18,7 +18,7 @@ public class LogoutController implements BaseController {
 
         if(session != null){
             session.invalidate();
-            log.info("로그아웃하여 세션이 파기되었습니다.");
+            log.info("로그아웃 성공");
         }
 
         return "redirect:/index.do";

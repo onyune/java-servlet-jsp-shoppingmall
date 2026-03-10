@@ -33,7 +33,7 @@ public class LoginPostController implements BaseController {
 
                 session.setMaxInactiveInterval(60 * 60);
                 session.setAttribute("user", user);
-                log.info("로그인 성공! 아아디: {}, 세션 유지시간 : {}초", userId, session.getMaxInactiveInterval());
+                log.info("로그인 성공 아아디: {}, 세션 유지시간 : {}초", userId, session.getMaxInactiveInterval());
 
                 return "redirect:/index.do";
             }

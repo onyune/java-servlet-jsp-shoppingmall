@@ -23,9 +23,9 @@ public class DbUtils {
         }
 
         //todo#1-1 {ip},{database},{username},{password} 설정
-        basicDataSource.setUrl("jdbc:mySql://s4.java21.net:13306/nhn_academy_33");
-        basicDataSource.setUsername("nhn_academy_33");
-        basicDataSource.setPassword("V@B8Rz-hZdINAwjO");
+        basicDataSource.setUrl("jdbc:mySql://s4.java21.net:13306/nhn_academy_39");
+        basicDataSource.setUsername("nhn_academy_39");
+        basicDataSource.setPassword("6]fBj1QmPlpH2c");
 
         //todo#1-2 initialSize, maxTotal, maxIdle, minIdle 은 모두 5로 설정합니다.
         basicDataSource.setInitialSize(5);
