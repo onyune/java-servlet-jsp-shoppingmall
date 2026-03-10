@@ -29,4 +29,14 @@ public class User {
     private int userPoint;
     private LocalDateTime createdAt;
     private LocalDateTime latestLoginAt;
+
+    public User(String userId, String userName, String userPassword, String userBirth) {
+        this.userId = userId;
+        this.userName = userName;
+        this.userPassword = userPassword;
+        this.userBirth = userBirth;
+        this.userAuth=Auth.ROLE_USER;
+        this.userPoint=1000000;
+        this.createdAt=LocalDateTime.now();
+    }
 }

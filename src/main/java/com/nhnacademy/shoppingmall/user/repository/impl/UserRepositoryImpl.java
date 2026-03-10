@@ -19,7 +19,7 @@ public class UserRepositoryImpl implements UserRepository {
           해당 코드는 SQL Injection이 발생합니다. SQL Injection이 발생하지 않도록 수정하세요.
          */
         Connection connection = DbConnectionThreadLocal.getConnection();
-        String sql ="select user_id, user_name, user_password, user_birth, user_auth, user_point, created_at, latest_login_at from user where user_id=? and user_password =?";
+        String sql ="select user_id, user_name, user_password, user_birth, user_auth, user_point, created_at, latest_login_at from users where user_id=? and user_password =?";
 
         log.debug("sql:{}",sql);
         ResultSet rs = null;
@@ -52,7 +52,7 @@ public class UserRepositoryImpl implements UserRepository {
     public Optional<User> findById(String userId) {
         //todo#3-2 회원조회
         Connection connection = DbConnectionThreadLocal.getConnection();
-        String sql = "select * from user where user_id=?";
+        String sql = "select * from users where user_id=?";
 
         ResultSet rs = null;
         try(PreparedStatement psmt = connection.prepareStatement(sql);
@@ -83,7 +83,7 @@ public class UserRepositoryImpl implements UserRepository {
     public int save(User user) {
         //todo#3-3 회원등록, executeUpdate()을 반환합니다.
         Connection connection = DbConnectionThreadLocal.getConnection();
-        String sql = "insert into user(user_id, user_name, user_password, user_birth, user_auth,user_point, created_at, latest_login_at) values(?,?,?,?,?,?,?,?)";
+        String sql = "insert into users(user_id, user_name, user_password, user_birth, user_auth,user_point, created_at, latest_login_at) values(?,?,?,?,?,?,?,?)";
 
         try(PreparedStatement psmt = connection.prepareStatement(sql);
             ){
@@ -107,7 +107,7 @@ public class UserRepositoryImpl implements UserRepository {
     public int deleteByUserId(String userId) {
         //todo#3-4 회원삭제, executeUpdate()을 반환합니다.
         Connection connection = DbConnectionThreadLocal.getConnection();
-        String sql = "delete from user where user_id=?";
+        String sql = "delete from users where user_id=?";
 
         try(PreparedStatement psmt = connection.prepareStatement(sql);
             ){
@@ -125,7 +125,7 @@ public class UserRepositoryImpl implements UserRepository {
     public int update(User user) {
         //todo#3-5 회원수정, executeUpdate()을 반환합니다.
         Connection connection = DbConnectionThreadLocal.getConnection();
-        String sql = "update user set user_name=?, user_password=?, user_birth=?, user_auth=?, user_point=?, created_at=?, latest_login_at=? where user_id=?";
+        String sql = "update users set user_name=?, user_password=?, user_birth=?, user_auth=?, user_point=?, created_at=?, latest_login_at=? where user_id=?";
 
         try(PreparedStatement psmt = connection.prepareStatement(sql);
             ){
@@ -148,7 +148,7 @@ public class UserRepositoryImpl implements UserRepository {
     public int updateLatestLoginAtByUserId(String userId, LocalDateTime latestLoginAt) {
         //todo#3-6, 마지막 로그인 시간 업데이트, executeUpdate()을 반환합니다.
         Connection connection = DbConnectionThreadLocal.getConnection();
-        String sql = "update user set latest_login_at=? where user_id=?";
+        String sql = "update users set latest_login_at=? where user_id=?";
         try(PreparedStatement psmt = connection.prepareStatement(sql);
             ){
             psmt.setObject(1, latestLoginAt);
@@ -165,7 +165,7 @@ public class UserRepositoryImpl implements UserRepository {
     public int countByUserId(String userId) {
         //todo#3-7 userId와 일치하는 회원의 count를 반환합니다.
         Connection connection = DbConnectionThreadLocal.getConnection();
-        String sql = "select count(*) from user where user_id=?";
+        String sql = "select count(*) from users where user_id=?";
         ResultSet rs = null;
         try(PreparedStatement psmt = connection.prepareStatement(sql);
             ){
