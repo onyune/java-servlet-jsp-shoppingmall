@@ -167,9 +167,6 @@ CREATE TABLE `users` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='회원';
 ```
 
-> 전체 DDL 스크립트: `/submit/erd/script.sql`
-> ERD 이미지: `/submit/erd/`
-
 ---
 
 ## 🚀 실행 방법 (How to Run)
@@ -196,19 +193,18 @@ http://localhost:8080/index.do
 
 ### 기본 계정 *(애플리케이션 시작 시 자동 생성)*
 
-| 구분 | 아이디 | 비밀번호 | 초기 포인트 |
-|------|--------|----------|-------------|
-| 관리자 | `admin` | `12345` | 1,000,000 |
-| 일반 회원 | `user` | `12345` | 1,000,000 |
+    | 구분 | 아이디 | 비밀번호 | 초기 포인트 |
+    |---|---|---|---|
+    | 관리자 | `admin` | `12345` | 1,000,000 |
+    | 일반 회원 | `user` | `12345` | 1,000,000 |
 
 ### Connection Pool 설정 (DBCP2)
 
-| 설정 | 값 |
-|------|----|
-| initialSize | 5 |
-| maxTotal | 5 |
-| maxIdle | 5 |
-| minIdle | 5 |
+    | 설정 | 값 |
+    | initialSize | 5 |
+    | maxTotal | 5 |
+    | maxIdle | 5 |
+    | minIdle | 5 |
 
 ---
 
@@ -273,15 +269,6 @@ git push origin feature/JBGW04-001
 
 ## 🧪 테스트 (Test)
 
-### 제공된 테스트 *(반드시 통과)*
-
-| 테스트 클래스 | 대상 |
-|---------------|------|
-| `DbUtilsTest` | Connection Pool |
-| `UserRepositoryImplTest` | UserRepository |
-| `UserServiceImplTest` | UserService |
-| `ControllerFactoryTest` | ControllerFactory |
-| `ViewResolverTest` | ViewResolver |
 
 ### 직접 작성하는 테스트
 
