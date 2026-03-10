@@ -28,7 +28,7 @@ CREATE TABLE Point_Histories (
                                  point_type VARCHAR(10) NULL COMMENT '내역 유형',
                                  created_at DATETIME NULL COMMENT '발생 일시',
                                  user_id VARCHAR(50) NOT NULL COMMENT '아이디',
-                                 order_id INT NOT NULL COMMENT '주문 번호'
+                                 order_id INT NULL COMMENT '주문 번호'
 );
 
 DROP TABLE IF EXISTS Users;

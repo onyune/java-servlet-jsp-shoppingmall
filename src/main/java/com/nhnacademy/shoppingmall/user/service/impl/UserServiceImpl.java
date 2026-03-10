@@ -55,9 +55,25 @@ public class UserServiceImpl implements UserService {
         //todo#4-5 로그인 구현, userId, userPassword로 일치하는 회원 조회
         User user = userRepository.findByUserIdAndUserPassword(userId, userPassword)
                 .orElseThrow(() -> new UserNotFoundException("아이디 또는 비밀번호가 일치하지 않습니다."));
+        LocalDateTime now = LocalDateTime.now();
 
+        boolean isFirstLoginToday = false;
+
+        if(user.getLatestLoginAt() == null){
+            isFirstLoginToday=true;
+        }else{
+            if(!user.getLatestLoginAt().toLocalDate().isEqual(now.toLocalDate())){
+                isFirstLoginToday=true;
+            }
+        }
+
+        if(isFirstLoginToday){
+            user.setUserPoint(user.getUserPoint()+10000);
+            userRepository.update(user);
+            //TODO#1000: 포인트 적립 기록도 해야함 pointHistoryRepository.save();
+        }
         userRepository.updateLatestLoginAtByUserId(user.getUserId(), LocalDateTime.now());
-
+        user.setLatestLoginAt(now);
         return user;
     }
 
