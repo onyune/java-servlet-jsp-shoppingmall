@@ -51,6 +51,7 @@ public class ControllerFactory {
                         for(String path : paths){
                             String key = method + "-" + path;
                             beanMap.put(key, instance);
+                            log.info("컨트롤러 등록됨 - Key: [{}] -> Class: {}", key, clazz.getSimpleName());
                         }
                     }
                 }
