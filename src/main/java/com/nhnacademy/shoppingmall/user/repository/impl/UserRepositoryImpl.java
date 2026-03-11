@@ -125,18 +125,14 @@ public class UserRepositoryImpl implements UserRepository {
     public int update(User user) {
         //todo#3-5 회원수정, executeUpdate()을 반환합니다.
         Connection connection = DbConnectionThreadLocal.getConnection();
-        String sql = "update Users set user_name=?, user_password=?, user_birth=?, user_auth=?, user_point=?, created_at=?, latest_login_at=? where user_id=?";
+        String sql = "update Users set user_name=?, user_password=?, user_birth=? where user_id=?";
 
         try(PreparedStatement psmt = connection.prepareStatement(sql);
             ){
             psmt.setString(1, user.getUserName());
             psmt.setString(2, user.getUserPassword());
             psmt.setString(3, user.getUserBirth());
-            psmt.setString(4, user.getUserAuth().toString());
-            psmt.setInt(5, user.getUserPoint());
-            psmt.setObject(6, user.getCreatedAt());
-            psmt.setObject(7, user.getLatestLoginAt());
-            psmt.setString(8, user.getUserId());
+            psmt.setString(4, user.getUserId());
             return psmt.executeUpdate();
         } catch (SQLException e) {
             throw new RuntimeException(e);
