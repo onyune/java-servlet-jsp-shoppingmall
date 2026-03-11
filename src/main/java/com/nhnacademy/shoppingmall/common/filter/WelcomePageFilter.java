@@ -18,7 +18,12 @@ public class WelcomePageFilter extends HttpFilter {
     @Override
     protected void doFilter(HttpServletRequest req, HttpServletResponse res, FilterChain chain) throws IOException, ServletException {
         //todo#9 /요청이 오면 welcome page인 index.do redirect 합니다.
-        if(req.getRequestURI().equals("/")){
+        String requestUri = req.getRequestURI();
+        if (requestUri.startsWith("/resources/") || requestUri.equals("/favicon.ico")) {
+            chain.doFilter(req, res);
+            return;
+        }
+        if(requestUri.equals("/")){
             res.sendRedirect("/index.do");
             return;
         }
