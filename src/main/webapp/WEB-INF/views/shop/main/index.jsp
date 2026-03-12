@@ -1,6 +1,21 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 
+<c:if test="${not empty recentProducts}">
+    <h5>최근 본 상품</h5>
+    <div class="row row-cols-5">
+        <c:forEach var="product" items="${recentProducts}">
+            <div class="col">
+                <a href="/product/detail.do?productId=${product.productId}">
+                    <img src="${product.productImage}" width="100%" alt="${product.productName}">
+                    <p>${product.productName}</p>
+                    <p>${product.productPrice}원</p>
+                </a>
+            </div>
+        </c:forEach>
+    </div>
+</c:if>
+
 <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-3">
     <c:forEach var="product" items="${productList}">
         <div class="col">

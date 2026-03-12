@@ -44,7 +44,7 @@ public class AdminProductUpdateActionController implements BaseController {
 
                 String uploadPath = req.getServletContext().getRealPath("/resources/upload/products");
                 File uploadDir = new File(uploadPath);
-                if(!uploadDir.exists()) uploadDir.mkdirs();
+                if(!uploadDir.exists()) uploadDir.mkdir();
 
                 filePart.write(uploadPath + File.separator + newFileName);
 
