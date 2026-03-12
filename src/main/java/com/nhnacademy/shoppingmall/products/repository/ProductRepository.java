@@ -6,9 +6,10 @@ import java.util.List;
 import java.util.Optional;
 
 public interface ProductRepository {
-    List<Product> findAll();
+    List<Product> findAll(int page, int pageSize);
     int save(Product product);
     Optional<Product> findById(int productId);
     int update(Product product);
     int deleteByProductId(int productId);
+    int count();
 }

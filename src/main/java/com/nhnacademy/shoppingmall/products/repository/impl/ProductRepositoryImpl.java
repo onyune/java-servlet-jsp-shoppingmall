@@ -12,31 +12,35 @@ import java.util.Optional;
 public class ProductRepositoryImpl implements ProductRepository {
 
     @Override
-    public List<Product> findAll() {
+    public List<Product> findAll(int offset, int pageSize) {
         Connection connection = DbConnectionThreadLocal.getConnection();
         String sql = "select p.products_id, p.product_name, p.product_price, p.product_stock, p.product_image, pc.category_id " +
                 "from Products p " +
                 "left join products_category pc on p.products_id = pc.products_id " +
-                "order by p.products_id DESC";
+                "order by p.products_id DESC "
+                + "LIMIT ? OFFSET ?";
 
         List<Product> productList = new ArrayList<>();
 
         try(PreparedStatement psmt = connection.prepareStatement(sql);
         ){
-            ResultSet rs = psmt.executeQuery();
+            psmt.setInt(1, pageSize);
+            psmt.setInt(2, offset);
 
-            while(rs.next()){
-                Product product = new Product(
-                        rs.getInt("products_id"),
-                        rs.getString("product_name"),
-                        rs.getInt("product_price"),
-                        rs.getInt("product_stock"),
-                        rs.getString("product_image"),
-                        rs.getInt("category_id")
-                );
-                productList.add(product);
+            try(ResultSet rs = psmt.executeQuery();){
+                while(rs.next()){
+                    Product product = new Product(
+                            rs.getInt("products_id"),
+                            rs.getString("product_name"),
+                            rs.getInt("product_price"),
+                            rs.getInt("product_stock"),
+                            rs.getString("product_image"),
+                            rs.getInt("category_id")
+                    );
+                    productList.add(product);
+                }
+                return productList;
             }
-            return productList;
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }
@@ -154,5 +158,23 @@ public class ProductRepositoryImpl implements ProductRepository {
             throw new RuntimeException(e);
         }
 
+    }
+
+
+    @Override
+    public int count() {
+        Connection connection = DbConnectionThreadLocal.getConnection();
+        String sql = "select count(*) from Products";
+        try(PreparedStatement psmt = connection.prepareStatement(sql)){
+            try(ResultSet rs = psmt.executeQuery()){
+                if(rs.next()){
+                    return rs.getInt(1);
+                }
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+
+        return 0;
     }
 }

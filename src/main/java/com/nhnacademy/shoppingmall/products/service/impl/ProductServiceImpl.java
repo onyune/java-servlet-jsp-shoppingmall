@@ -1,10 +1,10 @@
 package com.nhnacademy.shoppingmall.products.service.impl;
 
+import com.nhnacademy.shoppingmall.common.page.Page;
 import com.nhnacademy.shoppingmall.products.domain.Product;
 import com.nhnacademy.shoppingmall.products.exception.ProductNotFoundException;
 import com.nhnacademy.shoppingmall.products.repository.ProductRepository;
 import com.nhnacademy.shoppingmall.products.service.ProductService;
-
 import java.util.List;
 
 public class ProductServiceImpl implements ProductService {
@@ -15,8 +15,11 @@ public class ProductServiceImpl implements ProductService {
     }
 
     @Override
-    public List<Product> getAllProducts() {
-        return productRepository.findAll();
+    public Page<Product> getAllProducts(int page, int pageSize) {
+        int offset = (page - 1) * pageSize;
+        List<Product> products =  productRepository.findAll(offset, pageSize);
+        int totalCount = productRepository.count();
+        return new Page<>(products, totalCount);
     }
 
     @Override
