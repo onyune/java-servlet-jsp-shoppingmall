@@ -1,11 +1,10 @@
 package com.nhnacademy.shoppingmall.products.service;
 
+import com.nhnacademy.shoppingmall.common.page.Page;
 import com.nhnacademy.shoppingmall.products.domain.Product;
 
-import java.util.List;
-
 public interface ProductService {
-    List<Product> getAllProducts();
+    Page<Product> getAllProducts(int page, int pageSize);
     void createProduct(Product product);
 
     Product getProduct(int productId);
