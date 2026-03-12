@@ -1,8 +1,6 @@
 package com.nhnacademy.shoppingmall.user.domain;
 
 import java.time.LocalDateTime;
-import java.util.Objects;
-import lombok.AllArgsConstructor;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
@@ -36,7 +34,7 @@ public class User {
         this.userPassword = userPassword;
         this.userBirth = userBirth;
         this.userAuth=Auth.ROLE_USER;
-        this.userPoint=1000000;
+        this.userPoint=0;
         this.createdAt=LocalDateTime.now();
     }
 

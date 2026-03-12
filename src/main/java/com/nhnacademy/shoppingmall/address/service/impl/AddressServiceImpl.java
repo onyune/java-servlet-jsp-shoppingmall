@@ -1,10 +1,9 @@
-package com.nhnacademy.shoppingmall.user.service.impl;
+package com.nhnacademy.shoppingmall.address.service.impl;
 
-import com.nhnacademy.shoppingmall.user.domain.Address;
+import com.nhnacademy.shoppingmall.address.domain.Address;
 import com.nhnacademy.shoppingmall.user.exception.UserNotFoundException;
-import com.nhnacademy.shoppingmall.user.repository.AddressRepository;
-import com.nhnacademy.shoppingmall.user.repository.impl.AddressRepositoryImpl;
-import com.nhnacademy.shoppingmall.user.service.AddressService;
+import com.nhnacademy.shoppingmall.address.repository.AddressRepository;
+import com.nhnacademy.shoppingmall.address.service.AddressService;
 import java.util.List;
 import java.util.Optional;
 

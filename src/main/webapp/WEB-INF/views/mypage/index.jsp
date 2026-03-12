@@ -10,7 +10,7 @@
   </div>
 
   <div class="col-md-9">
-    <h4 class="mb-4 fw-bold">안녕하세요, ${sessionScope.user.userName}님!</h4>
+    <h4 class="mb-4 fw-bold">안녕하세요, ${user.userName}님!</h4>
 
     <div class="row g-3">
       <div class="col-sm-6">
@@ -18,7 +18,7 @@
           <div class="card-body">
             <h6 class="card-title text-muted">보유 포인트</h6>
             <p class="card-text fs-4 fw-bold text-warning">
-              <fmt:formatNumber value="${sessionScope.user.userPoint}" pattern="#,###"/>P
+              <fmt:formatNumber value="${user.userPoint}" pattern="#,###"/>P
             </p>
           </div>
         </div>

@@ -1,6 +1,6 @@
-package com.nhnacademy.shoppingmall.user.repository;
+package com.nhnacademy.shoppingmall.address.repository;
 
-import com.nhnacademy.shoppingmall.user.domain.Address;
+import com.nhnacademy.shoppingmall.address.domain.Address;
 import java.util.List;
 import java.util.Optional;
 

@@ -25,6 +25,7 @@ public class ApplicationListener implements ServletContextListener {
         try{
             if(userService.getUser("admin") == null){
                 User admin = new User("admin", "관리자", "12345", "20020428", User.Auth.ROLE_ADMIN, 1_000_000, LocalDateTime.now(), null);
+
                 userService.saveUser(admin);
                 log.info("admin 계정이 성공적으로 등록되었습니다.");
             }

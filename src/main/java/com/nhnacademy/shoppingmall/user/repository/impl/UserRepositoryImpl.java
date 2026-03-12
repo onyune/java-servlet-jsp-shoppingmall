@@ -3,12 +3,16 @@ package com.nhnacademy.shoppingmall.user.repository.impl;
 import com.nhnacademy.shoppingmall.common.mvc.transaction.DbConnectionThreadLocal;
 import com.nhnacademy.shoppingmall.user.domain.User;
 import com.nhnacademy.shoppingmall.user.repository.UserRepository;
-import lombok.extern.slf4j.Slf4j;
-
-import java.sql.*;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
+import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
 public class UserRepositoryImpl implements UserRepository {
@@ -77,6 +81,38 @@ public class UserRepositoryImpl implements UserRepository {
             throw new RuntimeException(e);
         }
         return Optional.empty();
+    }
+
+
+    @Override
+    public List<User> findAllSummaryWithPaging(int offset, int pageSize) {
+        Connection connection = DbConnectionThreadLocal.getConnection();
+        String sql = "SELECT user_id, user_name,  user_auth, created_at " +
+                "FROM Users " +
+                "ORDER BY user_auth ASC, created_at DESC " +
+                "LIMIT ? OFFSET ?";
+        List<User> users = new ArrayList<>();
+        try (PreparedStatement psmt = connection.prepareStatement(sql)) {
+            psmt.setInt(1, pageSize);
+            psmt.setInt(2, offset);
+            try (ResultSet rs = psmt.executeQuery()) {
+                while (rs.next()) {
+                    users.add(new User(
+                            rs.getString("user_id"),
+                            rs.getString("user_name"),
+                            null,
+                            null,
+                            User.Auth.valueOf(rs.getString("user_auth")),
+                            0,
+                            Objects.nonNull(rs.getTimestamp("created_at")) ? rs.getTimestamp("created_at").toLocalDateTime() : null,
+                            null
+                    ));
+                }
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+        return users;
     }
 
     @Override
@@ -158,31 +194,77 @@ public class UserRepositoryImpl implements UserRepository {
     }
 
     @Override
+    public int updatePointByUserId(String userId, int point) {
+        Connection connection = DbConnectionThreadLocal.getConnection();
+        if(point<0){
+            throw new IllegalArgumentException("적립 포인트가 음수입니다.");
+        }
+        String sql = "update Users set user_point= user_point + ? where user_id=?";
+        try(PreparedStatement psmt = connection.prepareStatement(sql);
+        ){
+            psmt.setObject(1, point);
+            psmt.setString(2, userId);
+
+            return psmt.executeUpdate();
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    @Override
+    public int usePointByUserId(String userId, int point) {
+
+        Connection connection = DbConnectionThreadLocal.getConnection();
+        if(point<0){
+            throw new IllegalArgumentException("사용 포인트가 음수입니다.");
+        }
+        String sql = "update Users set user_point= user_point - ? where user_id=?";
+        try(PreparedStatement psmt = connection.prepareStatement(sql);
+        ){
+            psmt.setObject(1, point);
+            psmt.setString(2, userId);
+
+            return psmt.executeUpdate();
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    @Override
     public int countByUserId(String userId) {
         //todo#3-7 userId와 일치하는 회원의 count를 반환합니다.
         Connection connection = DbConnectionThreadLocal.getConnection();
         String sql = "select count(*) from Users where user_id=?";
-        ResultSet rs = null;
+
         try(PreparedStatement psmt = connection.prepareStatement(sql);
             ){
             psmt.setString(1, userId);
-            rs = psmt.executeQuery();
 
-            if(rs.next()){
-                return rs.getInt(1);
+            try(ResultSet rs = psmt.executeQuery()){
+                if(rs.next()){
+                    return rs.getInt(1);
+                }
             }
-
         } catch (SQLException e) {
             throw new RuntimeException(e);
-        }finally {
-            try{
-                rs.close();
-            } catch (SQLException e) {
-                throw new RuntimeException(e);
-            }
+        }
+        return 0;
+    }
+
+    @Override
+    public int count() {
+        Connection connection = DbConnectionThreadLocal.getConnection();
+        String sql = "select count(*) from Users";
+        try(PreparedStatement psmt = connection.prepareStatement(sql)){
+           try(ResultSet rs = psmt.executeQuery()){
+               if(rs.next()){
+                   return rs.getInt(1);
+               }
+           }
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
         }
 
         return 0;
     }
-
 }
