@@ -27,9 +27,15 @@
       </div>
 
       <div class="d-grid gap-2 mt-5">
-        <button class="btn btn-dark btn-lg" type="button" onclick="alert('장바구니 기능은 준비 중입니다!')">
+        <form action="/cart/add.do" method="post" class="d-flex w-100">
+        <input type="hidden" name="productId" value="${product.productId}">
+
+        <input type="number" name="quantity" value="1" min="1" max="${product.productStock}" class="form-control me-2" style="width: 80px;" title="수량">
+        <button type="submit" class="btn btn-dark btn-lg flex-grow-1">
           🛒 장바구니 담기
         </button>
+        </form>
+
 
         <div class="d-flex justify-content-between mt-2">
           <a href="${pageContext.request.contextPath}/index.do" class="btn btn-outline-secondary btn-lg w-100 me-1">
@@ -46,8 +52,16 @@
               🗑️ 삭제하기
             </button>
           </form>
+
         </div>
       </div>
     </div>
   </div>
 </div>
+
+<script>
+  const urlParams = new URLSearchParams(window.location.search);
+  if (urlParams.get('error') === 'duplicate_cart') {
+    alert('🛒 이미 장바구니에 담긴 상품입니다!\n장바구니에서 수량을 변경해 주세요.');
+  }
+</script>

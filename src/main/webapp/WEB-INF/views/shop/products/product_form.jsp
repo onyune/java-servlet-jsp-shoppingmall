@@ -35,12 +35,16 @@
       <input type="number" name="productStock" value="${product.productStock}" min="0" required>
     </div>
     <div>
-      <label>카테고리:</label>
-      <select name="categoryId" required>
-        <option value="1" ${product.categoryId == 1 ? 'selected' : ''}>카페</option>
-        <option value="2" ${product.categoryId == 2 ? 'selected' : ''}>전자기기</option>
-        <option value="3" ${product.categoryId == 3 ? 'selected' : ''}>의류</option>
-      </select>
+      <div class="mb-3">
+        <label for="categoryId" class="form-label">카테고리 선택</label>
+        <select class="form-select" id="categoryId" name="categoryId" required>
+          <option value="" selected disabled>어떤 카테고리에 넣으실까요 ?</option>
+
+          <c:forEach var="cat" items="${categories}">
+            <option value="${cat.categoryId}">${cat.categoryName}</option>
+          </c:forEach>
+        </select>
+      </div>
     </div>
     <div>
       <label>상품 이미지:</label>
