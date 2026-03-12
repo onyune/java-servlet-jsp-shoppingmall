@@ -30,7 +30,7 @@ CREATE TABLE Products (
                           product_name VARCHAR(50) NULL,
                           product_price INT NULL,
                           product_stock INT NULL,
-                          product_image VARCHAR(100) NULL,
+                          product_image MEDIUMTEXT NULL,
                           CONSTRAINT PK_PRODUCTS PRIMARY KEY (products_id)
 );
 

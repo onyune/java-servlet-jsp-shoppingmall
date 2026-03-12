@@ -38,7 +38,7 @@ public class IndexController implements BaseController {
         List<Integer> recentIds = RecentProductCookieManager.getRecentProductIds(req);
         if (!recentIds.isEmpty()) {
             List<Product> recentProducts = recentIds.stream()
-                    .map(productService::getProduct)
+                    .map(productService::findProduct)
                     .filter(Objects::nonNull)
                     .toList();
             req.setAttribute("recentProducts", recentProducts);

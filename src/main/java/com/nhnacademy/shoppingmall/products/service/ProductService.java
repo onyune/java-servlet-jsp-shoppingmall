@@ -8,6 +8,7 @@ public interface ProductService {
     void createProduct(Product product);
 
     Product getProduct(int productId);
+    Product findProduct(int productId);
 
     void updateProduct(Product product);
 
