@@ -2,6 +2,7 @@ package com.nhnacademy.shoppingmall.common.mvc.controller;
 
 import com.nhnacademy.shoppingmall.common.mvc.annotation.RequestMapping;
 import com.nhnacademy.shoppingmall.common.mvc.exception.ControllerNotFoundException;
+import com.nhnacademy.shoppingmall.controller.TransactionProxy;
 import lombok.extern.slf4j.Slf4j;
 
 import jakarta.servlet.ServletContext;
@@ -48,10 +49,14 @@ public class ControllerFactory {
 
                         Object instance = clazz.getDeclaredConstructor().newInstance();
 
+                    
+
                         for(String path : paths){
                             String key = method + "-" + path;
+                   
                             beanMap.put(key, instance);
                             log.info("컨트롤러 등록됨 - Key: [{}] -> Class: {}", key, clazz.getSimpleName());
+
                         }
                     }
                 }
