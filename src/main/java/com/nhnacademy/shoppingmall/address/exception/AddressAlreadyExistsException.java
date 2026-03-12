@@ -1,4 +1,4 @@
-package com.nhnacademy.shoppingmall.user.exception;
+package com.nhnacademy.shoppingmall.address.exception;
 
 public class AddressAlreadyExistsException extends RuntimeException {
     public AddressAlreadyExistsException(int addressId) {

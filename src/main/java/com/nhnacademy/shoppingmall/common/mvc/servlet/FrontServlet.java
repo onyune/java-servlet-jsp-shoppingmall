@@ -1,23 +1,20 @@
 package com.nhnacademy.shoppingmall.common.mvc.servlet;
 
+import com.nhnacademy.shoppingmall.common.mvc.controller.BaseController;
+import com.nhnacademy.shoppingmall.common.mvc.controller.ControllerFactory;
 import com.nhnacademy.shoppingmall.common.mvc.exception.ControllerNotFoundException;
 import com.nhnacademy.shoppingmall.common.mvc.exception.PageNotFoundException;
 import com.nhnacademy.shoppingmall.common.mvc.transaction.DbConnectionThreadLocal;
 import com.nhnacademy.shoppingmall.common.mvc.view.ViewResolver;
-import com.nhnacademy.shoppingmall.common.mvc.controller.BaseController;
-import com.nhnacademy.shoppingmall.common.mvc.controller.ControllerFactory;
-
-import jakarta.servlet.ServletContext;
-import lombok.extern.slf4j.Slf4j;
 import jakarta.servlet.RequestDispatcher;
+import jakarta.servlet.ServletContext;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-
 import java.io.IOException;
-import java.sql.Connection;
+import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
 @WebServlet(name = "frontServlet", urlPatterns = {"*.do"})
@@ -43,7 +40,7 @@ public class FrontServlet extends HttpServlet {
             DbConnectionThreadLocal.initialize();
 
             BaseController baseController = (BaseController) controllerFactory.getController(req);
-            String viewName = baseController.execute(req, resp);
+            String viewName =baseController.execute(req, resp);
 
             if (viewResolver.isRedirect(viewName)) {
                 String redirectUrl = viewResolver.getRedirectUrl(viewName);

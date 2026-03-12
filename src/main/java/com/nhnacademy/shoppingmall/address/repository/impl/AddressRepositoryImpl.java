@@ -1,8 +1,8 @@
-package com.nhnacademy.shoppingmall.user.repository.impl;
+package com.nhnacademy.shoppingmall.address.repository.impl;
 
 import com.nhnacademy.shoppingmall.common.mvc.transaction.DbConnectionThreadLocal;
-import com.nhnacademy.shoppingmall.user.domain.Address;
-import com.nhnacademy.shoppingmall.user.repository.AddressRepository;
+import com.nhnacademy.shoppingmall.address.domain.Address;
+import com.nhnacademy.shoppingmall.address.repository.AddressRepository;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;

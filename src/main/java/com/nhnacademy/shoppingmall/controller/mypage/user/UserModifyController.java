@@ -45,6 +45,7 @@ public class UserModifyController implements BaseController {
             userService.updateUser(newUser);
             User updateUser = userService.getUser(newUser.getUserId());
             req.getSession(false).setAttribute("user", updateUser);
+
         } catch (Exception e) {
             log.error("유저 정보를 업데이트 하는데 실패했습니다.", e);
             DbConnectionThreadLocal.setSqlError(true);

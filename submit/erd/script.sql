@@ -15,18 +15,18 @@ CREATE TABLE Users (
                        user_auth VARCHAR(10) NOT NULL DEFAULT 'ROLE_USER',
                        created_at DATETIME NOT NULL,
                        latest_login_at DATETIME NULL,
-                       user_point INT NOT NULL DEFAULT 1000000,
+                       user_point INT NOT NULL,
                        CONSTRAINT PK_USERS PRIMARY KEY (user_id)
 );
 
 CREATE TABLE Categories (
-                            category_id INT NOT NULL,
+                            category_id INT NOT NULL AUTO_INCREMENT,
                             category_name VARCHAR(50) NULL,
                             CONSTRAINT PK_CATEGORIES PRIMARY KEY (category_id)
 );
 
 CREATE TABLE Products (
-                          products_id INT NOT NULL,
+                          products_id INT NOT NULL AUTO_INCREMENT,
                           product_name VARCHAR(50) NULL,
                           product_price INT NULL,
                           product_stock INT NULL,
@@ -51,7 +51,7 @@ CREATE TABLE products_category (
 );
 
 CREATE TABLE Orders (
-                        order_id INT NOT NULL,
+                        order_id INT NOT NULL AUTO_INCREMENT,
                         order_date DATETIME NULL,
                         total_amount INT NULL,
                         used_point INT NULL,
@@ -63,18 +63,19 @@ CREATE TABLE Orders (
 );
 
 CREATE TABLE Point_Histories (
-                                 point_id INT NOT NULL,
+                                 point_id INT NOT NULL AUTO_INCREMENT,
                                  amount INT NULL,
                                  point_type VARCHAR(10) NULL,
                                  created_at DATETIME NULL,
                                  user_id VARCHAR(50) NOT NULL,
                                  order_id INT NULL,
+                                 comment TEXT null,
                                  CONSTRAINT PK_POINT_HISTORIES PRIMARY KEY (point_id),
                                  CONSTRAINT FK_Users_TO_Point_Histories FOREIGN KEY (user_id) REFERENCES Users (user_id)
 );
 
 CREATE TABLE Order_Details (
-                               order_detail_id INT NOT NULL,
+                               order_detail_id INT NOT NULL AUTO_INCREMENT,
                                quantity INT NULL,
                                unit_price INT NULL,
                                item_total_amount INT NULL,

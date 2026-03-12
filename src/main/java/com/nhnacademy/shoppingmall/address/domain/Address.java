@@ -1,4 +1,4 @@
-package com.nhnacademy.shoppingmall.user.domain;
+package com.nhnacademy.shoppingmall.address.domain;
 
 import lombok.AllArgsConstructor;
 import lombok.EqualsAndHashCode;

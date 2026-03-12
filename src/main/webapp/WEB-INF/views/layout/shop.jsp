@@ -44,7 +44,7 @@
                 <div class="text-end">
                     <c:choose>
                         <c:when test="${not empty sessionScope.user}">
-                            <span class="text-white me-3 fw-bold">${sessionScope.user.userName}님 환영합니다! 💰${sessionScope.user.userPoint}P</span>
+                            <span class="text-white me-3 fw-bold">${sessionScope.user.userName}님 환영합니다!</span>
 
                             <form action="${pageContext.request.contextPath}/logout.do" method="get" style="display:inline;">
                                 <button type="submit" class="btn btn-outline-light me-2">로그아웃</button>
