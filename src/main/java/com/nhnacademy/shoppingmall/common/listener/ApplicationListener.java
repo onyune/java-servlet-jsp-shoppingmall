@@ -35,7 +35,7 @@ public class ApplicationListener implements ServletContextListener {
                 log.info("user 계정이 등록되었습니다.");
             }
         }catch (Exception e){
-            log.error("테스트 계정 등록 중 에러 발생 : {}", e.getMessage(), e);
+            log.info("테스트 계정 등록 중 에러 발생 : {}", e.getMessage(), e);
         }finally {
             DbConnectionThreadLocal.reset();
         }

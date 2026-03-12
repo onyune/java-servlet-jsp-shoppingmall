@@ -42,6 +42,15 @@
                 </form>
 
                 <div class="text-end">
+                    <a href="${pageContext.request.contextPath}/cart/list.do" class="btn btn-warning me-3 position-relative">
+                        🛒 장바구니
+                        <c:if test="${not empty sessionScope.cart and fn:length(sessionScope.cart) > 0}">
+                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                                    ${fn:length(sessionScope.cart)}
+                            </span>
+                        </c:if>
+                    </a>
+
                     <c:choose>
                         <c:when test="${not empty sessionScope.user}">
                             <span class="text-white me-3 fw-bold">${sessionScope.user.userName}님 환영합니다!</span>
