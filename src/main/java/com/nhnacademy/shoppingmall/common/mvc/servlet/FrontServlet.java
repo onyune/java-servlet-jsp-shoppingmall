@@ -5,7 +5,9 @@ import com.nhnacademy.shoppingmall.common.mvc.view.ViewResolver;
 import com.nhnacademy.shoppingmall.common.mvc.controller.BaseController;
 import com.nhnacademy.shoppingmall.common.mvc.controller.ControllerFactory;
 
+import com.nhnacademy.shoppingmall.controller.TransactionProxy;
 import jakarta.servlet.ServletContext;
+import jakarta.servlet.annotation.MultipartConfig;
 import lombok.extern.slf4j.Slf4j;
 import jakarta.servlet.RequestDispatcher;
 import jakarta.servlet.ServletException;
@@ -19,6 +21,10 @@ import java.sql.Connection;
 
 @Slf4j
 @WebServlet(name = "frontServlet",urlPatterns = {"*.do"})
+@MultipartConfig(
+        maxFileSize = 1024 * 1024 * 10,
+        maxRequestSize = 1024 * 1024 * 50
+)
 public class FrontServlet extends HttpServlet {
     private ControllerFactory controllerFactory;
     private ViewResolver viewResolver;
@@ -35,41 +41,43 @@ public class FrontServlet extends HttpServlet {
     }
 
     @Override
-    protected void service(HttpServletRequest req, HttpServletResponse resp){
-        try{
+    protected void service(HttpServletRequest req, HttpServletResponse resp) {
+        try {
             //todo#7-3 Connection pool로 부터 connection 할당 받습니다. connection은 Thread 내에서 공유됩니다.
             DbConnectionThreadLocal.initialize();
 
             BaseController baseController = (BaseController) controllerFactory.getController(req);
-            String viewName = baseController.execute(req,resp);
+            //TransactionProxy transactionProxy = new TransactionProxy(baseController);
+            //String viewName = transactionProxy.execute(req, resp);
+            String viewName = baseController.execute(req, resp);
 
-            if(viewResolver.isRedirect(viewName)){
+            if (viewResolver.isRedirect(viewName)) {
                 String redirectUrl = viewResolver.getRedirectUrl(viewName);
-                log.debug("redirectUrl:{}",redirectUrl);
+                log.debug("redirectUrl:{}", redirectUrl);
                 //todo#7-6 redirect: 로 시작하면  해당 url로 redirect 합니다.
                 resp.sendRedirect(redirectUrl);
 
-            }else {
+            } else {
                 String layout = viewResolver.getLayOut(viewName);
                 log.debug("viewName:{}", viewResolver.getPath(viewName));
                 req.setAttribute(ViewResolver.LAYOUT_CONTENT_HOLDER, viewResolver.getPath(viewName));
                 RequestDispatcher rd = req.getRequestDispatcher(layout);
                 rd.include(req, resp);
             }
-        }catch (Exception e){
-//            log.error("error:{}",e);
-//            DbConnectionThreadLocal.setSqlError(true);
+        } catch (Exception e) {
+            log.error("FronServlet에서 에러 발생 !", e);
+            //DbConnectionThreadLocal.setSqlError(true);
+            try {
+                resp.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR, e.getMessage());
+            } catch (IOException ex) {
+                throw new RuntimeException(ex);
+            }
 //            //todo#7-5 예외가 발생하면 해당 예외에 대해서 적절한 처리를 합니다.
-//            try {
-//                resp.sendRedirect("/error.do");
-//            } catch (IOException ex) {
-//                throw new RuntimeException(ex);
-//            }
-
+//
         }finally {
             //todo#7-4 connection을 반납합니다.
             DbConnectionThreadLocal.reset();
         }
-    }
+        }
 
-}
+    }

@@ -2,6 +2,7 @@ package com.nhnacademy.shoppingmall.common.mvc.controller;
 
 import com.nhnacademy.shoppingmall.common.mvc.annotation.RequestMapping;
 import com.nhnacademy.shoppingmall.common.mvc.exception.ControllerNotFoundException;
+import com.nhnacademy.shoppingmall.controller.TransactionProxy;
 import lombok.extern.slf4j.Slf4j;
 
 import jakarta.servlet.ServletContext;
@@ -48,9 +49,11 @@ public class ControllerFactory {
 
                         Object instance = clazz.getDeclaredConstructor().newInstance();
 
+                        TransactionProxy transactionProxy = new TransactionProxy((BaseController) instance);
+
                         for(String path : paths){
                             String key = method + "-" + path;
-                            beanMap.put(key, instance);
+                            beanMap.put(key, transactionProxy);
                         }
                     }
                 }

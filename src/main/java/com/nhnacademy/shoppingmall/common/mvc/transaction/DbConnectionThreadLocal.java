@@ -60,7 +60,7 @@ public class DbConnectionThreadLocal {
                 throw new RuntimeException(e);
             }finally {
                 try{
-                    connection.close();
+                    connection.close(); // threadPool 반환
                 } catch (SQLException e) {
                     throw new RuntimeException(e);
                 }

@@ -1,0 +1,51 @@
+package com.nhnacademy.shoppingmall.products.service.impl;
+
+import com.nhnacademy.shoppingmall.products.domain.Product;
+import com.nhnacademy.shoppingmall.products.exception.ProductNotFoundException;
+import com.nhnacademy.shoppingmall.products.repository.ProductRepository;
+import com.nhnacademy.shoppingmall.products.service.ProductService;
+
+import java.util.List;
+
+public class ProductServiceImpl implements ProductService {
+    private final ProductRepository productRepository;
+
+    public ProductServiceImpl(ProductRepository productRepository) {
+        this.productRepository = productRepository;
+    }
+
+    @Override
+    public List<Product> getAllProducts() {
+        return productRepository.findAll();
+    }
+
+    @Override
+    public void createProduct(Product product) {
+        if(product.getProductPrice() < 0){
+            throw new IllegalArgumentException("상품 가격은 0원 이상이어야 합니다.");
+        }
+        productRepository.save(product);
+    }
+
+    @Override
+    public Product getProduct(int productId) {
+        return productRepository.findById(productId)
+                .orElseThrow(() -> new ProductNotFoundException(productId));
+    }
+
+    @Override
+    public void updateProduct(Product product) {
+        if(productRepository.findById(product.getProductId()).isEmpty()){
+            throw new ProductNotFoundException(product.getProductId());
+        }
+        productRepository.update(product);
+    }
+
+    @Override
+    public void deleteProduct(int productId) {
+        if(productRepository.findById(productId).isEmpty()){
+            throw new ProductNotFoundException(productId);
+        }
+        productRepository.deleteByProductId(productId);
+    }
+}
