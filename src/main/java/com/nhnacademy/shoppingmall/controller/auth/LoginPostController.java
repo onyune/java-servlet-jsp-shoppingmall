@@ -15,6 +15,9 @@ import jakarta.servlet.http.HttpSession;
 import java.time.LocalDate;
 import lombok.extern.slf4j.Slf4j;
 
+import javax.transaction.Transactional;
+
+@Transactional
 @Slf4j
 @RequestMapping(method = RequestMapping.Method.POST, value = "/loginAction.do")
 public class LoginPostController implements BaseController {

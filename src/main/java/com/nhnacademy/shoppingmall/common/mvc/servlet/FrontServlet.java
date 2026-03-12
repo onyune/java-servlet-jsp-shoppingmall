@@ -6,6 +6,7 @@ import com.nhnacademy.shoppingmall.common.mvc.exception.ControllerNotFoundExcept
 import com.nhnacademy.shoppingmall.common.mvc.exception.PageNotFoundException;
 import com.nhnacademy.shoppingmall.common.mvc.transaction.DbConnectionThreadLocal;
 import com.nhnacademy.shoppingmall.common.mvc.view.ViewResolver;
+import jakarta.servlet.annotation.MultipartConfig;
 import jakarta.servlet.RequestDispatcher;
 import jakarta.servlet.ServletContext;
 import jakarta.servlet.ServletException;
@@ -17,7 +18,11 @@ import java.io.IOException;
 import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
-@WebServlet(name = "frontServlet", urlPatterns = {"*.do"})
+@WebServlet(name = "frontServlet",urlPatterns = {"*.do"})
+@MultipartConfig(
+        maxFileSize = 1024 * 1024 * 10,
+        maxRequestSize = 1024 * 1024 * 50
+)
 public class FrontServlet extends HttpServlet {
     private ControllerFactory controllerFactory;
     private ViewResolver viewResolver;
@@ -56,25 +61,19 @@ public class FrontServlet extends HttpServlet {
                 rd.include(req, resp);
             }
         } catch (Exception e) {
-            log.error("error:{}", e);
-            DbConnectionThreadLocal.setSqlError(true);
-            //todo#7-5 예외가 발생하면 해당 예외에 대해서 적절한 처리를 합니다.
+            log.error("FronServlet에서 에러 발생 !", e);
+            //DbConnectionThreadLocal.setSqlError(true);
             try {
-                if (e instanceof ControllerNotFoundException || e instanceof PageNotFoundException) {
-                    resp.sendError(HttpServletResponse.SC_NOT_FOUND, e.getMessage());
-                } else {
-                    req.setAttribute("exception", e);
-                    throw new ServletException(e);
-                }
+                resp.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR, e.getMessage());
             } catch (IOException ex) {
-                log.error("Error response failed", ex);
-            } catch (ServletException ex) {
                 throw new RuntimeException(ex);
             }
-        } finally {
+//            //todo#7-5 예외가 발생하면 해당 예외에 대해서 적절한 처리를 합니다.
+//
+        }finally {
             //todo#7-4 connection을 반납합니다.
             DbConnectionThreadLocal.reset();
         }
+        }
 
     }
-}
