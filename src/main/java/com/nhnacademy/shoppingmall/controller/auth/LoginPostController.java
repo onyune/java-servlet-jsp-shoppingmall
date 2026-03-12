@@ -44,6 +44,6 @@ public class LoginPostController implements BaseController {
             log.error("로그인 실패: {}", e.getMessage());
         }
         req.setAttribute("errorMessage", "아이디 또는 비밀번호가 일치하지 않습니다.");
-        return "shop/main/index";
+        return "shop/login/login_form";
     }
 }

@@ -49,11 +49,14 @@ public class ControllerFactory {
 
                         Object instance = clazz.getDeclaredConstructor().newInstance();
 
-                        TransactionProxy transactionProxy = new TransactionProxy((BaseController) instance);
+                    
 
                         for(String path : paths){
                             String key = method + "-" + path;
-                            beanMap.put(key, transactionProxy);
+                   
+                            beanMap.put(key, instance);
+                            log.info("컨트롤러 등록됨 - Key: [{}] -> Class: {}", key, clazz.getSimpleName());
+
                         }
                     }
                 }

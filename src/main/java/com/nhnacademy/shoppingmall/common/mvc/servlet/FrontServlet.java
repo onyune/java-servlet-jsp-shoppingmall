@@ -1,5 +1,7 @@
 package com.nhnacademy.shoppingmall.common.mvc.servlet;
 
+import com.nhnacademy.shoppingmall.common.mvc.exception.ControllerNotFoundException;
+import com.nhnacademy.shoppingmall.common.mvc.exception.PageNotFoundException;
 import com.nhnacademy.shoppingmall.common.mvc.transaction.DbConnectionThreadLocal;
 import com.nhnacademy.shoppingmall.common.mvc.view.ViewResolver;
 import com.nhnacademy.shoppingmall.common.mvc.controller.BaseController;
@@ -28,7 +30,7 @@ import java.sql.Connection;
 public class FrontServlet extends HttpServlet {
     private ControllerFactory controllerFactory;
     private ViewResolver viewResolver;
-    public static final String CONTEXT_CONTROLLER_FACTORY_NAME="CONTEXT_CONTROLLER_FACTORY";
+    public static final String CONTEXT_CONTROLLER_FACTORY_NAME = "CONTEXT_CONTROLLER_FACTORY";
 
     @Override
     public void init() throws ServletException {
@@ -47,8 +49,6 @@ public class FrontServlet extends HttpServlet {
             DbConnectionThreadLocal.initialize();
 
             BaseController baseController = (BaseController) controllerFactory.getController(req);
-            //TransactionProxy transactionProxy = new TransactionProxy(baseController);
-            //String viewName = transactionProxy.execute(req, resp);
             String viewName = baseController.execute(req, resp);
 
             if (viewResolver.isRedirect(viewName)) {
