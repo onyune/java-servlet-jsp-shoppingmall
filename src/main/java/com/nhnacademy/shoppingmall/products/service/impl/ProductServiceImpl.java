@@ -35,6 +35,11 @@ public class ProductServiceImpl implements ProductService {
         return productRepository.findById(productId)
                 .orElseThrow(() -> new ProductNotFoundException(productId));
     }
+    @Override
+    public Product findProduct(int productId) {
+        return productRepository.findById(productId)
+                .orElse(null);
+    }
 
     @Override
     public void updateProduct(Product product) {

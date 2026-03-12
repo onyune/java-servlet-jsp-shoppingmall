@@ -10,10 +10,8 @@ import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.Part;
-
-import java.io.File;
 import java.io.IOException;
-import java.util.UUID;
+import java.util.Base64;
 
 @RequestMapping(method = RequestMapping.Method.POST, value = "/admin/product/updateAction.do")
 public class AdminProductUpdateActionController implements BaseController {
@@ -38,17 +36,11 @@ public class AdminProductUpdateActionController implements BaseController {
 
             Part filePart = req.getPart("productImage");
 
-            if(filePart != null && filePart.getSize() > 0){
-                String originalFileName = extractFileName(filePart);
-                String newFileName = UUID.randomUUID().toString() + "_" + originalFileName;
-
-                String uploadPath = req.getServletContext().getRealPath("/resources/upload/products");
-                File uploadDir = new File(uploadPath);
-                if(!uploadDir.exists()) uploadDir.mkdirs();
-
-                filePart.write(uploadPath + File.separator + newFileName);
-
-                fileName = "/resources/upload/products/" + newFileName;
+            if (filePart != null && filePart.getSize() > 0) {
+                byte[] bytes = filePart.getInputStream().readAllBytes();
+                String base64 = Base64.getEncoder().encodeToString(bytes);
+                String mimeType = filePart.getContentType(); // "image/png", "image/jpeg" 등
+                fileName = "data:" + mimeType + ";base64," + base64;
             }
             Product updatedProduct = new Product(productId, productName, price, stock, fileName, categoryId);
 
