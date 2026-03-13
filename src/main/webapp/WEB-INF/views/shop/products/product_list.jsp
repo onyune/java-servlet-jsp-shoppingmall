@@ -43,7 +43,11 @@
               <td>${product.productName}</td>
               <td>${product.productPrice}원</td>
               <td>${product.productStock}개</td>
-              <td>${product.categoryId}</td>
+              <td>
+                <c:forEach var="cat" items="${product.categories}" varStatus="status">
+                  ${cat.categoryName}<c:if test="${!status.last}">, </c:if>
+                </c:forEach>
+              </td>
               <td>
                 <a href="/admin/product/update.do?productId=${product.productId}"
                    class="btn btn-sm btn-outline-secondary me-1">수정</a>

@@ -8,10 +8,13 @@ public interface ProductService {
     void createProduct(Product product);
 
     Product getProduct(int productId);
+    Product findProduct(int productId);
 
     void updateProduct(Product product);
 
     void deleteProduct(int productId);
 
     void updateStock(int productId, int quantityChange);
+    Page<Product> getProductsByKeyword(String keyword, int page, int pageSize);
+    Page<Product> getProductsByCategory(int categoryId, int page, int pageSize);
 }

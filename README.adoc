@@ -4,7 +4,7 @@ Java Servlet/JSP 환경에서 구현한 쇼핑몰 웹 애플리케이션입니�
 ---
 
 ## 🛠 Tech Stack
-- **Language**: Java 11
+- **Language**: Java 21
 - **Web**: Servlet / JSP
 - **Database**: MySQL 8.0 (InnoDB, utf8mb4)
 - **Connection Pool**: Apache DBCP2

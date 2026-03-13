@@ -28,6 +28,22 @@ public class ProductServiceImpl implements ProductService {
     }
 
     @Override
+    public Page<Product> getProductsByKeyword(String keyword, int page, int pageSize) {
+        int offset = (page - 1) * pageSize;
+        List<Product> products = productRepository.findByKeyword(keyword, offset, pageSize);
+        int totalCount = productRepository.countByKeyword(keyword);
+        return new Page<>(products, totalCount);
+    }
+
+    @Override
+    public Page<Product> getProductsByCategory(int categoryId, int page, int pageSize) {
+        int offset = (page - 1) * pageSize;
+        List<Product> products = productRepository.findByCategoryId(categoryId, offset, pageSize);
+        int totalCount = productRepository.countByCategoryId(categoryId); // totalCount 조회 필요
+        return new Page<>(products, totalCount);
+    }
+
+    @Override
     public void createProduct(Product product) {
         if(product.getProductPrice() < 0){
             throw new IllegalArgumentException("상품 가격은 0원 이상이어야 합니다.");
@@ -39,6 +55,11 @@ public class ProductServiceImpl implements ProductService {
     public Product getProduct(int productId) {
         return productRepository.findById(productId)
                 .orElseThrow(() -> new ProductNotFoundException(productId));
+    }
+    @Override
+    public Product findProduct(int productId) {
+        return productRepository.findById(productId)
+                .orElse(null);
     }
 
     @Override
@@ -56,4 +77,5 @@ public class ProductServiceImpl implements ProductService {
         }
         productRepository.deleteByProductId(productId);
     }
+
 }

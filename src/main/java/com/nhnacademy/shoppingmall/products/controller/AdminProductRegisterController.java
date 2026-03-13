@@ -1,22 +1,21 @@
 package com.nhnacademy.shoppingmall.products.controller;
 
+import com.nhnacademy.shoppingmall.categories.domain.Category;
 import com.nhnacademy.shoppingmall.common.mvc.annotation.RequestMapping;
 import com.nhnacademy.shoppingmall.common.mvc.controller.BaseController;
 import com.nhnacademy.shoppingmall.products.domain.Product;
 import com.nhnacademy.shoppingmall.products.repository.impl.ProductRepositoryImpl;
 import com.nhnacademy.shoppingmall.products.service.ProductService;
 import com.nhnacademy.shoppingmall.products.service.impl.ProductServiceImpl;
-import jakarta.servlet.Filter;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.Part;
-import lombok.extern.slf4j.Slf4j;
-
-import java.io.File;
 import java.io.IOException;
-import java.util.Locale;
-import java.util.UUID;
+import java.util.ArrayList;
+import java.util.Base64;
+import java.util.List;
+import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
 @RequestMapping(method = RequestMapping.Method.POST, value = "/admin/product/register.do")
@@ -33,33 +32,30 @@ public class AdminProductRegisterController implements BaseController {
             String name = req.getParameter("productName");
             int price = Integer.parseInt(req.getParameter("productPrice"));
             int stock = Integer.parseInt(req.getParameter("productStock"));
-            int categoryId = Integer.parseInt(req.getParameter("categoryId"));
-
-            Part filePart = req.getPart("productImage");
-            String fileName= "";
-
-            if(filePart != null && filePart.getSize() > 0){
-                String originalFileName = extractFileName(filePart);
-
-                fileName = UUID.randomUUID().toString() + "_" + originalFileName;
-
-                String uploadPath = req.getServletContext().getRealPath("/resources/upload/products");
-                File uploadDir = new File(uploadPath);
-                if(!uploadDir.exists()){
-
-                    if(uploadDir.mkdirs()) {
-                        log.info("폴더 생성 SUCCESS : {}", uploadPath);
-                    }else{
-                        log.error("폴더 생성 FAIL");
-                    }
+            String[] categoryIdsStr = req.getParameterValues("categoryIds");
+            List<Integer> categoryIds = new ArrayList<>();
+            if(categoryIdsStr != null){
+                for(String id : categoryIdsStr){
+                    categoryIds.add(Integer.parseInt(id));
                 }
-
-                filePart.write(uploadPath + File.separator + fileName);
-
-                fileName = "/resources/upload/products/" + fileName;
             }
 
-            Product product = new Product(0, name, price, stock, fileName, categoryId);
+            Part filePart = req.getPart("productImage");
+            String fileName = "";
+
+            if (filePart != null && filePart.getSize() > 0) {
+                byte[] bytes = filePart.getInputStream().readAllBytes();
+                String base64 = Base64.getEncoder().encodeToString(bytes);
+                String mimeType = filePart.getContentType();
+                fileName = "data:" + mimeType + ";base64," + base64;
+            }
+            List<Category> categories = new ArrayList<>();
+
+            for(Integer id : categoryIds){
+                categories.add(new Category(id, null));
+            }
+
+            Product product = new Product(0, name, price, stock, fileName, categories);
             productService.createProduct(product);
 
 
@@ -72,13 +68,5 @@ public class AdminProductRegisterController implements BaseController {
         }
         return "redirect:/admin/product/list.do";
     }
-    private String extractFileName(Part part){
-        String contentDisp = part.getHeader("content-disposition");
-        for(String token : contentDisp.split(";")){
-            if(token.trim().startsWith("filename")){
-                return token.substring(token.indexOf("=") + 2, token.length() -1);
-            }
-        }
-        return "";
-    }
+
 }
