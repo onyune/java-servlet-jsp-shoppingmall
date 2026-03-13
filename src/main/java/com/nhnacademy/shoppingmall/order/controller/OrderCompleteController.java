@@ -9,6 +9,6 @@ import jakarta.servlet.http.HttpServletResponse;
 public class OrderCompleteController implements BaseController {
     @Override
     public String execute(HttpServletRequest req, HttpServletResponse resp) {
-        return "shop/order/order_complete";
+        return "mypage/order/order_complete";
     }
 }

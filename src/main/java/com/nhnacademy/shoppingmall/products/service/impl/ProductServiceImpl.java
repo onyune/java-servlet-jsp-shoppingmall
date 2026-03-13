@@ -78,4 +78,8 @@ public class ProductServiceImpl implements ProductService {
         productRepository.deleteByProductId(productId);
     }
 
+    @Override
+    public int getTotalCount() {
+        return productRepository.count();
+    }
 }

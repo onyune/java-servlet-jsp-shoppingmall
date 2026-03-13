@@ -8,7 +8,7 @@
 <h2>${empty product ? '신규 상품 등록' : '기존 상품 수정'}</h2>
 <c:choose>
 <c:when test="${empty product}">
-<form action="/admin/product/register.do" method="post" enctype="multipart/form-data">
+<form action="/admin/product/register.do" method="post" enctype="multipart/form-data" onsubmit="return validateForm();">
     </c:when>
     <c:otherwise>
     <<form action="/admin/product/updateAction.do?productId=${product.productId}" method="post" enctype="multipart/form-data" onsubmit="return validateForm();">
