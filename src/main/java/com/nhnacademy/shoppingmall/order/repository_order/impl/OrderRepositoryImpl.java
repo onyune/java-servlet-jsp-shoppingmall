@@ -87,6 +87,59 @@ public class OrderRepositoryImpl implements OrderRepository {
         }
         return 0;
     }
+
+    @Override
+    public List<Order> findAllOrders(int offset, int limit) {
+        List<Order> orderList = new ArrayList<>();
+        Connection connection = DbConnectionThreadLocal.getConnection();
+        String sql = "select * from Orders order by order_date DESC LIMIT ?, ?";
+
+        try(PreparedStatement psmt = connection.prepareStatement(sql)){
+            psmt.setInt(1, offset);
+            psmt.setInt(2, limit);
+
+            try(ResultSet rs = psmt.executeQuery()){
+                while (rs.next()){
+                    Order order = new Order();
+
+                    order.setOrderId(rs.getInt("order_id"));
+                    order.setUserId(rs.getString("user_id"));
+                    order.setTotalAmount(rs.getInt("total_amount"));
+                    order.setUsedPoint(rs.getInt("used_point"));
+                    order.setSavedPoint(rs.getInt("saved_point"));
+                    Timestamp timestamp = rs.getTimestamp("order_date");
+                    if(timestamp !=null){
+                        order.setOrderDate(timestamp.toLocalDateTime());
+                    }
+                    order.setStatus(rs.getString("status"));
+
+                    orderList.add(order);
+                }
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+        return orderList;
+    }
+
+    @Override
+    public int countAllOrders() {
+        int count = 0;
+        Connection connection = DbConnectionThreadLocal.getConnection();
+        String sql = "select count(*) from Orders";
+
+        try(PreparedStatement psmt = connection.prepareStatement(sql);
+            ResultSet rs = psmt.executeQuery()
+            ){
+            if(rs.next()){
+                count = rs.getInt(1);
+            }
+
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+        return count;
+    }
 }
 
 

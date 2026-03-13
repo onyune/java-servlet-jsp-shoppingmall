@@ -9,5 +9,7 @@ public interface OrderRepository {
     int save(Order order);
     List<Order> findAllByUserId(String userId, int offset, int limit);
     int countByUserId(String userId);
+    List<Order> findAllOrders(int offset, int limit);
+    int countAllOrders();
 
 }
