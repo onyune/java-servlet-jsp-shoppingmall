@@ -27,7 +27,6 @@ public class AddressListController implements BaseController {
             List<Address> addresses = addressService.getAddressesByUserId(user.getUserId());
             req.setAttribute("addresses", addresses);
         } catch (Exception e) {
-
             log.error("주소 목록 조회 실패: {}", e.getMessage() );
         }
 

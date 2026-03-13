@@ -1,5 +1,6 @@
 package com.nhnacademy.shoppingmall.products.controller;
 
+import com.nhnacademy.shoppingmall.categories.domain.Category;
 import com.nhnacademy.shoppingmall.common.mvc.annotation.RequestMapping;
 import com.nhnacademy.shoppingmall.common.mvc.controller.BaseController;
 import com.nhnacademy.shoppingmall.products.domain.Product;
@@ -11,7 +12,9 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.Part;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Base64;
+import java.util.List;
 import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
@@ -29,7 +32,13 @@ public class AdminProductRegisterController implements BaseController {
             String name = req.getParameter("productName");
             int price = Integer.parseInt(req.getParameter("productPrice"));
             int stock = Integer.parseInt(req.getParameter("productStock"));
-            int categoryId = Integer.parseInt(req.getParameter("categoryId"));
+            String[] categoryIdsStr = req.getParameterValues("categoryIds");
+            List<Integer> categoryIds = new ArrayList<>();
+            if(categoryIdsStr != null){
+                for(String id : categoryIdsStr){
+                    categoryIds.add(Integer.parseInt(id));
+                }
+            }
 
             Part filePart = req.getPart("productImage");
             String fileName = "";
@@ -40,8 +49,13 @@ public class AdminProductRegisterController implements BaseController {
                 String mimeType = filePart.getContentType();
                 fileName = "data:" + mimeType + ";base64," + base64;
             }
+            List<Category> categories = new ArrayList<>();
 
-            Product product = new Product(0, name, price, stock, fileName, categoryId);
+            for(Integer id : categoryIds){
+                categories.add(new Category(id, null));
+            }
+
+            Product product = new Product(0, name, price, stock, fileName, categories);
             productService.createProduct(product);
 
 

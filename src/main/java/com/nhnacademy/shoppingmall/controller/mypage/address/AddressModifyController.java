@@ -1,14 +1,13 @@
 package com.nhnacademy.shoppingmall.controller.mypage.address;
 
-import com.nhnacademy.shoppingmall.common.mvc.annotation.RequestMapping;
-import com.nhnacademy.shoppingmall.common.mvc.annotation.RequestMapping.Method;
-import com.nhnacademy.shoppingmall.common.mvc.controller.BaseController;
-import com.nhnacademy.shoppingmall.common.mvc.transaction.DbConnectionThreadLocal;
 import com.nhnacademy.shoppingmall.address.domain.Address;
-import com.nhnacademy.shoppingmall.user.domain.User;
 import com.nhnacademy.shoppingmall.address.repository.impl.AddressRepositoryImpl;
 import com.nhnacademy.shoppingmall.address.service.AddressService;
 import com.nhnacademy.shoppingmall.address.service.impl.AddressServiceImpl;
+import com.nhnacademy.shoppingmall.common.mvc.annotation.RequestMapping;
+import com.nhnacademy.shoppingmall.common.mvc.annotation.RequestMapping.Method;
+import com.nhnacademy.shoppingmall.common.mvc.controller.BaseController;
+import com.nhnacademy.shoppingmall.user.domain.User;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
@@ -38,7 +37,6 @@ public class AddressModifyController implements BaseController {
             addressService.modifyAddress(new Address(addressId, detailAddress, user.getUserId()));
             log.info("주소 수정 성공");
         } catch (Exception e) {
-            DbConnectionThreadLocal.setSqlError(true);
             log.error("주소 수정 실패: {}", e.getMessage());
             req.setAttribute("errorMessage", "주소 수정에 실패했습니다.");
             return "mypage/address/modify_form";

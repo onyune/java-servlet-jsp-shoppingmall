@@ -13,4 +13,6 @@ public interface ProductService {
     void updateProduct(Product product);
 
     void deleteProduct(int productId);
+    Page<Product> getProductsByKeyword(String keyword, int page, int pageSize);
+    Page<Product> getProductsByCategory(int categoryId, int page, int pageSize);
 }

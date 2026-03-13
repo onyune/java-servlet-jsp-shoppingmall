@@ -1,5 +1,6 @@
 package com.nhnacademy.shoppingmall.products.controller;
 
+import com.nhnacademy.shoppingmall.categories.domain.Category;
 import com.nhnacademy.shoppingmall.common.mvc.annotation.RequestMapping;
 import com.nhnacademy.shoppingmall.common.mvc.controller.BaseController;
 import com.nhnacademy.shoppingmall.products.domain.Product;
@@ -11,7 +12,9 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.Part;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Base64;
+import java.util.List;
 
 @RequestMapping(method = RequestMapping.Method.POST, value = "/admin/product/updateAction.do")
 public class AdminProductUpdateActionController implements BaseController {
@@ -28,21 +31,27 @@ public class AdminProductUpdateActionController implements BaseController {
             String productName = req.getParameter("productName");
             int price = Integer.parseInt(req.getParameter("productPrice"));
             int stock = Integer.parseInt(req.getParameter("productStock"));
-            int categoryId = Integer.parseInt(req.getParameter("categoryId"));
-
+            String[] categoryIdsStr = req.getParameterValues("categoryIds");
+            List<Category> categories = new ArrayList<>();
+            if (categoryIdsStr != null) {
+                for (String id : categoryIdsStr) {
+                    categories.add(new Category(Integer.parseInt(id), null));
+                }
+            }
             Product product = productService.getProduct(productId);
 
-            String fileName = product.getDisplayImage();
+            String fileName = product.getProductImage();
 
             Part filePart = req.getPart("productImage");
 
             if (filePart != null && filePart.getSize() > 0) {
                 byte[] bytes = filePart.getInputStream().readAllBytes();
                 String base64 = Base64.getEncoder().encodeToString(bytes);
-                String mimeType = filePart.getContentType(); // "image/png", "image/jpeg" 등
+                String mimeType = filePart.getContentType();
                 fileName = "data:" + mimeType + ";base64," + base64;
             }
-            Product updatedProduct = new Product(productId, productName, price, stock, fileName, categoryId);
+
+            Product updatedProduct = new Product(productId, productName, price, stock, fileName, categories);
 
             productService.updateProduct(updatedProduct);
 
