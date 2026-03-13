@@ -3,7 +3,6 @@ package com.nhnacademy.shoppingmall.controller.mypage.user;
 import com.nhnacademy.shoppingmall.common.mvc.annotation.RequestMapping;
 import com.nhnacademy.shoppingmall.common.mvc.annotation.RequestMapping.Method;
 import com.nhnacademy.shoppingmall.common.mvc.controller.BaseController;
-import com.nhnacademy.shoppingmall.common.mvc.transaction.DbConnectionThreadLocal;
 import com.nhnacademy.shoppingmall.user.domain.User;
 import com.nhnacademy.shoppingmall.user.repository.impl.UserRepositoryImpl;
 import com.nhnacademy.shoppingmall.user.service.UserService;
@@ -36,7 +35,6 @@ public class UserWithdrawController implements BaseController {
             }
         } catch (Exception e) {
             log.error("유저 정보를 삭제 하는데 실패했습니다.", e);
-            DbConnectionThreadLocal.setSqlError(true);
             req.setAttribute("withdrawErrorMessage", "회원 정보 삭제에 실패했습니다.");
             req.setAttribute("user", user);
             return "mypage/user/update_form";

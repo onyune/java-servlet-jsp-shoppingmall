@@ -3,7 +3,6 @@ package com.nhnacademy.shoppingmall.controller.mypage.user;
 import com.nhnacademy.shoppingmall.common.mvc.annotation.RequestMapping;
 import com.nhnacademy.shoppingmall.common.mvc.annotation.RequestMapping.Method;
 import com.nhnacademy.shoppingmall.common.mvc.controller.BaseController;
-import com.nhnacademy.shoppingmall.common.mvc.transaction.DbConnectionThreadLocal;
 import com.nhnacademy.shoppingmall.user.domain.User;
 import com.nhnacademy.shoppingmall.user.exception.UserNotFoundException;
 import com.nhnacademy.shoppingmall.user.repository.impl.UserRepositoryImpl;
@@ -48,7 +47,6 @@ public class UserModifyController implements BaseController {
 
         } catch (Exception e) {
             log.error("유저 정보를 업데이트 하는데 실패했습니다.", e);
-            DbConnectionThreadLocal.setSqlError(true);
             req.setAttribute("errorMessage", "회원 정보 수정에 실패했습니다.");
             req.setAttribute("user", user);
             return "mypage/user/update_form";
