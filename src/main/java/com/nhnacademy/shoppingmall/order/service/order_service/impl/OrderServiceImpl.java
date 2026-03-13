@@ -34,7 +34,7 @@ public class OrderServiceImpl implements OrderService {
 
         for(CartItem item : cartItems){
             if(productService.getProduct(item.getProductId()).getProductStock() < item.getQuantity()){
-                throw new RuntimeException("재고가 부족한 상품이 있습니다." + item.getProductName());
+                throw new RuntimeException("재고가 부족한 상품이 있습니다 ! " + item.getProductName());
             }
             totalAmount += item.getQuantity() * item.getProductPrice();
         }
@@ -62,10 +62,10 @@ public class OrderServiceImpl implements OrderService {
         }
 
         new Thread(() -> {
-            try{
+            try {
                 userService.earnPoint(userId, rewardAmount);
                 log.info("포인트 적립 성공 Point: +{}, User: {}", rewardAmount, userId);
-            }catch (Exception e){
+            } catch (Exception e) {
                 log.error("포인트 적립 실패 User ID: {}, Error = {}", userId, e.getMessage());
             }
         }).start();
