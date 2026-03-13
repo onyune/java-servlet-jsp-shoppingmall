@@ -3,10 +3,12 @@ package com.nhnacademy.shoppingmall.order.repository_order.impl;
 import com.nhnacademy.shoppingmall.common.mvc.transaction.DbConnectionThreadLocal;
 import com.nhnacademy.shoppingmall.order.domain.Order;
 import com.nhnacademy.shoppingmall.order.repository_order.OrderRepository;
-import org.eclipse.tags.shaded.org.apache.xpath.operations.Or;
-
-
-import java.sql.*;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Statement;
+import java.sql.Timestamp;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -75,9 +77,9 @@ public class OrderRepositoryImpl implements OrderRepository {
 
     @Override
     public int countByUserId(String userId) {
+        Connection connection = DbConnectionThreadLocal.getConnection();
         String sql = "select COUNT(*) from Orders where user_id=?";
-        try(Connection connection = DbConnectionThreadLocal.getConnection();){
-            PreparedStatement psmt = connection.prepareStatement(sql);
+        try(PreparedStatement psmt = connection.prepareStatement(sql);){
             psmt.setString(1, userId);
             try(ResultSet rs = psmt.executeQuery()){
                 if(rs.next()) return rs.getInt(1);

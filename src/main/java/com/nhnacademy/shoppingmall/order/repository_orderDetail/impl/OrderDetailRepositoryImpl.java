@@ -1,12 +1,16 @@
 package com.nhnacademy.shoppingmall.order.repository_orderDetail.impl;
 
+import com.nhnacademy.shoppingmall.cart.domain.CartItem;
 import com.nhnacademy.shoppingmall.common.mvc.transaction.DbConnectionThreadLocal;
 import com.nhnacademy.shoppingmall.order.domain.OrderDetail;
 import com.nhnacademy.shoppingmall.order.repository_orderDetail.OrderDetailRepository;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
 
 
 public class OrderDetailRepositoryImpl implements OrderDetailRepository {
@@ -28,5 +32,55 @@ public class OrderDetailRepositoryImpl implements OrderDetailRepository {
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }
+    }
+
+    @Override
+    public List<CartItem> findByOrderId(int orderId, int offset, int pageSize) {
+        Connection connection = DbConnectionThreadLocal.getConnection();
+        String sql = "SELECT p.products_id, p.product_name, p.product_price, p.product_image, od.quantity "
+                + "                FROM Order_Details od "
+                + "                JOIN Products p ON od.products_id=p.products_id "
+                + "                WHERE order_id=? "
+                + "ORDER BY product_name "
+                + "LIMIT ? OFFSET ?";
+        List<CartItem> orderDetails = new ArrayList<>();
+        try(PreparedStatement psmt = connection.prepareStatement(sql)){
+            psmt.setInt(1, orderId);
+            psmt.setInt(2, pageSize);
+            psmt.setInt(3, offset);
+
+
+            try(ResultSet rs = psmt.executeQuery()){
+                while(rs.next()){
+                    orderDetails.add(new CartItem(rs.getInt("products_id"),
+                            rs.getString("product_name"),
+                            rs.getInt("product_price"),
+                            rs.getString("product_image"),
+                            rs.getInt("quantity")));
+                }
+                return orderDetails;
+            }
+        }catch (SQLException e){
+            throw new RuntimeException(e);
+        }
+    }
+
+    @Override
+    public int countByOrderId(int orderId) {
+        Connection connection = DbConnectionThreadLocal.getConnection();
+        String sql = "SELECT COUNT(*) as cnt FROM Order_Details WHERE order_id=?";
+
+        try(PreparedStatement psmt = connection.prepareStatement(sql)){
+            psmt.setInt(1, orderId);
+
+            try(ResultSet rs = psmt.executeQuery()){
+                if(rs.next()){
+                    return rs.getInt("cnt");
+                }
+            }
+        }catch (SQLException e){
+            throw new RuntimeException(e);
+        }
+        return 0;
     }
 }
