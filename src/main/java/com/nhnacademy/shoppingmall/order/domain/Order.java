@@ -19,4 +19,12 @@ public class Order {
     private int savedPoint;
     private String status;
     private String userId;
+
+    public String getFormattedOrderDate() {
+        if (this.orderDate == null) {
+            return "-";
+        }
+        return this.orderDate.toString().replace("T", " ");
+    }
+
 }

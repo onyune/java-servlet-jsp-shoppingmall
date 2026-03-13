@@ -10,7 +10,7 @@ import lombok.Setter;
 @Setter
 @Getter
 public class OrderDetail {
-    private int orderDetailed;
+    private int orderDetailId;
     private int quantity;
     private int unitPrice;
     private int itemTotalAmount;

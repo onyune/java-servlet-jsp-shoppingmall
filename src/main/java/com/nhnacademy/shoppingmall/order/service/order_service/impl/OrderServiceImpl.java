@@ -1,17 +1,18 @@
 package com.nhnacademy.shoppingmall.order.service.order_service.impl;
 
 import com.nhnacademy.shoppingmall.cart.domain.CartItem;
+import com.nhnacademy.shoppingmall.common.page.Page;
 import com.nhnacademy.shoppingmall.order.domain.Order;
 import com.nhnacademy.shoppingmall.order.domain.OrderDetail;
+import com.nhnacademy.shoppingmall.order.exception.OrderIdNotFoundException;
 import com.nhnacademy.shoppingmall.order.repository_order.OrderRepository;
 import com.nhnacademy.shoppingmall.order.repository_orderDetail.OrderDetailRepository;
 import com.nhnacademy.shoppingmall.order.service.order_service.OrderService;
 import com.nhnacademy.shoppingmall.products.service.ProductService;
 import com.nhnacademy.shoppingmall.user.service.UserService;
-import lombok.extern.slf4j.Slf4j;
-
 import java.time.LocalDateTime;
 import java.util.List;
+import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
 public class OrderServiceImpl implements OrderService {
@@ -71,44 +72,50 @@ public class OrderServiceImpl implements OrderService {
     }
 
     @Override
-    public List<Order> getOrderList(String userId, int page, int pageSize) {
+    public Page<Order> getOrderList(String userId, int page, int pageSize) {
         int offset = (page - 1) * pageSize;
         int limit = pageSize;
+        List<Order> orders = orderRepository.findAllByUserId(userId, offset, limit);
 
-        return orderRepository.findAllByUserId(userId, offset, limit);
+        return new Page<>(orders, getTotalCountByUserId(userId));
     }
 
     @Override
-    public int getTotalCount(String userId) {
+    public Page<Order> getAllOrder(int page, int pageSize) {
+        int offset = (page - 1) * pageSize;
+        int limit = pageSize;
+
+        List<Order> orders = orderRepository.findAll(offset, limit);
+        long totalCount = orderRepository.count();
+        return new Page<>(orders, totalCount);
+    }
+
+    @Override
+    public Page<Order> getAllOrderBySearch(String searchType, String keyword, int page, int pageSize) {
+        int offset = (page - 1) * pageSize;
+        int limit = pageSize;
+
+        List<Order> orders = orderRepository.findAllBySearch(searchType, keyword, offset, limit);
+        long totalCount = orderRepository.countBySearch(searchType, keyword);
+
+        return new Page<>(orders, totalCount);
+    }
+
+    @Override
+    public Order getOrder(int orderId) {
+
+        return orderRepository.findById(orderId)
+                .orElseThrow(()-> new OrderIdNotFoundException(orderId));
+    }
+
+    @Override
+    public int getTotalCountByUserId(String userId) {
         return orderRepository.countByUserId(userId);
     }
 
     @Override
-    public List<Order> getAllOrderList(int page, int pageSize) {
-        int offset = (page -1) * pageSize;
-        return orderRepository.findAllOrders(offset, pageSize);
+    public int getTotalCount() {
+        return orderRepository.count();
     }
 
-    @Override
-    public int getAllOrderCount() {
-        return orderRepository.countAllOrders();
-    }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

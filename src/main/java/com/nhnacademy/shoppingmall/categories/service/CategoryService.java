@@ -12,4 +12,5 @@ public interface CategoryService {
     Category getCategory(int categoryId);
     void modifyCategory(Category category);
     void removeCategory(int categoryId);
+    int getTotalCount();
 }
