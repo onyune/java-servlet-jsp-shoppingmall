@@ -12,6 +12,20 @@ import java.util.Optional;
 public class ProductRepositoryImpl implements ProductRepository {
 
     @Override
+    public int updateStock(int productId, int quantityChange) {
+        Connection connection = DbConnectionThreadLocal.getConnection();
+        String sql = "update Products set product_stock = product_stock + ? where products_id=?";
+        try(PreparedStatement psmt = connection.prepareStatement(sql);
+        ){
+            psmt.setInt(1, quantityChange);
+            psmt.setInt(2, productId);
+            return psmt.executeUpdate();
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    @Override
     public List<Product> findAll(int offset, int pageSize) {
         Connection connection = DbConnectionThreadLocal.getConnection();
         String sql = "select p.products_id, p.product_name, p.product_price, p.product_stock, p.product_image, pc.category_id " +

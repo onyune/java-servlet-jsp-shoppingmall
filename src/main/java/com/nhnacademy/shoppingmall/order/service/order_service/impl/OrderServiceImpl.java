@@ -1,0 +1,103 @@
+package com.nhnacademy.shoppingmall.order.service.order_service.impl;
+
+import com.nhnacademy.shoppingmall.cart.domain.CartItem;
+import com.nhnacademy.shoppingmall.order.domain.Order;
+import com.nhnacademy.shoppingmall.order.domain.OrderDetail;
+import com.nhnacademy.shoppingmall.order.repository_order.OrderRepository;
+import com.nhnacademy.shoppingmall.order.repository_orderDetail.OrderDetailRepository;
+import com.nhnacademy.shoppingmall.order.service.order_service.OrderService;
+import com.nhnacademy.shoppingmall.products.service.ProductService;
+import com.nhnacademy.shoppingmall.user.service.UserService;
+import lombok.extern.slf4j.Slf4j;
+
+import java.time.LocalDateTime;
+import java.util.List;
+
+@Slf4j
+public class OrderServiceImpl implements OrderService {
+    private final OrderRepository orderRepository;
+    private final OrderDetailRepository orderDetailRepository;
+    private final UserService userService;
+    private final ProductService productService;
+
+    public OrderServiceImpl(OrderRepository orderRepository, OrderDetailRepository orderDetailRepository, UserService userService, ProductService productService) {
+        this.orderRepository = orderRepository;
+        this.orderDetailRepository = orderDetailRepository;
+        this.userService = userService;
+        this.productService = productService;
+    }
+
+    @Override
+    public void placeOrder(String userId, List<CartItem> cartItems, int usedPoint) {
+        int totalAmount = 0;
+
+        for(CartItem item : cartItems){
+            if(productService.getProduct(item.getProductId()).getProductStock() < item.getQuantity()){
+                throw new RuntimeException("재고가 부족한 상품이 있습니다." + item.getProductName());
+            }
+            totalAmount += item.getQuantity() * item.getProductPrice();
+        }
+
+        int userCurrentPoint = userService.getUser(userId).getUserPoint();
+        if(userCurrentPoint < usedPoint){
+            throw new RuntimeException("잔여 포인트가 부족합니다.");
+        }
+
+        int rewardAmount = (int) (totalAmount * 0.1);
+
+        Order order = new Order(0, LocalDateTime.now(), totalAmount, usedPoint, rewardAmount, "결제 완료", userId);
+        int generatedOrderid = orderRepository.save(order);
+
+        for(CartItem item : cartItems){
+            OrderDetail detail = new OrderDetail(0, item.getQuantity(), item.getProductPrice()
+                    , item.getQuantity() * item.getProductPrice(), generatedOrderid, item.getProductId());
+            orderDetailRepository.save(detail);
+
+            productService.updateStock(item.getProductId(), -item.getQuantity());
+        }
+
+        if(usedPoint > 0){
+            userService.usePoint(userId, usedPoint);
+        }
+
+        new Thread(() -> {
+            try{
+                userService.earnPoint(userId, rewardAmount);
+                log.info("포인트 적립 성공 Point: +{}, User: {}", rewardAmount, userId);
+            }catch (Exception e){
+                log.error("포인트 적립 실패 User ID: {}, Error = {}", userId, e.getMessage());
+            }
+        }).start();
+    }
+
+    @Override
+    public List<Order> getOrderList(String userId, int page, int pageSize) {
+        int offset = (page - 1) * pageSize;
+        int limit = pageSize;
+
+        return orderRepository.findAllByUserId(userId, offset, limit);
+    }
+
+    @Override
+    public int getTotalCount(String userId) {
+        return orderRepository.countByUserId(userId);
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

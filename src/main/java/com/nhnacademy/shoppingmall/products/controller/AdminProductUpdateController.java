@@ -1,5 +1,9 @@
 package com.nhnacademy.shoppingmall.products.controller;
 
+import com.nhnacademy.shoppingmall.categories.domain.Category;
+import com.nhnacademy.shoppingmall.categories.repository.impl.CategoryRepositoryImpl;
+import com.nhnacademy.shoppingmall.categories.service.CategoryService;
+import com.nhnacademy.shoppingmall.categories.service.impl.CategoryServiceImpl;
 import com.nhnacademy.shoppingmall.common.mvc.annotation.RequestMapping;
 import com.nhnacademy.shoppingmall.common.mvc.controller.BaseController;
 import com.nhnacademy.shoppingmall.products.domain.Product;
@@ -8,6 +12,8 @@ import com.nhnacademy.shoppingmall.products.service.ProductService;
 import com.nhnacademy.shoppingmall.products.service.impl.ProductServiceImpl;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+
+import java.util.List;
 
 @RequestMapping(method = RequestMapping.Method.GET, value = "/admin/product/update.do")
 public class AdminProductUpdateController implements BaseController {

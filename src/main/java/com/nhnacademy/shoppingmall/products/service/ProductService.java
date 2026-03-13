@@ -12,4 +12,6 @@ public interface ProductService {
     void updateProduct(Product product);
 
     void deleteProduct(int productId);
+
+    void updateStock(int productId, int quantityChange);
 }
