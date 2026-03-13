@@ -67,4 +67,9 @@ public class CategoryServiceImpl implements CategoryService {
 
         categoryRepository.deleteById(categoryId);
     }
+
+    @Override
+    public int getTotalCount() {
+        return categoryRepository.count();
+    }
 }

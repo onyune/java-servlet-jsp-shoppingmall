@@ -11,8 +11,11 @@ import java.sql.Statement;
 import java.sql.Timestamp;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 public class OrderRepositoryImpl implements OrderRepository {
+
+
     @Override
     public int save(Order order) {
         Connection connection = DbConnectionThreadLocal.getConnection();
@@ -76,6 +79,81 @@ public class OrderRepositoryImpl implements OrderRepository {
     }
 
     @Override
+    public Optional<Order> findById(int orderId) {
+        Connection connection = DbConnectionThreadLocal.getConnection();
+        String sql = "select * from Orders where order_id=?";
+
+        try(PreparedStatement psmt = connection.prepareStatement(sql);
+        ){
+            psmt.setInt(1, orderId);
+            try( ResultSet rs = psmt.executeQuery();){
+                if(rs.next()){
+                    Order order = new Order(
+                            rs.getInt("order_id"),
+                            rs.getTimestamp("order_date").toLocalDateTime(),
+                            rs.getInt("total_amount"),
+                            rs.getInt("used_point"),
+                            rs.getInt("saved_point"),
+                            rs.getString("status"),
+                            rs.getString("user_id")
+                    );
+                    return Optional.of(order);
+                }
+            }
+
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+        return Optional.empty();
+    }
+
+    @Override
+    public List<Order> findAll(int offset, int limit) {
+        Connection connection = DbConnectionThreadLocal.getConnection();
+        String sql = "select * from Orders order by order_date DESC LIMIT ? OFFSET ?";
+
+        List<Order> orderList = new ArrayList<>();
+        try(PreparedStatement psmt = connection.prepareStatement(sql);
+        ){
+            psmt.setInt(1, limit);
+            psmt.setInt(2, offset);
+            try( ResultSet rs = psmt.executeQuery();){
+                while(rs.next()){
+                    Order order = new Order(
+                            rs.getInt("order_id"),
+                            rs.getTimestamp("order_date").toLocalDateTime(),
+                            rs.getInt("total_amount"),
+                            rs.getInt("used_point"),
+                            rs.getInt("saved_point"),
+                            rs.getString("status"),
+                            rs.getString("user_id")
+                    );
+                    orderList.add(order);
+                }
+            }
+
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+        return orderList;
+    }
+
+    @Override
+    public int count() {
+        Connection connection = DbConnectionThreadLocal.getConnection();
+        String sql = "SELECT COUNT(*) FROM Orders";
+        try (PreparedStatement psmt = connection.prepareStatement(sql);
+             ResultSet rs = psmt.executeQuery()) {
+            if (rs.next()) {
+                return rs.getInt(1);
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+        return 0;
+    }
+
+    @Override
     public int countByUserId(String userId) {
         Connection connection = DbConnectionThreadLocal.getConnection();
         String sql = "select COUNT(*) from Orders where user_id=?";
@@ -89,14 +167,103 @@ public class OrderRepositoryImpl implements OrderRepository {
         }
         return 0;
     }
+
+    @Override
+    public int countById(int orderId) {
+        Connection connection = DbConnectionThreadLocal.getConnection();
+        String sql = "select COUNT(*) from Orders where order_id=?";
+        try(PreparedStatement psmt = connection.prepareStatement(sql);){
+            psmt.setInt(1, orderId);
+            try(ResultSet rs = psmt.executeQuery()){
+                if(rs.next()) return rs.getInt(1);
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+        return 0;
+    }
+
+    @Override
+    public List<Order> findAllBySearch(String searchType, String keyword, int offset, int limit) {
+        Connection connection = DbConnectionThreadLocal.getConnection();
+        String sql = "SELECT * FROM Orders WHERE ";
+
+        if ("orderId".equals(searchType)) {
+            sql += "order_id = ? ";
+        } else if ("userId".equals(searchType)) {
+            sql += "user_id LIKE ? ";
+        } else if ("totalAmount".equals(searchType)) {
+            sql += "total_amount >= ? ";
+        }
+        sql += "ORDER BY order_date DESC LIMIT ?, ?";
+
+        List<Order> orderList = new ArrayList<>();
+        try (PreparedStatement psmt = connection.prepareStatement(sql)) {
+            if ("orderId".equals(searchType) || "totalAmount".equals(searchType)) {
+                try {
+                    psmt.setInt(1, Integer.parseInt(keyword));
+                } catch (NumberFormatException e) {
+                    psmt.setInt(1, -1);
+                }
+            } else if ("userId".equals(searchType)) {
+                psmt.setString(1, "%" + keyword + "%");
+            }
+
+            psmt.setInt(2, offset);
+            psmt.setInt(3, limit);
+
+            try (ResultSet rs = psmt.executeQuery()) {
+                while (rs.next()) {
+                    Order order = new Order(
+                            rs.getInt("order_id"),
+                            rs.getTimestamp("order_date").toLocalDateTime(),
+                            rs.getInt("total_amount"),
+                            rs.getInt("used_point"),
+                            rs.getInt("saved_point"),
+                            rs.getString("status"),
+                            rs.getString("user_id")
+                    );
+                    orderList.add(order);
+                }
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+        return orderList;
+    }
+
+    @Override
+    public int countBySearch(String searchType, String keyword) {
+        Connection connection = DbConnectionThreadLocal.getConnection();
+        String sql = "SELECT COUNT(*) FROM Orders WHERE ";
+
+        if ("orderId".equals(searchType)) {
+            sql += "order_id = ?";
+        } else if ("userId".equals(searchType)) {
+            sql += "user_id LIKE ?";
+        } else if ("totalAmount".equals(searchType)) {
+            sql += "total_amount >= ?";
+        }
+
+        try (PreparedStatement psmt = connection.prepareStatement(sql)) {
+            if ("orderId".equals(searchType) || "totalAmount".equals(searchType)) {
+                try {
+                    psmt.setInt(1, Integer.parseInt(keyword));
+                } catch (NumberFormatException e) {
+                    psmt.setInt(1, -1);
+                }
+            } else if ("userId".equals(searchType)) {
+                psmt.setString(1, "%" + keyword + "%");
+            }
+
+            try (ResultSet rs = psmt.executeQuery()) {
+                if (rs.next()) {
+                    return rs.getInt(1);
+                }
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+        return 0;
+    }
 }
-
-
-
-
-
-
-
-
-
-

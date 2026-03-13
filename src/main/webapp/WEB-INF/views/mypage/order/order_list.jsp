@@ -8,7 +8,6 @@
         th, td { border: 1px solid #ddd; padding: 12px; text-align: center; vertical-align: middle; }
         th { background-color: #f8f9fa; }
 
-        /* 👇 행 전체 클릭을 위한 호버(Hover) 스타일 추가 */
         .clickable-row { cursor: pointer; transition: background-color 0.2s; }
         .clickable-row:hover { background-color: #e9ecef; }
 
@@ -22,10 +21,10 @@
 </head>
 <body>
 <div style="max-width: 800px; margin: auto; padding: 20px">
-    <h2>📦 내 주문 내역</h2>
+    <h2>주문 내역</h2>
 
     <div style="margin-bottom: 20px; text-align: right;">
-        <a href="/index.do" style="display: inline-block; padding: 8px 16px; font-size: 14px; color: #555; background-color: white; border: 1px solid #999; border-radius: 4px; text-decoration: none; transition: background-color 0.2s;"
+        <a href="/mypage/order/list.do" style="display: inline-block; padding: 8px 16px; font-size: 14px; color: #555; background-color: white; border: 1px solid #999; border-radius: 4px; text-decoration: none; transition: background-color 0.2s;"
            onmouseover="this.style.backgroundColor='#f0f0f0';" onmouseout="this.style.backgroundColor='white';">메인으로 돌아가기</a>
     </div>
 
@@ -38,6 +37,8 @@
             <th>사용 포인트</th>
             <th>적립 포인트</th>
             <th>상태</th>
+            <th>유저</th>
+
         </tr>
         </thead>
         <tbody>
@@ -53,6 +54,7 @@
                         <td style="color: red;">-${order.usedPoint}P</td>
                         <td style="color: green;">+${order.savedPoint}P</td>
                         <td>${order.status}</td>
+                        <td>${order.userId}</td>
                     </tr>
                 </c:forEach>
             </c:when>
@@ -68,8 +70,15 @@
     <c:if test="${totalPages > 0}">
         <div style="text-align: center; margin-top: 20px;">
             <div class="pagination">
-                <a href="/mypage/order/list.do?page=${currentPage - 1}"
-                   class="page-item ${currentPage <= 1 ? 'disabled' : ''}">이전</a>
+
+                <c:choose>
+                    <c:when test="${currentPage <= 1}">
+                        <a href="#" class="page-item disabled" onclick="return false;">이전</a>
+                    </c:when>
+                    <c:otherwise>
+                        <a href="/mypage/order/list.do?page=${currentPage - 1}" class="page-item">이전</a>
+                    </c:otherwise>
+                </c:choose>
 
                 <c:forEach var="i" begin="1" end="${totalPages}">
                     <a href="/mypage/order/list.do?page=${i}"
@@ -78,11 +87,26 @@
                     </a>
                 </c:forEach>
 
-                <a href="/mypage/order/list.do?page=${currentPage + 1}"
-                   class="page-item ${currentPage >= totalPages ? 'disabled' : ''}">다음</a>
+                <c:choose>
+                    <c:when test="${currentPage >= totalPages}">
+                        <a href="#" class="page-item disabled" onclick="return false;">다음</a>
+                    </c:when>
+                    <c:otherwise>
+                        <a href="/mypage/order/list.do?page=${currentPage + 1}" class="page-item">다음</a>
+                    </c:otherwise>
+                </c:choose>
+
             </div>
         </div>
     </c:if>
 </div>
+<script>
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('error') === 'unauthorized') {
+        alert('본인의 주문 내역만 확인할 수 있습니다.');
+
+        window.history.replaceState({}, document.title, window.location.pathname);
+    }
+</script>
 </body>
 </html>

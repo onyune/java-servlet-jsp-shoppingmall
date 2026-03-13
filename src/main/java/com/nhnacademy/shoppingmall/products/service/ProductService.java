@@ -17,4 +17,5 @@ public interface ProductService {
     void updateStock(int productId, int quantityChange);
     Page<Product> getProductsByKeyword(String keyword, int page, int pageSize);
     Page<Product> getProductsByCategory(int categoryId, int page, int pageSize);
+    int getTotalCount();
 }
