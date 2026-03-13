@@ -14,6 +14,8 @@ public interface ProductRepository {
     int update(Product product);
     int deleteByProductId(int productId);
     int count();
+
+    int updateStock(int productId, int quantityChange);
     int countByKeyword(String keyword);
     int countByCategoryId(int categoryId);
 }

@@ -62,7 +62,7 @@ public class FrontServlet extends HttpServlet {
             }
         } catch (Exception e) {
             log.error("FronServlet에서 에러 발생 !", e);
-            //DbConnectionThreadLocal.setSqlError(true);
+            DbConnectionThreadLocal.setSqlError(true);
             try {
                 resp.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR, e.getMessage());
             } catch (IOException ex) {
