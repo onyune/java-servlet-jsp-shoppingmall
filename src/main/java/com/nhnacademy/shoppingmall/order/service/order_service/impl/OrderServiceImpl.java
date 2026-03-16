@@ -8,6 +8,8 @@ import com.nhnacademy.shoppingmall.order.exception.OrderIdNotFoundException;
 import com.nhnacademy.shoppingmall.order.repository_order.OrderRepository;
 import com.nhnacademy.shoppingmall.order.repository_orderDetail.OrderDetailRepository;
 import com.nhnacademy.shoppingmall.order.service.order_service.OrderService;
+import com.nhnacademy.shoppingmall.point.domain.PointHistory;
+import com.nhnacademy.shoppingmall.point.repository.PointHistoryRepository;
 import com.nhnacademy.shoppingmall.products.service.ProductService;
 import com.nhnacademy.shoppingmall.user.service.UserService;
 import java.time.LocalDateTime;
@@ -20,12 +22,14 @@ public class OrderServiceImpl implements OrderService {
     private final OrderDetailRepository orderDetailRepository;
     private final UserService userService;
     private final ProductService productService;
+    private final PointHistoryRepository pointHistoryRepository;
 
-    public OrderServiceImpl(OrderRepository orderRepository, OrderDetailRepository orderDetailRepository, UserService userService, ProductService productService) {
+    public OrderServiceImpl(OrderRepository orderRepository, OrderDetailRepository orderDetailRepository, UserService userService, ProductService productService, PointHistoryRepository pointHistoryRepository) {
         this.orderRepository = orderRepository;
         this.orderDetailRepository = orderDetailRepository;
         this.userService = userService;
         this.productService = productService;
+        this.pointHistoryRepository = pointHistoryRepository;
     }
 
     @Override
@@ -59,11 +63,29 @@ public class OrderServiceImpl implements OrderService {
 
         if(usedPoint > 0){
             userService.usePoint(userId, usedPoint);
+            PointHistory usedHistory = new PointHistory(
+                    usedPoint,
+                    PointHistory.PointType.USE,
+                    LocalDateTime.now(),
+                    userId,
+                    generatedOrderid,
+                    "상품 결제 포인트 사용"
+            );
+            pointHistoryRepository.save(usedHistory);
         }
 
         new Thread(() -> {
             try {
                 userService.earnPoint(userId, rewardAmount);
+                PointHistory earnHistory = new PointHistory(
+                        rewardAmount,
+                        PointHistory.PointType.EARN,
+                        LocalDateTime.now(),
+                        userId,
+                        generatedOrderid,
+                        "상품 구매 리워드 적립"
+                );
+                pointHistoryRepository.save(earnHistory);
                 log.info("포인트 적립 성공 Point: +{}, User: {}", rewardAmount, userId);
             } catch (Exception e) {
                 log.error("포인트 적립 실패 User ID: {}, Error = {}", userId, e.getMessage());

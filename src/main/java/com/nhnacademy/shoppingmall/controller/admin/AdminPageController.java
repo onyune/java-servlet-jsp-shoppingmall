@@ -10,6 +10,8 @@ import com.nhnacademy.shoppingmall.order.repository_order.impl.OrderRepositoryIm
 import com.nhnacademy.shoppingmall.order.repository_orderDetail.impl.OrderDetailRepositoryImpl;
 import com.nhnacademy.shoppingmall.order.service.order_service.OrderService;
 import com.nhnacademy.shoppingmall.order.service.order_service.impl.OrderServiceImpl;
+import com.nhnacademy.shoppingmall.point.repository.PointHistoryRepository;
+import com.nhnacademy.shoppingmall.point.repository.impl.PointHistoryRepositoryImpl;
 import com.nhnacademy.shoppingmall.products.repository.impl.ProductRepositoryImpl;
 import com.nhnacademy.shoppingmall.products.service.ProductService;
 import com.nhnacademy.shoppingmall.products.service.impl.ProductServiceImpl;
@@ -34,7 +36,7 @@ public class AdminPageController implements BaseController {
         this.userService = new UserServiceImpl(new UserRepositoryImpl());
         this.categoryService = new CategoryServiceImpl(new CategoryRepositoryImpl());
         this.productService = new ProductServiceImpl(new ProductRepositoryImpl());
-        this.orderService = new OrderServiceImpl(new OrderRepositoryImpl(),new OrderDetailRepositoryImpl(), userService, productService);
+        this.orderService = new OrderServiceImpl(new OrderRepositoryImpl(),new OrderDetailRepositoryImpl(), userService, productService, new PointHistoryRepositoryImpl());
 
     }
 
