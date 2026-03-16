@@ -9,6 +9,7 @@ import com.nhnacademy.shoppingmall.order.repository_order.impl.OrderRepositoryIm
 import com.nhnacademy.shoppingmall.order.repository_orderDetail.impl.OrderDetailRepositoryImpl;
 import com.nhnacademy.shoppingmall.order.service.order_service.OrderService;
 import com.nhnacademy.shoppingmall.order.service.order_service.impl.OrderServiceImpl;
+import com.nhnacademy.shoppingmall.point.repository.impl.PointHistoryRepositoryImpl;
 import com.nhnacademy.shoppingmall.products.repository.impl.ProductRepositoryImpl;
 import com.nhnacademy.shoppingmall.products.service.impl.ProductServiceImpl;
 import com.nhnacademy.shoppingmall.user.repository.impl.UserRepositoryImpl;
@@ -25,7 +26,8 @@ public class AdminOrderListController implements BaseController {
                 new OrderRepositoryImpl(),
                 new OrderDetailRepositoryImpl(),
                 new UserServiceImpl(new UserRepositoryImpl()),
-                new ProductServiceImpl(new ProductRepositoryImpl()));
+                new ProductServiceImpl(new ProductRepositoryImpl()),
+                new PointHistoryRepositoryImpl());
     }
     
     @Override
