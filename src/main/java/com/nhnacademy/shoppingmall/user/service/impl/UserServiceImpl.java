@@ -34,7 +34,7 @@ public class UserServiceImpl implements UserService {
     public void saveUser(User user) {
         //todo#4-2 회원등록
         if(userRepository.countByUserId(user.getUserId()) > 0){
-            throw new UserAlreadyExistsException("이미 존재하는 아이디입니다.");
+            throw new UserAlreadyExistsException(user.getUserId());
         }
         userRepository.save(user);
     }
