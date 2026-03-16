@@ -41,8 +41,8 @@ public class SignupController implements BaseController {
             return "redirect:/login.do";
         } catch (Exception e) {
             log.error("회원가입 실패: {}", e.getMessage());
-            req.setAttribute("errorMessage", "회원가입 중 오류 발생");
-            return "/shop/signup/singup_form";
+            req.setAttribute("errorMessage", e.getMessage());
+            return "shop/signup/signup_form";
         }
     }
 }
