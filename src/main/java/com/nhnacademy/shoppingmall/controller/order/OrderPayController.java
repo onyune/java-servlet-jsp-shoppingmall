@@ -1,38 +1,24 @@
-package com.nhnacademy.shoppingmall.order.controller;
+package com.nhnacademy.shoppingmall.controller.order;
 
 import com.nhnacademy.shoppingmall.cart.domain.CartItem;
+import com.nhnacademy.shoppingmall.common.mvc.annotation.Inject;
 import com.nhnacademy.shoppingmall.common.mvc.annotation.RequestMapping;
+import com.nhnacademy.shoppingmall.common.mvc.annotation.Tx;
 import com.nhnacademy.shoppingmall.common.mvc.controller.BaseController;
-import com.nhnacademy.shoppingmall.order.repository_order.impl.OrderRepositoryImpl;
-import com.nhnacademy.shoppingmall.order.repository_orderDetail.impl.OrderDetailRepositoryImpl;
 import com.nhnacademy.shoppingmall.order.service.order_service.OrderService;
-import com.nhnacademy.shoppingmall.order.service.order_service.impl.OrderServiceImpl;
-import com.nhnacademy.shoppingmall.point.repository.impl.PointHistoryRepositoryImpl;
-import com.nhnacademy.shoppingmall.products.repository.impl.ProductRepositoryImpl;
-import com.nhnacademy.shoppingmall.products.service.impl.ProductServiceImpl;
 import com.nhnacademy.shoppingmall.user.domain.User;
-import com.nhnacademy.shoppingmall.user.repository.impl.UserRepositoryImpl;
-import com.nhnacademy.shoppingmall.user.service.impl.UserServiceImpl;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
+import java.util.List;
 import lombok.extern.slf4j.Slf4j;
 
-import java.util.List;
-
 @Slf4j
+@Tx
 @RequestMapping(method = RequestMapping.Method.POST, value = "/order/pay.do")
 public class OrderPayController implements BaseController {
-    private final OrderService orderService;
-
-    public OrderPayController() {
-        this.orderService = new OrderServiceImpl(
-                new OrderRepositoryImpl(),
-                new OrderDetailRepositoryImpl(),
-                new UserServiceImpl(new UserRepositoryImpl()),
-                new ProductServiceImpl(new ProductRepositoryImpl()),
-                new PointHistoryRepositoryImpl());
-    }
+    @Inject
+    private OrderService orderService;
 
     @Override
     public String execute(HttpServletRequest req, HttpServletResponse resp) {

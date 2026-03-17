@@ -10,7 +10,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 
-@WebFilter(urlPatterns = "/mypage/*")
+@WebFilter(urlPatterns = {"/mypage/*", "/order/*", "/cart/*"})
 @Slf4j
 public class LoginCheckFilter extends HttpFilter {
     @Override

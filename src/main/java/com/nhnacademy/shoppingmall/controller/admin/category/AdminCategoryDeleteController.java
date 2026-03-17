@@ -1,20 +1,22 @@
 package com.nhnacademy.shoppingmall.controller.admin.category;
 
 import com.nhnacademy.shoppingmall.categories.exception.CategoryNotFoundException;
-import com.nhnacademy.shoppingmall.categories.repository.impl.CategoryRepositoryImpl;
 import com.nhnacademy.shoppingmall.categories.service.CategoryService;
-import com.nhnacademy.shoppingmall.categories.service.impl.CategoryServiceImpl;
+import com.nhnacademy.shoppingmall.common.mvc.annotation.Inject;
 import com.nhnacademy.shoppingmall.common.mvc.annotation.RequestMapping;
 import com.nhnacademy.shoppingmall.common.mvc.annotation.RequestMapping.Method;
+import com.nhnacademy.shoppingmall.common.mvc.annotation.Tx;
 import com.nhnacademy.shoppingmall.common.mvc.controller.BaseController;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
+@Tx
 @RequestMapping(method = Method.POST, value = "/admin/category/delete.do")
 public class AdminCategoryDeleteController implements BaseController {
-    private final CategoryService categoryService = new CategoryServiceImpl(new CategoryRepositoryImpl());
+    @Inject
+    private CategoryService categoryService;
 
     @Override
     public String execute(HttpServletRequest req, HttpServletResponse resp) {

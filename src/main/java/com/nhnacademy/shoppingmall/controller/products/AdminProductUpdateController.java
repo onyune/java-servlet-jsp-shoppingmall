@@ -1,30 +1,27 @@
-package com.nhnacademy.shoppingmall.products.controller;
+package com.nhnacademy.shoppingmall.controller.products;
 
 import com.nhnacademy.shoppingmall.categories.domain.Category;
-import com.nhnacademy.shoppingmall.categories.repository.impl.CategoryRepositoryImpl;
 import com.nhnacademy.shoppingmall.categories.service.CategoryService;
-import com.nhnacademy.shoppingmall.categories.service.impl.CategoryServiceImpl;
+import com.nhnacademy.shoppingmall.common.mvc.annotation.Inject;
 import com.nhnacademy.shoppingmall.common.mvc.annotation.RequestMapping;
+import com.nhnacademy.shoppingmall.common.mvc.annotation.Tx;
 import com.nhnacademy.shoppingmall.common.mvc.controller.BaseController;
 import com.nhnacademy.shoppingmall.products.domain.Product;
-import com.nhnacademy.shoppingmall.products.repository.impl.ProductRepositoryImpl;
 import com.nhnacademy.shoppingmall.products.service.ProductService;
-import com.nhnacademy.shoppingmall.products.service.impl.ProductServiceImpl;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.util.List;
 import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
+@Tx(readOnly = true)
 @RequestMapping(method = RequestMapping.Method.GET, value = "/admin/product/update.do")
 public class AdminProductUpdateController implements BaseController {
-    private final ProductService productService;
-    private final CategoryService categoryService;
+    @Inject
+    private  ProductService productService;
+    @Inject
+    private  CategoryService categoryService;
 
-    public AdminProductUpdateController() {
-        this.productService = new ProductServiceImpl(new ProductRepositoryImpl());
-        this.categoryService = new CategoryServiceImpl(new CategoryRepositoryImpl());
-    }
 
     @Override
     public String execute(HttpServletRequest req, HttpServletResponse resp) {

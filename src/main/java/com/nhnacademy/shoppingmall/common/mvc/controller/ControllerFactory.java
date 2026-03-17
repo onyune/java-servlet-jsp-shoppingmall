@@ -38,6 +38,7 @@ public class ControllerFactory {
                         String[] paths = requestMapping.value();
 
                         Object rawInstance = clazz.getDeclaredConstructor().newInstance();
+
                         injectFields(rawInstance);
 
                         Object instance;

@@ -1,12 +1,12 @@
-package com.nhnacademy.shoppingmall.products.controller;
+package com.nhnacademy.shoppingmall.controller.products;
 
 import com.nhnacademy.shoppingmall.categories.domain.Category;
+import com.nhnacademy.shoppingmall.common.mvc.annotation.Inject;
 import com.nhnacademy.shoppingmall.common.mvc.annotation.RequestMapping;
+import com.nhnacademy.shoppingmall.common.mvc.annotation.Tx;
 import com.nhnacademy.shoppingmall.common.mvc.controller.BaseController;
 import com.nhnacademy.shoppingmall.products.domain.Product;
-import com.nhnacademy.shoppingmall.products.repository.impl.ProductRepositoryImpl;
 import com.nhnacademy.shoppingmall.products.service.ProductService;
-import com.nhnacademy.shoppingmall.products.service.impl.ProductServiceImpl;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -18,13 +18,11 @@ import java.util.List;
 import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
+@Tx
 @RequestMapping(method = RequestMapping.Method.POST, value = "/admin/product/register.do")
 public class AdminProductRegisterController implements BaseController {
-    private final ProductService productService;
-
-    public AdminProductRegisterController() {
-        this.productService = new ProductServiceImpl(new ProductRepositoryImpl());
-    }
+    @Inject
+    private  ProductService productService;
 
     @Override
     public String execute(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {

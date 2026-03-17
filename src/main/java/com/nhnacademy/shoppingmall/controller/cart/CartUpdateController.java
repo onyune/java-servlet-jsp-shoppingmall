@@ -1,4 +1,4 @@
-package com.nhnacademy.shoppingmall.cart.controller;
+package com.nhnacademy.shoppingmall.controller.cart;
 
 import com.nhnacademy.shoppingmall.cart.domain.CartItem;
 import com.nhnacademy.shoppingmall.common.mvc.annotation.RequestMapping;
@@ -6,7 +6,6 @@ import com.nhnacademy.shoppingmall.common.mvc.controller.BaseController;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
-
 import java.util.List;
 
 @RequestMapping(method = RequestMapping.Method.POST, value = "/cart/update.do")
