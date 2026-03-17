@@ -1,19 +1,53 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 
+<style>
+    #recent-products-section .card {
+        transition: all 0.3s ease-in-out;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    }
+
+    #recent-products-section .card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        border-color: #0d6efd;
+    }
+</style>
+
 <c:if test="${not empty recentProducts}">
-    <h5>최근 본 상품</h5>
-    <div class="row row-cols-5">
+    <div id="recent-products-section">
+        <h5 class="mt-5 mb-3 fw-bold"> 최근 본 상품</h5>
+    <div class="row row-cols-2 row-cols-md-4 row-cols-lg-5 g-3">
+
         <c:forEach var="product" items="${recentProducts}">
-            <div class="col">
-                <a href="/product/detail.do?productId=${product.productId}">
-                    <img src="${product.productImage}" width="100%" alt="${product.productName}">
-                    <p>${product.productName}</p>
-                    <p>${product.productPrice}원</p>
-                </a>
-            </div>
-        </c:forEach>
+
+        <div class="col">
+            <a href="/product/detail.do?productId=${product.productId}" class="text-decoration-none text-dark">
+
+                <div class="card h-100 shadow-sm border-0 bg-light">
+
+                    <img src="${pageContext.request.contextPath}${not empty product.productImage ? product.productImage : '/resources/no-image.png'}"
+                         onerror="this.onerror=null; this.src='${pageContext.request.contextPath}/resources/no-image.png';"
+                         class="card-img-top rounded-top"
+                         style="height: 150px; object-fit: contain;"
+                         alt="${product.productName}">
+
+                    <div class="card-body p-3 text-center">
+                        <h6 class="card-title text-truncate mb-1" style="font-size: 0.9rem;">
+                                ${product.productName}
+                        </h6>
+                        <p class="card-text fw-bold text-primary mb-0" style="font-size: 1rem;">
+                                ${product.productPrice}원
+                        </p>
+                    </div>
+                </div>
+
+            </a>
+
+        </div>
+    </c:forEach>
     </div>
+</div>
 </c:if>
 
 <form class="d-flex gap-2 mb-4" action="/index.do" method="get">
@@ -34,12 +68,20 @@
     </div>
 </c:if>
 
-<div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-3">
+<div class="row row-cols-1 row-cols-sm-2 row-cols-md-4 g-4">
     <c:forEach var="product" items="${productList}">
         <div class="col">
-            <div class="card shadow-sm">
-                <img src="${pageContext.request.contextPath}${product.productImage}"
-                     class="card-img-top" width="100%" height="225" alt="${product.productName}">
+            <div class="card h-100 product-card shadow-sm position-relative">
+                <span class="position-absolute top-0 start-0 badge rounded-pill bg-danger m-2" style="z-index: 1;">
+                    NEW
+                </span>
+
+            <div class="card shadow-sm h-100 border-0"> <div style="background-color: #f8f9fa; border-radius: 6px 6px 0 0;">
+                <img src="${pageContext.request.contextPath}${not empty product.productImage ? product.productImage : '/resources/no-image.png'}"
+                     onerror="this.onerror=null; this.src='${pageContext.request.contextPath}/resources/no-image.png';"
+                     class="card-img-top" width="100%" height="225" alt="${product.productName}"
+                     style="object-fit: contain;">
+            </div>
                 <div class="card-body">
                     <h5 class="card-title">${product.productName}</h5>
                     <p class="card-text">${product.productPrice}원</p>
