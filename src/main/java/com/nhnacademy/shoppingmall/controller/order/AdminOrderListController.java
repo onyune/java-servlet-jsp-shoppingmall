@@ -1,35 +1,22 @@
-package com.nhnacademy.shoppingmall.order.controller;
+package com.nhnacademy.shoppingmall.controller.order;
 
+import com.nhnacademy.shoppingmall.common.mvc.annotation.Inject;
 import com.nhnacademy.shoppingmall.common.mvc.annotation.RequestMapping;
 import com.nhnacademy.shoppingmall.common.mvc.annotation.RequestMapping.Method;
+import com.nhnacademy.shoppingmall.common.mvc.annotation.Tx;
 import com.nhnacademy.shoppingmall.common.mvc.controller.BaseController;
 import com.nhnacademy.shoppingmall.common.page.Page;
 import com.nhnacademy.shoppingmall.order.domain.Order;
-import com.nhnacademy.shoppingmall.order.repository_order.impl.OrderRepositoryImpl;
-import com.nhnacademy.shoppingmall.order.repository_orderDetail.impl.OrderDetailRepositoryImpl;
 import com.nhnacademy.shoppingmall.order.service.order_service.OrderService;
-import com.nhnacademy.shoppingmall.order.service.order_service.impl.OrderServiceImpl;
-import com.nhnacademy.shoppingmall.point.repository.impl.PointHistoryRepositoryImpl;
-import com.nhnacademy.shoppingmall.products.repository.impl.ProductRepositoryImpl;
-import com.nhnacademy.shoppingmall.products.service.impl.ProductServiceImpl;
-import com.nhnacademy.shoppingmall.user.repository.impl.UserRepositoryImpl;
-import com.nhnacademy.shoppingmall.user.service.impl.UserServiceImpl;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
+@Tx(readOnly = true)
 @RequestMapping(method = Method.GET, value = "/admin/order/list.do")
 public class AdminOrderListController implements BaseController {
-    private final OrderService orderService;
+    @Inject
+    private  OrderService orderService;
 
-    public AdminOrderListController() {
-        this.orderService = new OrderServiceImpl(
-                new OrderRepositoryImpl(),
-                new OrderDetailRepositoryImpl(),
-                new UserServiceImpl(new UserRepositoryImpl()),
-                new ProductServiceImpl(new ProductRepositoryImpl()),
-                new PointHistoryRepositoryImpl());
-    }
-    
     @Override
     public String execute(HttpServletRequest req, HttpServletResponse resp) {
         String pageParm = req.getParameter("page");

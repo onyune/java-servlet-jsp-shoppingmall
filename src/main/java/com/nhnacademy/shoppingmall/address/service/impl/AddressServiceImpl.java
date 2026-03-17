@@ -1,13 +1,14 @@
 package com.nhnacademy.shoppingmall.address.service.impl;
 
 import com.nhnacademy.shoppingmall.address.domain.Address;
-import com.nhnacademy.shoppingmall.user.exception.UserNotFoundException;
 import com.nhnacademy.shoppingmall.address.repository.AddressRepository;
 import com.nhnacademy.shoppingmall.address.service.AddressService;
+import com.nhnacademy.shoppingmall.user.exception.UserNotFoundException;
 import java.util.List;
 import java.util.Optional;
 
 public class AddressServiceImpl implements AddressService {
+
     private final AddressRepository addressRepository;
 
     public AddressServiceImpl(AddressRepository addressRepository) {

@@ -10,14 +10,15 @@ import java.util.List;
 public class ProductServiceImpl implements ProductService {
     private final ProductRepository productRepository;
 
+    public ProductServiceImpl(ProductRepository productRepository) {
+        this.productRepository = productRepository;
+    }
+
     @Override
     public void updateStock(int productId, int quantityChange) {
         productRepository.updateStock(productId, quantityChange);
     }
 
-    public ProductServiceImpl(ProductRepository productRepository) {
-        this.productRepository = productRepository;
-    }
 
     @Override
     public Page<Product> getAllProducts(int page, int pageSize) {

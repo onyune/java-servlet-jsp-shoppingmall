@@ -10,7 +10,7 @@ import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
 public class PointHistoryServiceImpl implements PointHistoryService {
-    private final PointHistoryRepository pointHistoryRepository;
+    private  PointHistoryRepository pointHistoryRepository;
 
     public PointHistoryServiceImpl(PointHistoryRepository pointHistoryRepository) {
         this.pointHistoryRepository = pointHistoryRepository;

@@ -1,31 +1,27 @@
 package com.nhnacademy.shoppingmall.controller.index;
 
-import com.nhnacademy.shoppingmall.categories.repository.impl.CategoryRepositoryImpl;
 import com.nhnacademy.shoppingmall.categories.service.CategoryService;
-import com.nhnacademy.shoppingmall.categories.service.impl.CategoryServiceImpl;
+import com.nhnacademy.shoppingmall.common.mvc.annotation.Inject;
 import com.nhnacademy.shoppingmall.common.mvc.annotation.RequestMapping;
+import com.nhnacademy.shoppingmall.common.mvc.annotation.Tx;
 import com.nhnacademy.shoppingmall.common.mvc.controller.BaseController;
 import com.nhnacademy.shoppingmall.common.page.Page;
 import com.nhnacademy.shoppingmall.common.util.RecentProductCookieManager;
 import com.nhnacademy.shoppingmall.products.domain.Product;
-import com.nhnacademy.shoppingmall.products.repository.impl.ProductRepositoryImpl;
 import com.nhnacademy.shoppingmall.products.service.ProductService;
-import com.nhnacademy.shoppingmall.products.service.impl.ProductServiceImpl;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.util.List;
 import java.util.Objects;
 
+@Tx(readOnly = true)
 @RequestMapping(method = RequestMapping.Method.GET,value = {"/index.do"})
 public class IndexController implements BaseController {
-    private final ProductService productService;
-    private final CategoryService categoryService;
+    @Inject
+    private ProductService productService;
+    @Inject
+    private CategoryService categoryService;
 
-    public IndexController() {
-        this.productService = new ProductServiceImpl(new ProductRepositoryImpl());
-        this.categoryService = new CategoryServiceImpl(new CategoryRepositoryImpl());
-
-    }
 
     @Override
     public String execute(HttpServletRequest req, HttpServletResponse resp) {

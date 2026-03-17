@@ -1,24 +1,27 @@
 package com.nhnacademy.shoppingmall.controller.auth;
 
+import com.nhnacademy.shoppingmall.common.mvc.annotation.Inject;
 import com.nhnacademy.shoppingmall.common.mvc.annotation.RequestMapping;
 import com.nhnacademy.shoppingmall.common.mvc.annotation.RequestMapping.Method;
+import com.nhnacademy.shoppingmall.common.mvc.annotation.Tx;
 import com.nhnacademy.shoppingmall.common.mvc.controller.BaseController;
 import com.nhnacademy.shoppingmall.point.domain.PointHistory;
 import com.nhnacademy.shoppingmall.thread.channel.RequestChannel;
 import com.nhnacademy.shoppingmall.thread.request.impl.PointChannelRequest;
 import com.nhnacademy.shoppingmall.user.domain.User;
-import com.nhnacademy.shoppingmall.user.repository.impl.UserRepositoryImpl;
+import com.nhnacademy.shoppingmall.user.exception.UserAlreadyExistsException;
 import com.nhnacademy.shoppingmall.user.service.UserService;
-import com.nhnacademy.shoppingmall.user.service.impl.UserServiceImpl;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
+@Tx
 @RequestMapping(method = Method.POST, value = "/signupAction.do")
 public class SignupController implements BaseController {
     private final static String COMMENT = "회원가입";
-    private final UserService userService = new UserServiceImpl(new UserRepositoryImpl());
+    @Inject
+    private UserService userService;
     @Override
     public String execute(HttpServletRequest req, HttpServletResponse resp) {
         String userId = req.getParameter("user_id");
@@ -39,7 +42,7 @@ public class SignupController implements BaseController {
             }
             log.info("회원가입 성공: {}", userId  );
             return "redirect:/login.do";
-        } catch (Exception e) {
+        } catch (UserAlreadyExistsException e) {
             log.error("회원가입 실패: {}", e.getMessage());
             req.setAttribute("errorMessage", e.getMessage());
             return "shop/signup/signup_form";

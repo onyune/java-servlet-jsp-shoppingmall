@@ -9,6 +9,7 @@ import com.nhnacademy.shoppingmall.common.page.Page;
 import java.util.List;
 
 public class CategoryServiceImpl implements CategoryService {
+
     private final CategoryRepository categoryRepository;
 
     public CategoryServiceImpl(CategoryRepository categoryRepository) {

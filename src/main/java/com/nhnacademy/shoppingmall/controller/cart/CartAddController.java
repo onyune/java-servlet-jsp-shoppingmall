@@ -1,26 +1,24 @@
-package com.nhnacademy.shoppingmall.cart.controller;
+package com.nhnacademy.shoppingmall.controller.cart;
 
 import com.nhnacademy.shoppingmall.cart.domain.CartItem;
+import com.nhnacademy.shoppingmall.common.mvc.annotation.Inject;
 import com.nhnacademy.shoppingmall.common.mvc.annotation.RequestMapping;
+import com.nhnacademy.shoppingmall.common.mvc.annotation.Tx;
 import com.nhnacademy.shoppingmall.common.mvc.controller.BaseController;
 import com.nhnacademy.shoppingmall.products.domain.Product;
-import com.nhnacademy.shoppingmall.products.repository.impl.ProductRepositoryImpl;
 import com.nhnacademy.shoppingmall.products.service.ProductService;
-import com.nhnacademy.shoppingmall.products.service.impl.ProductServiceImpl;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
-
 import java.util.ArrayList;
 import java.util.List;
 
+@Tx
 @RequestMapping(method = RequestMapping.Method.POST, value = "/cart/add.do")
 public class CartAddController implements BaseController {
-    private final ProductService productService;
+    @Inject
+    private ProductService productService;
 
-    public CartAddController() {
-        this.productService = new ProductServiceImpl(new ProductRepositoryImpl());
-    }
 
     @Override
     public String execute(HttpServletRequest req, HttpServletResponse resp) {

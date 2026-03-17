@@ -1,29 +1,29 @@
 package com.nhnacademy.shoppingmall.controller.auth;
 
+import com.nhnacademy.shoppingmall.common.mvc.annotation.Inject;
 import com.nhnacademy.shoppingmall.common.mvc.annotation.RequestMapping;
+import com.nhnacademy.shoppingmall.common.mvc.annotation.Tx;
 import com.nhnacademy.shoppingmall.common.mvc.controller.BaseController;
 import com.nhnacademy.shoppingmall.point.domain.PointHistory;
 import com.nhnacademy.shoppingmall.thread.channel.RequestChannel;
 import com.nhnacademy.shoppingmall.thread.request.impl.PointChannelRequest;
 import com.nhnacademy.shoppingmall.user.domain.User;
-import com.nhnacademy.shoppingmall.user.repository.impl.UserRepositoryImpl;
+import com.nhnacademy.shoppingmall.user.exception.UserNotFoundException;
 import com.nhnacademy.shoppingmall.user.service.UserService;
-import com.nhnacademy.shoppingmall.user.service.impl.UserServiceImpl;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import java.time.LocalDate;
 import lombok.extern.slf4j.Slf4j;
 
-import javax.transaction.Transactional;
-
-@Transactional
 @Slf4j
+@Tx
 @RequestMapping(method = RequestMapping.Method.POST, value = "/loginAction.do")
 public class LoginPostController implements BaseController {
     private final static String COMMENT = "일일 포인트 지급";
 
-    private final UserService userService = new UserServiceImpl(new UserRepositoryImpl());
+    @Inject
+    private UserService userService;
 
     @Override
     public String execute(HttpServletRequest req, HttpServletResponse resp) {
@@ -59,10 +59,10 @@ public class LoginPostController implements BaseController {
 
             return "redirect:/index.do";
 
-        } catch (Exception e) {
+        } catch (UserNotFoundException e) {
             log.error("로그인 실패: {}", e.getMessage());
+            req.setAttribute("errorMessage", "아이디 또는 비밀번호가 일치하지 않습니다.");
+            return "shop/login/login_form";
         }
-        req.setAttribute("errorMessage", "아이디 또는 비밀번호가 일치하지 않습니다.");
-        return "shop/login/login_form";
     }
 }

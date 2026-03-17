@@ -1,4 +1,4 @@
-package com.nhnacademy.shoppingmall.order.controller;
+package com.nhnacademy.shoppingmall.controller.order;
 
 import com.nhnacademy.shoppingmall.common.mvc.annotation.RequestMapping;
 import com.nhnacademy.shoppingmall.common.mvc.controller.BaseController;

@@ -1,22 +1,20 @@
-package com.nhnacademy.shoppingmall.products.controller;
+package com.nhnacademy.shoppingmall.controller.products;
 
+import com.nhnacademy.shoppingmall.common.mvc.annotation.Inject;
 import com.nhnacademy.shoppingmall.common.mvc.annotation.RequestMapping;
+import com.nhnacademy.shoppingmall.common.mvc.annotation.Tx;
 import com.nhnacademy.shoppingmall.common.mvc.controller.BaseController;
 import com.nhnacademy.shoppingmall.common.page.Page;
 import com.nhnacademy.shoppingmall.products.domain.Product;
-import com.nhnacademy.shoppingmall.products.repository.impl.ProductRepositoryImpl;
 import com.nhnacademy.shoppingmall.products.service.ProductService;
-import com.nhnacademy.shoppingmall.products.service.impl.ProductServiceImpl;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
+@Tx(readOnly = true)
 @RequestMapping(method = RequestMapping.Method.GET, value = "/admin/product/list.do")
 public class AdminProductListController implements BaseController {
-    private final ProductService productService;
-
-    public AdminProductListController() {
-        this.productService = new ProductServiceImpl(new ProductRepositoryImpl());
-    }
+    @Inject
+    private ProductService productService;
 
     @Override
     public String execute(HttpServletRequest req, HttpServletResponse resp) {
