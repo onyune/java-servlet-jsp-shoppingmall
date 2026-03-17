@@ -295,8 +295,10 @@ public class ProductRepositoryImpl implements ProductRepository {
     @Override
     public int deleteByProductId(int productId) {
         Connection connection = DbConnectionThreadLocal.getConnection();
-        String sql1 = "DELETE FROM products_category WHERE products_id=?";
-        String sql2 = "DELETE FROM Products WHERE products_id=?";
+        String sql1 = "DELETE FROM Order_Details WHERE products_id=?";
+        String sql2 = "DELETE FROM products_category WHERE products_id=?";
+        String sql3 = "DELETE FROM Products WHERE products_id=?";
+
 
         try {
             try (PreparedStatement psmt1 = connection.prepareStatement(sql1)) {
@@ -305,10 +307,15 @@ public class ProductRepositoryImpl implements ProductRepository {
             }
             try (PreparedStatement psmt2 = connection.prepareStatement(sql2)) {
                 psmt2.setInt(1, productId);
-                return psmt2.executeUpdate();
+                psmt2.executeUpdate();
+            }
+            try(PreparedStatement psmt3 = connection.prepareStatement(sql3)){
+                psmt3.setInt(1, productId);
+                return psmt3.executeUpdate();
             }
         } catch (SQLException e) {
             throw new RuntimeException(e);
+
         }
     }
 
