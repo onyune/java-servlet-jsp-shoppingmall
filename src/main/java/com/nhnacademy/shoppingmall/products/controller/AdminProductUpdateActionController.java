@@ -20,60 +20,41 @@ import java.util.List;
 public class AdminProductUpdateActionController implements BaseController {
     private final ProductService productService;
 
-    public AdminProductUpdateActionController () {
+    public AdminProductUpdateActionController() {
         this.productService = new ProductServiceImpl(new ProductRepositoryImpl());
     }
 
     @Override
-    public String execute(HttpServletRequest req, HttpServletResponse resp) {
-        try{
-            int productId = Integer.parseInt(req.getParameter("productId"));
-            String productName = req.getParameter("productName");
-            int price = Integer.parseInt(req.getParameter("productPrice"));
-            int stock = Integer.parseInt(req.getParameter("productStock"));
-            String[] categoryIdsStr = req.getParameterValues("categoryIds");
-            List<Category> categories = new ArrayList<>();
-            if (categoryIdsStr != null) {
-                for (String id : categoryIdsStr) {
-                    categories.add(new Category(Integer.parseInt(id), null));
-                }
-            }
-            Product product = productService.getProduct(productId);
+    public String execute(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
 
-            String fileName = product.getProductImage();
-
-            Part filePart = req.getPart("productImage");
-
-            if (filePart != null && filePart.getSize() > 0) {
-                byte[] bytes = filePart.getInputStream().readAllBytes();
-                String base64 = Base64.getEncoder().encodeToString(bytes);
-                String mimeType = filePart.getContentType();
-                fileName = "data:" + mimeType + ";base64," + base64;
-            }
-
-            Product updatedProduct = new Product(productId, productName, price, stock, fileName, categories);
-
-            productService.updateProduct(updatedProduct);
-
-            return "redirect:/admin/product/list.do";
-
-        } catch (ServletException e) {
-            throw new RuntimeException(e);
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }catch (Exception e){
-            e.printStackTrace();
-            String errorId = req.getParameter("productId");
-            return "redirect:/admin/product/update.do?productId=" + errorId;
-        }
-    }
-    private String extractFileName(Part part){
-        String contentDisp = part.getHeader("content-disposition");
-        for(String token : contentDisp.split(";")){
-            if(token.trim().startsWith("filename")){
-                return token.substring(token.indexOf("=") + 2, token.length() - 1);
+        int productId = Integer.parseInt(req.getParameter("productId"));
+        String productName = req.getParameter("productName");
+        int price = Integer.parseInt(req.getParameter("productPrice"));
+        int stock = Integer.parseInt(req.getParameter("productStock"));
+        String[] categoryIdsStr = req.getParameterValues("categoryIds");
+        List<Category> categories = new ArrayList<>();
+        if (categoryIdsStr != null) {
+            for (String id : categoryIdsStr) {
+                categories.add(new Category(Integer.parseInt(id), null));
             }
         }
-        return "";
+        Product product = productService.getProduct(productId);
+
+        String fileName = product.getProductImage();
+
+        Part filePart = req.getPart("productImage");
+
+        if (filePart != null && filePart.getSize() > 0) {
+            byte[] bytes = filePart.getInputStream().readAllBytes();
+            String base64 = Base64.getEncoder().encodeToString(bytes);
+            String mimeType = filePart.getContentType();
+            fileName = "data:" + mimeType + ";base64," + base64;
+        }
+
+        Product updatedProduct = new Product(productId, productName, price, stock, fileName, categories);
+
+        productService.updateProduct(updatedProduct);
+
+        return "redirect:/admin/product/list.do";
     }
 }

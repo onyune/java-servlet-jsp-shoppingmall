@@ -7,6 +7,7 @@ import com.nhnacademy.shoppingmall.point.domain.PointHistory;
 import com.nhnacademy.shoppingmall.thread.channel.RequestChannel;
 import com.nhnacademy.shoppingmall.thread.request.impl.PointChannelRequest;
 import com.nhnacademy.shoppingmall.user.domain.User;
+import com.nhnacademy.shoppingmall.user.exception.UserAlreadyExistsException;
 import com.nhnacademy.shoppingmall.user.repository.impl.UserRepositoryImpl;
 import com.nhnacademy.shoppingmall.user.service.UserService;
 import com.nhnacademy.shoppingmall.user.service.impl.UserServiceImpl;
@@ -39,7 +40,7 @@ public class SignupController implements BaseController {
             }
             log.info("회원가입 성공: {}", userId  );
             return "redirect:/login.do";
-        } catch (Exception e) {
+        } catch (UserAlreadyExistsException e) {
             log.error("회원가입 실패: {}", e.getMessage());
             req.setAttribute("errorMessage", e.getMessage());
             return "shop/signup/signup_form";

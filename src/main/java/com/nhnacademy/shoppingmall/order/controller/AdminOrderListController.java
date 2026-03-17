@@ -19,6 +19,7 @@ import jakarta.servlet.http.HttpServletResponse;
 
 @RequestMapping(method = Method.GET, value = "/admin/order/list.do")
 public class AdminOrderListController implements BaseController {
+
     private final OrderService orderService;
 
     public AdminOrderListController() {

@@ -45,7 +45,7 @@ public class UserModifyController implements BaseController {
             User updateUser = userService.getUser(newUser.getUserId());
             req.getSession(false).setAttribute("user", updateUser);
 
-        } catch (Exception e) {
+        } catch (UserNotFoundException e) {
             log.error("유저 정보를 업데이트 하는데 실패했습니다.", e);
             req.setAttribute("errorMessage", "회원 정보 수정에 실패했습니다.");
             req.setAttribute("user", user);

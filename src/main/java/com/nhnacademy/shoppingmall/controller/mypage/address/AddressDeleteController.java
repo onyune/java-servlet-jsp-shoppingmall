@@ -1,6 +1,7 @@
 package com.nhnacademy.shoppingmall.controller.mypage.address;
 
 import com.nhnacademy.shoppingmall.address.domain.Address;
+import com.nhnacademy.shoppingmall.address.exception.ForbiddenException;
 import com.nhnacademy.shoppingmall.address.repository.impl.AddressRepositoryImpl;
 import com.nhnacademy.shoppingmall.address.service.AddressService;
 import com.nhnacademy.shoppingmall.address.service.impl.AddressServiceImpl;
@@ -14,7 +15,7 @@ import jakarta.servlet.http.HttpSession;
 import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
-@RequestMapping(method= Method.POST, value = "/mypage/address/delete.do")
+@RequestMapping(method = Method.POST, value = "/mypage/address/delete.do")
 public class AddressDeleteController implements BaseController {
     private final AddressService addressService = new AddressServiceImpl(new AddressRepositoryImpl());
 
@@ -24,19 +25,17 @@ public class AddressDeleteController implements BaseController {
         User user = (User) session.getAttribute("user");
 
         int addressId = Integer.parseInt(req.getParameter("addressId"));
-        try{
-            Address existing = addressService.getAddressById(addressId).orElseThrow(()-> new IllegalArgumentException("존재하지 않는 주소입니다."));
 
-            if (!existing.getUserId().equals(user.getUserId())) {
-                log.warn("주소 소유권 불일치 - userId: {}, addressId: {}", user.getUserId(), addressId);
-                resp.sendError(HttpServletResponse.SC_FORBIDDEN);
-                return null;
-            }
-            addressService.removeAddress(addressId);
-            log.info("주소 삭제 성공");
-        } catch (Exception e) {
-            log.error("주소 삭제 실패");
+        Address existing = addressService.getAddressById(addressId)
+                .orElseThrow(() -> new IllegalArgumentException("존재하지 않는 주소입니다."));
+
+        if (!existing.getUserId().equals(user.getUserId())) {
+            log.warn("주소 소유권 불일치 - userId: {}, addressId: {}", user.getUserId(), addressId);
+            throw new ForbiddenException("주소 소유권 불일치 - userId: " + user.getUserId());
         }
+        addressService.removeAddress(addressId);
+        log.info("주소 삭제 성공");
+
         return "redirect:/mypage/address/list.do";
     }
 }

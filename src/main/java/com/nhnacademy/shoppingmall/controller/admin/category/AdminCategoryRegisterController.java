@@ -26,9 +26,7 @@ public class AdminCategoryRegisterController implements BaseController {
 
         } catch (CategoryAlreadyNameException e) {
             req.setAttribute("errorMessage", e.getMessage());
-
             req.setAttribute("categoryName", categoryName);
-
             return "admin/category/register";
         }
     }

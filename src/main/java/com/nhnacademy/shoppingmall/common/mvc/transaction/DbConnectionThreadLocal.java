@@ -11,15 +11,15 @@ public class DbConnectionThreadLocal {
     private static final ThreadLocal<Connection> connectionThreadLocal = new ThreadLocal<>();
     private static final ThreadLocal<Boolean> sqlErrorThreadLocal = ThreadLocal.withInitial(()->false);
 
-    public static void initialize(){
+    public static void initialize(boolean readyOnly){
 
         //todo#2-1 - connection pool에서 connectionThreadLocal에 connection을 할당합니다.
         try {
             Connection connection = DbUtils.getDataSource().getConnection();
-            connectionThreadLocal.set(connection);
-
+            connection.setReadOnly(readyOnly);
             connection.setTransactionIsolation(Connection.TRANSACTION_READ_COMMITTED);
             connection.setAutoCommit(false);
+            connectionThreadLocal.set(connection);
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }

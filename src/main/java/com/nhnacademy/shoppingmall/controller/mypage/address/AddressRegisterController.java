@@ -17,21 +17,17 @@ import lombok.extern.slf4j.Slf4j;
 @RequestMapping(method = Method.POST, value = "/mypage/address/register.do")
 public class AddressRegisterController implements BaseController {
     private final AddressService addressService = new AddressServiceImpl(new AddressRepositoryImpl());
+
     @Override
     public String execute(HttpServletRequest req, HttpServletResponse resp) {
         HttpSession session = req.getSession(false);
         User user = (User) session.getAttribute("user");
         String detailAddress = req.getParameter("address");
 
-        try{
-            Address address = new Address(0, detailAddress, user.getUserId());
-            addressService.registerAddress(address);
-            log.info("주소등록 성공");
-        }catch (Exception e){
-            log.error("주소 등록 실패");
-            req.setAttribute("errorMessage", "주소 등록에 실패했습니다.");
-            return "mypage/address/register_form";
-        }
+        Address address = new Address(0, detailAddress, user.getUserId());
+        addressService.registerAddress(address);
+        log.info("주소등록 성공");
+
         return "redirect:/mypage/address/list.do";
     }
 }

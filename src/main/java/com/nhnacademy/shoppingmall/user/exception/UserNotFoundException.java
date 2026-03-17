@@ -1,6 +1,8 @@
 package com.nhnacademy.shoppingmall.user.exception;
 
-public class UserNotFoundException extends RuntimeException{
+import com.nhnacademy.shoppingmall.common.mvc.exception.BusinessException;
+
+public class UserNotFoundException extends BusinessException {
     public UserNotFoundException(String userId){
         super(String.format("user not found:"+userId));
     }

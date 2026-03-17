@@ -10,7 +10,6 @@ import com.nhnacademy.shoppingmall.order.repository_order.impl.OrderRepositoryIm
 import com.nhnacademy.shoppingmall.order.repository_orderDetail.impl.OrderDetailRepositoryImpl;
 import com.nhnacademy.shoppingmall.order.service.order_service.OrderService;
 import com.nhnacademy.shoppingmall.order.service.order_service.impl.OrderServiceImpl;
-import com.nhnacademy.shoppingmall.point.repository.PointHistoryRepository;
 import com.nhnacademy.shoppingmall.point.repository.impl.PointHistoryRepositoryImpl;
 import com.nhnacademy.shoppingmall.products.repository.impl.ProductRepositoryImpl;
 import com.nhnacademy.shoppingmall.products.service.ProductService;
@@ -46,7 +45,6 @@ public class AdminPageController implements BaseController {
         User user = (User) session.getAttribute("user");
         req.setAttribute("totalUserCount", userService.getTotalCount());
 
-        //TODO#1001: 상품 및 카테고리 개수 채우기
         req.setAttribute("totalProductCount", productService.getTotalCount());
         req.setAttribute("totalCategoryCount", categoryService.getTotalCount());
         req.setAttribute("totalOrderCount", orderService.getTotalCount());

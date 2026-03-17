@@ -21,7 +21,7 @@ import lombok.extern.slf4j.Slf4j;
 import java.util.List;
 
 @Slf4j
-@RequestMapping(method = RequestMapping.Method.POST, value="/order/pay.do")
+@RequestMapping(method = RequestMapping.Method.POST, value = "/order/pay.do")
 public class OrderPayController implements BaseController {
     private final OrderService orderService;
 
@@ -39,13 +39,11 @@ public class OrderPayController implements BaseController {
         HttpSession session = req.getSession();
 
         User loginUser = (User) session.getAttribute("user");
-        if(loginUser == null){
-            log.warn("비로그인 사용자가 결제 시도함");
-            return "redirect:/login.do";
-        }
-        String userId= loginUser.getUserId();
+
+        String userId = loginUser.getUserId();
         List<CartItem> cart = (List<CartItem>) session.getAttribute("cart");
-        if(cart == null || cart.isEmpty()){
+
+        if (cart == null || cart.isEmpty()) {
             req.setAttribute("errorMessage", "장바구니가 비어 있습니다.");
             return "shop/cart/cart_list";
         }
@@ -53,17 +51,12 @@ public class OrderPayController implements BaseController {
         String usedPointParm = req.getParameter("usedPoint");
         int usedPoint = (usedPointParm != null && !usedPointParm.isEmpty()) ? Integer.parseInt(usedPointParm) : 0;
 
-        try{
-            orderService.placeOrder(userId, cart, usedPoint);
+        orderService.placeOrder(userId, cart, usedPoint);
 
-            session.removeAttribute("cart");
-            log.info("주문 성공! 장바구니 비워짐 User: {}", loginUser);
-            return "redirect:/order/complete.do";
-        }catch (Exception e){
-            log.error("결제 실패: {}", e.getMessage());
-            req.setAttribute("errorMessage", e.getMessage());
-            return "shop/cart/cart_list";
-        }
+        session.removeAttribute("cart");
+        log.info("주문 성공! 장바구니 비워짐 User: {}", loginUser);
+        return "redirect:/order/complete.do";
+
     }
 }
 

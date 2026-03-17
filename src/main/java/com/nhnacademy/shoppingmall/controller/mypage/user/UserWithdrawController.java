@@ -22,23 +22,16 @@ public class UserWithdrawController implements BaseController {
         HttpSession session = req.getSession(false);
         User user = (User) session.getAttribute("user");
 
-        String withdraw_password = req.getParameter("withdraw_password");
+        String withdrawPassword = req.getParameter("withdraw_password");
 
-        try{
-            if(withdraw_password.equals(user.getUserPassword())){
-                userService.deleteUser(user.getUserId());
-                session.invalidate();
-            } else {
-                req.setAttribute("withdrawErrorMessage", "비밀번호가 일치하지 않습니다.");
-                req.setAttribute("user", user);
-                return "shop/mypage/update_form";
-            }
-        } catch (Exception e) {
-            log.error("유저 정보를 삭제 하는데 실패했습니다.", e);
-            req.setAttribute("withdrawErrorMessage", "회원 정보 삭제에 실패했습니다.");
+        if (!withdrawPassword.equals(user.getUserPassword())) {
+            req.setAttribute("withdrawErrorMessage", "비밀번호가 일치하지 않습니다.");
             req.setAttribute("user", user);
-            return "mypage/user/update_form";
+            return "shop/mypage/update_form";
         }
+
+        userService.deleteUser(user.getUserId());
+        session.invalidate();
         return "redirect:/index.do";
     }
 }
