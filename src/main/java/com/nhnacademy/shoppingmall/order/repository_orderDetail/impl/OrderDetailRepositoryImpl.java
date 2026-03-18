@@ -1,7 +1,6 @@
 package com.nhnacademy.shoppingmall.order.repository_orderDetail.impl;
 
-import com.nhnacademy.shoppingmall.cart.domain.CartItem;
-import com.nhnacademy.shoppingmall.common.mvc.transaction.DbConnectionThreadLocal;
+import com.nhnacademy.shoppingmall.cart.CartItem;
 import com.nhnacademy.shoppingmall.order.domain.OrderDetail;
 import com.nhnacademy.shoppingmall.order.repository_orderDetail.OrderDetailRepository;
 
@@ -11,12 +10,19 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
+import javax.sql.DataSource;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.jdbc.datasource.DataSourceUtils;
+import org.springframework.stereotype.Repository;
 
-
+@Repository
 public class OrderDetailRepositoryImpl implements OrderDetailRepository {
+    @Autowired
+    private DataSource dataSource;
+
     @Override
     public int save(OrderDetail orderDetail) {
-        Connection connection = DbConnectionThreadLocal.getConnection();
+        Connection connection = DataSourceUtils.getConnection(dataSource);
         String sql = "insert into Order_Details(quantity, unit_price, item_total_amount, order_id, products_id) values(?, ?, ?, ?, ?)";
 
         try(PreparedStatement psmt = connection.prepareStatement(sql)
@@ -31,12 +37,14 @@ public class OrderDetailRepositoryImpl implements OrderDetailRepository {
 
         } catch (SQLException e) {
             throw new RuntimeException(e);
+        }finally {
+            DataSourceUtils.releaseConnection(connection,dataSource);
         }
     }
 
     @Override
     public List<CartItem> findByOrderId(int orderId, int offset, int pageSize) {
-        Connection connection = DbConnectionThreadLocal.getConnection();
+        Connection connection = DataSourceUtils.getConnection(dataSource);
         String sql = "SELECT p.products_id, p.product_name, p.product_price, p.product_image, od.quantity "
                 + "                FROM Order_Details od "
                 + "                JOIN Products p ON od.products_id=p.products_id "
@@ -62,12 +70,14 @@ public class OrderDetailRepositoryImpl implements OrderDetailRepository {
             }
         }catch (SQLException e){
             throw new RuntimeException(e);
+        }finally {
+            DataSourceUtils.releaseConnection(connection,dataSource);
         }
     }
 
     @Override
     public int countByOrderId(int orderId) {
-        Connection connection = DbConnectionThreadLocal.getConnection();
+        Connection connection = DataSourceUtils.getConnection(dataSource);
         String sql = "SELECT COUNT(*) as cnt FROM Order_Details WHERE order_id=?";
 
         try(PreparedStatement psmt = connection.prepareStatement(sql)){
@@ -80,6 +90,8 @@ public class OrderDetailRepositoryImpl implements OrderDetailRepository {
             }
         }catch (SQLException e){
             throw new RuntimeException(e);
+        }finally {
+            DataSourceUtils.releaseConnection(connection,dataSource);
         }
         return 0;
     }

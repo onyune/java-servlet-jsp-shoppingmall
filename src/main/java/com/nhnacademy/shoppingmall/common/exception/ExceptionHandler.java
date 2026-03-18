@@ -1,4 +1,4 @@
-package com.nhnacademy.shoppingmall.common.mvc.exception;
+package com.nhnacademy.shoppingmall.common.exception;
 
 import com.nhnacademy.shoppingmall.address.exception.ForbiddenException;
 import jakarta.servlet.http.HttpServletRequest;

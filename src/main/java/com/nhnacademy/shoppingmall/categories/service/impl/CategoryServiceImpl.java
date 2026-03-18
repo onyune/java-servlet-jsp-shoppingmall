@@ -7,20 +7,24 @@ import com.nhnacademy.shoppingmall.categories.repository.CategoryRepository;
 import com.nhnacademy.shoppingmall.categories.service.CategoryService;
 import com.nhnacademy.shoppingmall.common.page.Page;
 import java.util.List;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
+@Transactional
+@Service
+@RequiredArgsConstructor
 public class CategoryServiceImpl implements CategoryService {
 
     private final CategoryRepository categoryRepository;
 
-    public CategoryServiceImpl(CategoryRepository categoryRepository) {
-        this.categoryRepository = categoryRepository;
-    }
-
+    @Transactional(readOnly = true)
     @Override
     public List<Category> getCategoriesList() {
         return categoryRepository.findAll();
     }
 
+    @Transactional(readOnly = true)
     @Override
     public Page<Category> getCategories(int page, int pageSize) {
         int offset = (page - 1) * pageSize;
@@ -46,6 +50,7 @@ public class CategoryServiceImpl implements CategoryService {
         categoryRepository.save(category);
     }
 
+    @Transactional(readOnly = true)
     @Override
     public Category getCategory(int categoryId) {
         return categoryRepository.findById(categoryId)
@@ -69,6 +74,7 @@ public class CategoryServiceImpl implements CategoryService {
         categoryRepository.deleteById(categoryId);
     }
 
+    @Transactional(readOnly = true)
     @Override
     public int getTotalCount() {
         return categoryRepository.count();

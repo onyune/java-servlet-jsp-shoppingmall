@@ -6,15 +6,17 @@ import com.nhnacademy.shoppingmall.address.service.AddressService;
 import com.nhnacademy.shoppingmall.user.exception.UserNotFoundException;
 import java.util.List;
 import java.util.Optional;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
+@Service
+@Transactional
+@RequiredArgsConstructor
 public class AddressServiceImpl implements AddressService {
-
     private final AddressRepository addressRepository;
 
-    public AddressServiceImpl(AddressRepository addressRepository) {
-        this.addressRepository = addressRepository;
-    }
-
+    @Transactional(readOnly = true)
     @Override
     public List<Address> getAddressesByUserId(String userId) {
         if(userId==null || userId.isBlank()){
@@ -37,6 +39,7 @@ public class AddressServiceImpl implements AddressService {
         addressRepository.save(address);
     }
 
+    @Transactional(readOnly = true)
     @Override
     public Optional<Address> getAddressById(int addressId) {
         if (addressRepository.countById(addressId)==0) {

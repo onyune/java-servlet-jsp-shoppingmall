@@ -1,6 +1,6 @@
 package com.nhnacademy.shoppingmall.user.exception;
 
-import com.nhnacademy.shoppingmall.common.mvc.exception.BusinessException;
+import com.nhnacademy.shoppingmall.common.exception.BusinessException;
 
 public class UserAlreadyExistsException extends BusinessException {
     public UserAlreadyExistsException(String userId){
