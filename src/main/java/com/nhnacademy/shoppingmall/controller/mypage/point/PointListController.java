@@ -1,10 +1,5 @@
 package com.nhnacademy.shoppingmall.controller.mypage.point;
 
-import com.nhnacademy.shoppingmall.common.mvc.annotation.Inject;
-import com.nhnacademy.shoppingmall.common.mvc.annotation.RequestMapping;
-import com.nhnacademy.shoppingmall.common.mvc.annotation.RequestMapping.Method;
-import com.nhnacademy.shoppingmall.common.mvc.annotation.Tx;
-import com.nhnacademy.shoppingmall.controller.BaseController;
 import com.nhnacademy.shoppingmall.common.page.Page;
 import com.nhnacademy.shoppingmall.point.domain.PointHistory;
 import com.nhnacademy.shoppingmall.point.service.PointHistoryService;
@@ -13,26 +8,33 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 @Slf4j
-@Tx(readOnly = true)
-@RequestMapping(method = Method.GET, value = "/mypage/point/list.do")
-public class PointListController implements BaseController {
-    @Inject
+// @Tx(readOnly = true)
+@Controller
+public class PointListController {
+    @Autowired
     private PointHistoryService pointHistoryService;
-    @Override
-    public String execute(HttpServletRequest req, HttpServletResponse resp) {
-        HttpSession session = req.getSession(false);
+
+    @GetMapping("/mypage/point/list.do")
+    public String pointList(Model model, HttpServletRequest req, HttpSession session,
+                            @RequestParam(value = "page", defaultValue = "1") int page){
+        session = req.getSession(false);
         User user = (User) session.getAttribute("user");
-        String pageParam = req.getParameter("page");
-        int page = (pageParam != null && !pageParam.isBlank()) ? Integer.parseInt(pageParam) : 1;
+
         int pageSize = 10;
 
         Page<PointHistory> pointHistories = pointHistoryService.getPointHistoriesByUserId(user.getUserId(), page, pageSize);
 
-        req.setAttribute("pointHistories", pointHistories);
-        req.setAttribute("currentPage", page);
-        req.setAttribute("pageSize", pageSize);
+        model.addAttribute("pointHistories", pointHistories);
+        model.addAttribute("currentPage", page);
+        model.addAttribute("pageSize", pageSize);
         return "mypage/point/list";
     }
+
 }
