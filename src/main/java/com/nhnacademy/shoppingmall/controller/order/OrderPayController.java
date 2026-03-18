@@ -5,6 +5,7 @@ import com.nhnacademy.shoppingmall.common.mvc.annotation.Inject;
 import com.nhnacademy.shoppingmall.common.mvc.annotation.RequestMapping;
 import com.nhnacademy.shoppingmall.common.mvc.annotation.Tx;
 import com.nhnacademy.shoppingmall.common.mvc.controller.BaseController;
+import com.nhnacademy.shoppingmall.order.exception.OutOfStockException;
 import com.nhnacademy.shoppingmall.order.service.order_service.OrderService;
 import com.nhnacademy.shoppingmall.user.domain.User;
 import jakarta.servlet.http.HttpServletRequest;
@@ -37,7 +38,14 @@ public class OrderPayController implements BaseController {
         String usedPointParm = req.getParameter("usedPoint");
         int usedPoint = (usedPointParm != null && !usedPointParm.isEmpty()) ? Integer.parseInt(usedPointParm) : 0;
 
-        orderService.placeOrder(userId, cart, usedPoint);
+        try{
+            orderService.placeOrder(userId, cart, usedPoint);
+
+        } catch (OutOfStockException e) {
+            req.setAttribute("errorMessage",  e.getMessage());
+            return "shop/cart/cart_list";
+        }
+
 
         session.removeAttribute("cart");
         log.info("주문 성공! 장바구니 비워짐 User: {}", loginUser);

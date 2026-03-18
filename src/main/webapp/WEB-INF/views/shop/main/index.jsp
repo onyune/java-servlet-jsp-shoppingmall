@@ -72,24 +72,33 @@
     <c:forEach var="product" items="${productList}">
         <div class="col">
             <div class="card h-100 product-card shadow-sm position-relative">
+
                 <span class="position-absolute top-0 start-0 badge rounded-pill bg-danger m-2" style="z-index: 1;">
                     NEW
                 </span>
 
-            <div class="card shadow-sm h-100 border-0"> <div style="background-color: #f8f9fa; border-radius: 6px 6px 0 0;">
-                <img src="${pageContext.request.contextPath}${not empty product.productImage ? product.productImage : '/resources/no-image.png'}"
-                     onerror="this.onerror=null; this.src='${pageContext.request.contextPath}/resources/no-image.png';"
-                     class="card-img-top" width="100%" height="225" alt="${product.productName}"
-                     style="object-fit: contain;">
-            </div>
-                <div class="card-body">
-                    <h5 class="card-title">${product.productName}</h5>
-                    <p class="card-text">${product.productPrice}원</p>
-                    <div class="d-flex justify-content-between align-items-center">
-                        <div class="btn-group">
-                            <a href="/product/detail.do?productId=${product.productId}" class="btn btn-sm btn-outline-secondary">상세보기</a>
-                        </div>
-                        <small class="text-muted">${product.productPrice}원</small>
+                <div style="background-color: #fcfcfc; overflow: hidden; border-radius: 6px 6px 0 0;">
+                    <img src="${pageContext.request.contextPath}${not empty product.productImage ? product.productImage : '/resources/no-image.png'}"
+                         onerror="this.onerror=null; this.src='${pageContext.request.contextPath}/resources/no-image.png';"
+                         class="card-img-top"
+                         style="height: 180px; object-fit: contain; padding: 20px;"
+                         alt="${product.productName}">
+                </div>
+
+                <div class="card-body d-flex flex-column p-3">
+                    <p class="text-muted mb-1" style="font-size: 0.75rem;">NHN Academy Shop</p>
+
+                    <h6 class="card-title text-truncate fw-bold mb-2">
+                            ${product.productName}
+                    </h6>
+
+                    <div class="mt-auto d-flex justify-content-between align-items-center">
+                        <span class="fw-bold fs-5 text-dark">${product.productPrice}원</span>
+                        <i class="bi bi-cart-plus text-primary fs-4"></i> </div>
+
+                    <div class="mt-3">
+                        <a href="/product/detail.do?productId=${product.productId}"
+                           class="btn btn-sm btn-primary w-100 rounded-pill py-2">상세보기</a>
                     </div>
                 </div>
             </div>
