@@ -14,7 +14,9 @@ import java.util.Optional;
 import javax.sql.DataSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.datasource.DataSourceUtils;
+import org.springframework.stereotype.Repository;
 
+@Repository
 public class OrderRepositoryImpl implements OrderRepository {
     @Autowired
     private DataSource dataSource;

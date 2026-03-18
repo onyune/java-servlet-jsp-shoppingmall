@@ -1,32 +1,31 @@
-package com.nhnacademy.shoppingmall.controller.auth;
+package com.nhnacademy.shoppingmall.controller;
 
-import com.nhnacademy.shoppingmall.point.domain.PointHistory;
-import com.nhnacademy.shoppingmall.thread.channel.RequestChannel;
-import com.nhnacademy.shoppingmall.thread.request.impl.PointChannelRequest;
+import com.nhnacademy.shoppingmall.point.service.PointAsyncService;
 import com.nhnacademy.shoppingmall.user.domain.User;
 import com.nhnacademy.shoppingmall.user.exception.UserAlreadyExistsException;
 import com.nhnacademy.shoppingmall.user.exception.UserNotFoundException;
 import com.nhnacademy.shoppingmall.user.service.UserService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
+import java.time.LocalDate;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
-
-import java.time.LocalDate;
-
 @Controller
 @Slf4j
+@RequiredArgsConstructor
 public class LoginsController {
     private final static String SIGNUP_COMMENT = "회원가입";
     private final static String DAY_POINT_COMMENT= "일일 포인트 지급";
-    @Autowired
-    private UserService userService;
+
+    private final UserService userService;
+    private final PointAsyncService pointAsyncService;
+
 
     @GetMapping("/login.do")
     public String loginGet(HttpSession session){
@@ -66,14 +65,7 @@ public class LoginsController {
             User user = userService.doLogin(userId, userPassword);
 
             if (isFirstLoginToday) {
-                RequestChannel requestChannel = (RequestChannel) req.getServletContext().getAttribute("requestChannel");
-                try {
-                    requestChannel.addRequest(
-                            new PointChannelRequest(userId, 10000, PointHistory.PointType.EARN, null, DAY_POINT_COMMENT)
-                    );
-                } catch (InterruptedException e) {
-                    log.error("포인트 적립 요청 실패", e);
-                }
+                pointAsyncService.earnPointAsync(userId, 10000, null, DAY_POINT_COMMENT);
             }
 
             session.setMaxInactiveInterval(60 * 60);
@@ -99,14 +91,7 @@ public class LoginsController {
         try{
             User user = new User(userId, userName, userPassword, userBirth);
             userService.saveUser(user);
-            RequestChannel requestChannel = (RequestChannel) req.getServletContext().getAttribute("requestChannel");
-            try {
-                requestChannel.addRequest(
-                        new PointChannelRequest(userId, 1000000, PointHistory.PointType.EARN, null, SIGNUP_COMMENT)
-                );
-            } catch (InterruptedException e) {
-                log.error("포인트 적립 요청 실패", e);
-            }
+            pointAsyncService.earnPointAsync(userId, 1000000, null, SIGNUP_COMMENT);
             log.info("회원가입 성공: {}", userId  );
             return "redirect:/login.do";
         } catch (UserAlreadyExistsException e) {

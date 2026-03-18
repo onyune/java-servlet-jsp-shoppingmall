@@ -103,12 +103,11 @@
             selectedIds.push(catId);
             const tagDiv = document.createElement('div');
             tagDiv.style.cssText = "padding: 5px 10px; background-color: #f0f0f0; border: 1px solid #ccc; border-radius: 5px; display: flex; align-items: center; gap: 5px;";
-            tagDiv.innerHTML = `
-                <span>${catName}</span>
-                <button type="button" style="border: none; background: none; color: red; cursor: pointer; font-weight: bold;"
-                        onclick="removeCategory(this, '${catId}')">X</button>
-                <input type="hidden" name="categoryIds" value="${catId}">
-            `;
+            tagDiv.innerHTML =
+                '<span>' + catName + '</span>' +
+                '<button type="button" style="border: none; background: none; color: red; cursor: pointer; font-weight: bold;"' +
+                ' onclick="removeCategory(this, \'' + catId + '\')">X</button>' +
+                '<input type="hidden" name="categoryIds" value="' + catId + '">';
             container.appendChild(tagDiv);
             this.value = "";
         });

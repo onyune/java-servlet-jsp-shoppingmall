@@ -1,4 +1,4 @@
-package com.nhnacademy.shoppingmall.controller.mypage.user;
+package com.nhnacademy.shoppingmall.controller.mypage;
 
 import com.nhnacademy.shoppingmall.user.domain.User;
 import com.nhnacademy.shoppingmall.user.exception.UserNotFoundException;

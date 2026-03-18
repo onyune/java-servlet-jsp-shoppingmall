@@ -29,10 +29,10 @@ public class RootConfig {
         dataSource.setUsername("nhn_academy_39");
         dataSource.setPassword("6]fBj1QmPlpH2c");
 
-        dataSource.setInitialSize(5);
-        dataSource.setMaxTotal(5);
-        dataSource.setMaxIdle(5);
-        dataSource.setMinIdle(5);
+        dataSource.setInitialSize(50);
+        dataSource.setMaxTotal(50);
+        dataSource.setMaxIdle(50);
+        dataSource.setMinIdle(50);
 
         dataSource.setMaxWait(Duration.ofSeconds(2));
         dataSource.setValidationQuery("select 1");

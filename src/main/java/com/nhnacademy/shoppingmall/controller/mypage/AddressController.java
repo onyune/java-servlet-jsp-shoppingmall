@@ -1,4 +1,4 @@
-package com.nhnacademy.shoppingmall.controller.mypage.address;
+package com.nhnacademy.shoppingmall.controller.mypage;
 
 import com.nhnacademy.shoppingmall.address.domain.Address;
 import com.nhnacademy.shoppingmall.address.exception.ForbiddenException;

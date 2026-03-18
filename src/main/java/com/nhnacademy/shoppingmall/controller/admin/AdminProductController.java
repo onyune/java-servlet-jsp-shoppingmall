@@ -112,7 +112,7 @@ public class AdminProductController {
         }
         Product product = productService.getProduct(productId);
 
-        String fileName = "";
+        String fileName = product.getProductImage();
 
         if (productImage != null && !productImage.isEmpty()) {
             byte[] bytes = productImage.getBytes();

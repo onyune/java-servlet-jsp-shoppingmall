@@ -1,4 +1,4 @@
-package com.nhnacademy.shoppingmall.controller.index;
+package com.nhnacademy.shoppingmall.controller;
 
 import com.nhnacademy.shoppingmall.categories.service.CategoryService;
 import com.nhnacademy.shoppingmall.common.page.Page;
@@ -6,7 +6,6 @@ import com.nhnacademy.shoppingmall.common.util.RecentProductCookieManager;
 import com.nhnacademy.shoppingmall.products.domain.Product;
 import com.nhnacademy.shoppingmall.products.service.ProductService;
 import jakarta.servlet.http.HttpServletRequest;
-import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -34,7 +33,7 @@ public class IndexController{
     ){
         int pageSize = 10;
 
-        if (keyword != null || !keyword.isBlank()) {
+        if (keyword != null && !keyword.isBlank()) {
             categoryId = null;
         }
 

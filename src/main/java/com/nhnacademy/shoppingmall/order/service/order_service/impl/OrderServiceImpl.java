@@ -90,7 +90,7 @@ public class OrderServiceImpl implements OrderService {
             pointHistoryRepository.save(usedHistory);
         }
 
-        pointAsyncService.earnPointAsync(userId, rewardAmount, generatedOrderid );
+        pointAsyncService.earnPointAsync(userId, rewardAmount, generatedOrderid, "상품 구매 리워드 적립");
     }
 
     @Override

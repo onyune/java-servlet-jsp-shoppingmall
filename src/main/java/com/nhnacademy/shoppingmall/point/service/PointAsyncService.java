@@ -20,19 +20,19 @@ public class PointAsyncService {
 
     @Async("pointTaskExecutor")
     @Transactional
-    public void earnPointAsync(String userId, int rewardAmount, int orderId) {
+    public void earnPointAsync(String userId, int amount, Integer orderId, String comment) {
         try {
-            userService.earnPoint(userId, rewardAmount);
+            userService.earnPoint(userId, amount);
             PointHistory earnHistory = new PointHistory(
-                rewardAmount,
-                PointHistory.PointType.EARN,
-                LocalDateTime.now(),
-                userId,
-                orderId,
-                "상품 구매 리워드 적립"
+                    amount,
+                    PointHistory.PointType.EARN,
+                    LocalDateTime.now(),
+                    userId,
+                    orderId,
+                    comment
             );
             pointHistoryRepository.save(earnHistory);
-            log.info("포인트 적립 성공 Point: +{}, User: {}", rewardAmount, userId);
+            log.info("포인트 적립 성공 Point: +{}, User: {}", amount, userId);
         } catch (Exception e) {
             log.error("포인트 적립 실패 User ID: {}, Error = {}", userId, e.getMessage());
         }

@@ -87,7 +87,7 @@ public class OrderController {
 
     @PostMapping("/order/pay.do")
     public String orderPay(HttpSession session,
-                           @RequestParam("userPoint") Integer usedPoint,
+                           @RequestParam("usedPoint") Integer usedPoint,
                            Model model){
 
         User loginUser = (User) session.getAttribute("user");
