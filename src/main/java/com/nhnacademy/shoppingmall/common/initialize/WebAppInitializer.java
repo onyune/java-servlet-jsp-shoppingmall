@@ -8,7 +8,7 @@ import com.nhnacademy.shoppingmall.categories.repository.CategoryRepository;
 import com.nhnacademy.shoppingmall.categories.repository.impl.CategoryRepositoryImpl;
 import com.nhnacademy.shoppingmall.categories.service.CategoryService;
 import com.nhnacademy.shoppingmall.categories.service.impl.CategoryServiceImpl;
-import com.nhnacademy.shoppingmall.common.mvc.controller.BaseController;
+import com.nhnacademy.shoppingmall.controller.BaseController;
 import com.nhnacademy.shoppingmall.common.mvc.controller.ControllerFactory;
 import com.nhnacademy.shoppingmall.common.mvc.di.BeanContainer;
 import com.nhnacademy.shoppingmall.order.repository_order.OrderRepository;

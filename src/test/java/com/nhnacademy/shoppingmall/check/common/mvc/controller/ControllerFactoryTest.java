@@ -1,6 +1,6 @@
 package com.nhnacademy.shoppingmall.check.common.mvc.controller;
 
-import com.nhnacademy.shoppingmall.common.mvc.controller.BaseController;
+import com.nhnacademy.shoppingmall.controller.BaseController;
 import com.nhnacademy.shoppingmall.common.mvc.controller.ControllerFactory;
 import com.nhnacademy.shoppingmall.common.mvc.exception.ControllerNotFoundException;
 import com.nhnacademy.shoppingmall.controller.index.IndexController;

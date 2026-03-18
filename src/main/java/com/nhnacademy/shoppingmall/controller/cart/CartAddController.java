@@ -4,7 +4,7 @@ import com.nhnacademy.shoppingmall.cart.domain.CartItem;
 import com.nhnacademy.shoppingmall.common.mvc.annotation.Inject;
 import com.nhnacademy.shoppingmall.common.mvc.annotation.RequestMapping;
 import com.nhnacademy.shoppingmall.common.mvc.annotation.Tx;
-import com.nhnacademy.shoppingmall.common.mvc.controller.BaseController;
+import com.nhnacademy.shoppingmall.controller.BaseController;
 import com.nhnacademy.shoppingmall.products.domain.Product;
 import com.nhnacademy.shoppingmall.products.service.ProductService;
 import jakarta.servlet.http.HttpServletRequest;
