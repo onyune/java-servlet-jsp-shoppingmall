@@ -1,6 +1,6 @@
 package com.nhnacademy.shoppingmall.categories.exception;
 
-import com.nhnacademy.shoppingmall.common.mvc.exception.BusinessException;
+import com.nhnacademy.shoppingmall.common.exception.BusinessException;
 
 public class CategoryAlreadyNameException extends BusinessException {
     public CategoryAlreadyNameException(String categoryName) {

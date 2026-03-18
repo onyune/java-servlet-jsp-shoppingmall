@@ -1,6 +1,5 @@
 package com.nhnacademy.shoppingmall.point.repository.impl;
 
-import com.nhnacademy.shoppingmall.common.mvc.transaction.DbConnectionThreadLocal;
 import com.nhnacademy.shoppingmall.point.domain.PointHistory;
 import com.nhnacademy.shoppingmall.point.domain.PointHistory.PointType;
 import com.nhnacademy.shoppingmall.point.repository.PointHistoryRepository;
@@ -11,11 +10,18 @@ import java.sql.SQLException;
 import java.sql.Timestamp;
 import java.util.ArrayList;
 import java.util.List;
+import javax.sql.DataSource;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.jdbc.datasource.DataSourceUtils;
+import org.springframework.stereotype.Repository;
 
+@Repository
 public class PointHistoryRepositoryImpl implements PointHistoryRepository {
+    @Autowired
+    private DataSource dataSource;
     @Override
     public int save(PointHistory pointHistory) {
-        Connection conn = DbConnectionThreadLocal.getConnection();
+        Connection conn = DataSourceUtils.getConnection(dataSource);
         String sql = "INSERT INTO Point_Histories(user_id, order_id, point_type, amount, created_at, comment) VALUES (?,?,?,?,?,?)";
 
         try(PreparedStatement psmt = conn.prepareStatement(sql)){
@@ -28,12 +34,14 @@ public class PointHistoryRepositoryImpl implements PointHistoryRepository {
             return psmt.executeUpdate();
         }catch(SQLException e){
             throw new RuntimeException(e);
+        }finally {
+            DataSourceUtils.releaseConnection(conn,dataSource);
         }
     }
 
     @Override
     public List<PointHistory> findByUserId(String userId, int offset, int pageSize) {
-        Connection conn = DbConnectionThreadLocal.getConnection();
+        Connection conn = DataSourceUtils.getConnection(dataSource);
         String sql = "SELECT point_id, user_id, order_id, point_type, amount, created_at, comment "
                 + "FROM Point_Histories WHERE user_id=? "
                 + "ORDER BY created_at DESC "
@@ -59,12 +67,14 @@ public class PointHistoryRepositoryImpl implements PointHistoryRepository {
             }
         }catch (SQLException e){
             throw new RuntimeException(e);
+        }finally {
+            DataSourceUtils.releaseConnection(conn,dataSource);
         }
     }
 
     @Override
     public int countByUserId(String userId) {
-        Connection conn = DbConnectionThreadLocal.getConnection();
+        Connection conn = DataSourceUtils.getConnection(dataSource);
         String sql = "SELECT COUNT(*) as cnt FROM Point_Histories WHERE user_id=?";
 
         try(PreparedStatement psmt = conn.prepareStatement(sql)){
@@ -76,6 +86,8 @@ public class PointHistoryRepositoryImpl implements PointHistoryRepository {
             }
         }catch (SQLException e){
             throw new RuntimeException(e);
+        }finally {
+            DataSourceUtils.releaseConnection(conn,dataSource);
         }
         return 0;
     }

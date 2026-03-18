@@ -7,14 +7,16 @@ import com.nhnacademy.shoppingmall.point.service.PointHistoryService;
 import java.util.List;
 import java.util.Objects;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Slf4j
+@Service
+@Transactional
 public class PointHistoryServiceImpl implements PointHistoryService {
+    @Autowired
     private  PointHistoryRepository pointHistoryRepository;
-
-    public PointHistoryServiceImpl(PointHistoryRepository pointHistoryRepository) {
-        this.pointHistoryRepository = pointHistoryRepository;
-    }
 
     @Override
     public void savePointHistory(PointHistory pointHistory) {
@@ -28,6 +30,7 @@ public class PointHistoryServiceImpl implements PointHistoryService {
         pointHistoryRepository.save(pointHistory);
     }
 
+    @Transactional(readOnly = true)
     @Override
     public Page<PointHistory> getPointHistoriesByUserId(String userId, int page, int pageSize) {
         if(userId==null){

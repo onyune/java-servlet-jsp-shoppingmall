@@ -8,20 +8,24 @@ import com.nhnacademy.shoppingmall.products.service.ProductService;
 
 import java.security.InvalidParameterException;
 import java.util.List;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
+@Transactional
+@Service
 public class ProductServiceImpl implements ProductService {
-    private final ProductRepository productRepository;
 
-    public ProductServiceImpl(ProductRepository productRepository) {
-        this.productRepository = productRepository;
-    }
+    @Autowired
+    private ProductRepository productRepository;
+
 
     @Override
     public void updateStock(int productId, int quantityChange) {
         productRepository.updateStock(productId, quantityChange);
     }
 
-
+    @Transactional(readOnly = true)
     @Override
     public Page<Product> getAllProducts(int page, int pageSize) {
         int offset = (page - 1) * pageSize;
@@ -30,6 +34,7 @@ public class ProductServiceImpl implements ProductService {
         return new Page<>(products, totalCount);
     }
 
+    @Transactional(readOnly = true)
     @Override
     public Page<Product> getProductsByKeyword(String keyword, int page, int pageSize) {
         int offset = (page - 1) * pageSize;
@@ -38,6 +43,7 @@ public class ProductServiceImpl implements ProductService {
         return new Page<>(products, totalCount);
     }
 
+    @Transactional(readOnly = true)
     @Override
     public Page<Product> getProductsByCategory(int categoryId, int page, int pageSize) {
         int offset = (page - 1) * pageSize;
@@ -61,6 +67,7 @@ public class ProductServiceImpl implements ProductService {
         productRepository.save(product);
     }
 
+    @Transactional(readOnly = true)
     @Override
     public Product getProduct(int productId) {
         if(productId <= 0){
@@ -70,6 +77,8 @@ public class ProductServiceImpl implements ProductService {
         return productRepository.findById(productId)
                 .orElseThrow(() -> new ProductNotFoundException(productId));
     }
+
+    @Transactional(readOnly = true)
     @Override
     public Product findProduct(int productId) {
         if(productId <= 1){
@@ -104,6 +113,7 @@ public class ProductServiceImpl implements ProductService {
         productRepository.deleteByProductId(productId);
     }
 
+    @Transactional(readOnly = true)
     @Override
     public int getTotalCount() {
         return productRepository.count();

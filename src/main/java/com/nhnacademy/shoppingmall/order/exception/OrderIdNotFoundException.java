@@ -1,6 +1,6 @@
 package com.nhnacademy.shoppingmall.order.exception;
 
-import com.nhnacademy.shoppingmall.common.mvc.exception.BusinessException;
+import com.nhnacademy.shoppingmall.common.exception.BusinessException;
 
 public class OrderIdNotFoundException extends BusinessException {
     public OrderIdNotFoundException(int orderId) {

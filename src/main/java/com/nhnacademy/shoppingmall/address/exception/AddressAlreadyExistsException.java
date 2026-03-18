@@ -1,6 +1,6 @@
 package com.nhnacademy.shoppingmall.address.exception;
 
-import com.nhnacademy.shoppingmall.common.mvc.exception.BusinessException;
+import com.nhnacademy.shoppingmall.common.exception.BusinessException;
 
 public class AddressAlreadyExistsException extends BusinessException {
     public AddressAlreadyExistsException(int addressId) {

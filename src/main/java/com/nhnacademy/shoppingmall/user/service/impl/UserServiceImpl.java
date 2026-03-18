@@ -8,20 +8,24 @@ import com.nhnacademy.shoppingmall.user.repository.UserRepository;
 import com.nhnacademy.shoppingmall.user.service.UserService;
 import java.time.LocalDateTime;
 import java.util.List;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
+@Service
+@Transactional
 public class UserServiceImpl implements UserService {
-    private final UserRepository userRepository;
+    @Autowired
+    private UserRepository userRepository;
 
-    public UserServiceImpl(UserRepository userRepository) {
-        this.userRepository = userRepository;
-    }
-
+    @Transactional(readOnly = true)
     @Override
     public User getUser(String userId){
         //todo#4-1 회원조회
         return userRepository.findById(userId).orElse(null);
     }
 
+    @Transactional(readOnly = true)
     @Override
     public Page<User> getAllUserSummary(int page, int pageSize) {
         int offset = (page - 1) * pageSize;
@@ -58,6 +62,7 @@ public class UserServiceImpl implements UserService {
         userRepository.deleteByUserId(userId);
     }
 
+    @Transactional(readOnly = true)
     @Override
     public int getTotalCount() {
         return userRepository.count();
@@ -75,6 +80,7 @@ public class UserServiceImpl implements UserService {
         return user;
     }
 
+    @Transactional(readOnly = true)
     @Override
     public void earnPoint(String userId, int point) {
         if (userRepository.countByUserId(userId) == 0) {
