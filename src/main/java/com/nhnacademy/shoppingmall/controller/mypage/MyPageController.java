@@ -10,20 +10,24 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
 
 @Slf4j
-@Tx(readOnly = true)
-@RequestMapping(method = RequestMapping.Method.GET, value = "/mypage/index.do")
-public class MyPageController implements BaseController {
-    @Inject
+//@Tx(readOnly = true)
+@Controller
+public class MyPageController {
+    @Autowired
     private UserService userService;
 
-    @Override
-    public String execute(HttpServletRequest req, HttpServletResponse resp) {
-        HttpSession session = req.getSession(false);
+    @GetMapping( "/mypage/index.do")
+    public String myPage(Model model, HttpSession session){
         User user = (User) session.getAttribute("user");
         User refreshUser = userService.getUser(user.getUserId() );
-        req.setAttribute("user", refreshUser);
+        model.addAttribute("user", refreshUser);
         return "mypage/index";
     }
+
 }
