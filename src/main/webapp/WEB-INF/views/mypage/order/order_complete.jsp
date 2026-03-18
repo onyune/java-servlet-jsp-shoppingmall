@@ -6,11 +6,10 @@
   To change this template use File | Settings | File Templates.
 --%>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
-<html>
-<head>
-    <title>주문 완료</title>
-</head>
-<body>
+<c:set var="pageTitle" value="주소 관리"/>
+
+<jsp:include page="/WEB-INF/views/layout/header.jsp"/>
+
     <div style="text-align: center; margin-top: 100px;">
         <h1 style="color: #28a745;">🎉 주문이 성공적으로 완료되었습니다! 🎉</h1>
         <br>
@@ -22,5 +21,5 @@
         </a>
     </div>
 
-</body>
-</html>
+
+<jsp:include page="/WEB-INF/views/layout/footer.jsp"/>

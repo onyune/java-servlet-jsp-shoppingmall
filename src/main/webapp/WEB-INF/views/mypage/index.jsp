@@ -1,6 +1,10 @@
-<%@ page contentType="text/html;charset=UTF-8" language="java"  trimDirectiveWhitespaces="true" %>
+<%@ page contentType="text/html;charset=UTF-8" language="java" trimDirectiveWhitespaces="true" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
+
+<c:set var="pageTitle" value="마이페이지"/>
+
+<jsp:include page="/WEB-INF/views/layout/header.jsp"/>
 
 <div class="row">
   <div class="col-md-3">
@@ -37,3 +41,5 @@
     </div>
   </div>
 </div>
+
+<jsp:include page="/WEB-INF/views/layout/footer.jsp"/>

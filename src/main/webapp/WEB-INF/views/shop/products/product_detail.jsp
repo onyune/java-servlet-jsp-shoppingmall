@@ -1,12 +1,9 @@
-<%--
-  Created by IntelliJ IDEA.
-  User: chosun-nhn16
-  Date: 26. 3. 11.
-  Time: 오후 5:19
-  To change this template use File | Settings | File Templates.
---%>
-<%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<%@ page contentType="text/html;charset=UTF-8" language="java" trimDirectiveWhitespaces="true" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
+
+<c:set var="pageTitle" value="${product.productName}"/>
+
+<jsp:include page="/WEB-INF/views/layout/header.jsp"/>
 
 <div class="container mt-5 mb-5">
     <div class="row">
@@ -29,39 +26,23 @@
             <div class="d-grid gap-2 mt-5">
                 <form action="/cart/add.do" method="post" class="d-flex w-100">
                     <input type="hidden" name="productId" value="${product.productId}">
-
                     <input type="number" name="quantity" value="1" min="1" max="${product.productStock}"
-                           class="form-control me-2"
-                           style="width: 80px;" title="수량">
-                    <button type="submit" class="btn btn-dark btn-lg flex-grow-1">
-                        🛒 장바구니 담기
-                    </button>
+                           class="form-control me-2" style="width: 80px;" title="수량">
+                    <button type="submit" class="btn btn-dark btn-lg flex-grow-1">🛒 장바구니 담기</button>
                 </form>
-
 
                 <div class="d-flex justify-content-between mt-2">
                     <a href="${pageContext.request.contextPath}/index.do"
-                       class="btn btn-outline-secondary btn-lg w-100 me-1">
-                        목록으로
-                    </a>
+                       class="btn btn-outline-secondary btn-lg w-100 me-1">목록으로</a>
                     <c:if test="${sessionScope.user.userAuth == 'ROLE_ADMIN'}">
-                    <a href="/admin/product/update.do?productId=${product.productId}"
-                       class="btn btn-warning btn-lg w-100 mx-1">
-                        ✏️ 수정하기
-                    </a>
-
-                    <form action="/admin/product/delete.do" method="post" class="w-100 ms-1"
-                          onsubmit="return confirm('정말 삭제하시겠어요 ?');">
-                        <input type="hidden" name="productId" value="${product.productId}">
-                        <button type="submit" class="btn btn-danger btn-lg w-100">
-                            🗑️ 삭제하기
-                        </button>
-                    </form>
-
+                        <a href="/admin/product/update.do?productId=${product.productId}"
+                           class="btn btn-warning btn-lg w-100 mx-1">✏️ 수정하기</a>
+                        <form action="/admin/product/delete.do" method="post" class="w-100 ms-1"
+                              onsubmit="return confirm('정말 삭제하시겠어요 ?');">
+                            <input type="hidden" name="productId" value="${product.productId}">
+                            <button type="submit" class="btn btn-danger btn-lg w-100">🗑️ 삭제하기</button>
+                        </form>
                     </c:if>
-
-
-
                 </div>
             </div>
         </div>
@@ -74,3 +55,5 @@
         alert('🛒 이미 장바구니에 담긴 상품입니다!\n장바구니에서 수량을 변경해 주세요.');
     }
 </script>
+
+<jsp:include page="/WEB-INF/views/layout/footer.jsp"/>

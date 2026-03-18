@@ -1,6 +1,9 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" session="false" trimDirectiveWhitespaces="true" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 
+<c:set var="pageTitle" value="주소 관리"/>
+
+<jsp:include page="/WEB-INF/views/layout/header.jsp"/>
 <div class="row">
   <div class="col-md-3">
     <jsp:include page="/WEB-INF/views/mypage/sidebar.jsp">
@@ -29,3 +32,4 @@
     </form>
   </div>
 </div>
+<jsp:include page="/WEB-INF/views/layout/footer.jsp"/>

@@ -1,6 +1,10 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" session="false" trimDirectiveWhitespaces="true" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 
+<c:set var="pageTitle" value="주소 관리"/>
+
+<jsp:include page="/WEB-INF/views/layout/header.jsp"/>
+
 <div class="row">
   <div class="col-md-3">
     <jsp:include page="/WEB-INF/views/mypage/sidebar.jsp">
@@ -35,7 +39,6 @@
               <div>
                 <a href="${pageContext.request.contextPath}/mypage/address/modify.do?addressId=${address.addressId}"
                    class="btn btn-outline-secondary btn-sm me-1">수정</a>
-
                 <form action="${pageContext.request.contextPath}/mypage/address/delete.do"
                       method="post" style="display:inline;"
                       onsubmit="return confirm('정말 삭제하시겠습니까?')">
@@ -50,3 +53,5 @@
     </c:choose>
   </div>
 </div>
+
+<jsp:include page="/WEB-INF/views/layout/footer.jsp"/>
