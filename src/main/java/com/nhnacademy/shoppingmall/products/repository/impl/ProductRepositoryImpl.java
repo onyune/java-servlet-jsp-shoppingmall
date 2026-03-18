@@ -1,7 +1,6 @@
 package com.nhnacademy.shoppingmall.products.repository.impl;
 
 import com.nhnacademy.shoppingmall.categories.domain.Category;
-import com.nhnacademy.shoppingmall.common.mvc.transaction.DbConnectionThreadLocal;
 import com.nhnacademy.shoppingmall.products.domain.Product;
 import com.nhnacademy.shoppingmall.products.repository.ProductRepository;
 import java.sql.Connection;
@@ -14,12 +13,18 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import javax.sql.DataSource;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.jdbc.datasource.DataSourceUtils;
+import org.springframework.stereotype.Repository;
 
+@Repository
 public class ProductRepositoryImpl implements ProductRepository {
-
+    @Autowired
+    private DataSource dataSource;
     @Override
     public int updateStock(int productId, int quantityChange) {
-        Connection connection = DbConnectionThreadLocal.getConnection();
+        Connection connection = DataSourceUtils.getConnection(dataSource);
         String sql = "update Products set product_stock = product_stock + ? where products_id=?";
         try(PreparedStatement psmt = connection.prepareStatement(sql);
         ){
@@ -28,12 +33,14 @@ public class ProductRepositoryImpl implements ProductRepository {
             return psmt.executeUpdate();
         } catch (SQLException e) {
             throw new RuntimeException(e);
+        }finally {
+            DataSourceUtils.releaseConnection(connection,dataSource);
         }
     }
 
     @Override
     public List<Product> findAll(int offset, int pageSize) {
-        Connection connection = DbConnectionThreadLocal.getConnection();
+        Connection connection = DataSourceUtils.getConnection(dataSource);
 
         String productSql = "SELECT * FROM Products ORDER BY products_id DESC LIMIT ? OFFSET ?";
 
@@ -76,12 +83,14 @@ public class ProductRepositoryImpl implements ProductRepository {
             }
         } catch (SQLException e) {
             throw new RuntimeException(e);
+        }finally {
+            DataSourceUtils.releaseConnection(connection,dataSource);
         }
     }
 
     @Override
     public List<Product> findByKeyword(String keyword, int offset, int pageSize) {
-        Connection connection = DbConnectionThreadLocal.getConnection();
+        Connection connection = DataSourceUtils.getConnection(dataSource);
         String productSql = "SELECT * FROM Products WHERE product_name LIKE ? ORDER BY products_id DESC LIMIT ? OFFSET ?";
 
         String categorySql = "SELECT c.category_id, c.category_name " +
@@ -124,12 +133,14 @@ public class ProductRepositoryImpl implements ProductRepository {
             }
         } catch (SQLException e) {
             throw new RuntimeException(e);
+        }finally {
+            DataSourceUtils.releaseConnection(connection,dataSource);
         }
     }
 
     @Override
     public int save(Product product) {
-        Connection connection = DbConnectionThreadLocal.getConnection();
+        Connection connection = DataSourceUtils.getConnection(dataSource);
         String sql = "INSERT INTO Products(product_name, product_price, product_stock, product_image) VALUES(?, ?, ?, ?)";
 
         try (PreparedStatement psmt = connection.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
@@ -159,12 +170,14 @@ public class ProductRepositoryImpl implements ProductRepository {
             return result;
         } catch (SQLException e) {
             throw new RuntimeException(e);
+        }finally {
+            DataSourceUtils.releaseConnection(connection,dataSource);
         }
     }
 
     @Override
     public Optional<Product> findById(int productId) {
-        Connection connection = DbConnectionThreadLocal.getConnection();
+        Connection connection = DataSourceUtils.getConnection(dataSource);
         String sql = "SELECT p.*, c.category_id, c.category_name " +
                 "FROM Products p " +
                 "LEFT JOIN products_category pc ON p.products_id = pc.products_id " +
@@ -200,12 +213,14 @@ public class ProductRepositoryImpl implements ProductRepository {
             return Optional.ofNullable(product);
         } catch (SQLException e) {
             throw new RuntimeException(e);
+        }finally {
+            DataSourceUtils.releaseConnection(connection,dataSource);
         }
     }
 
     @Override
     public List<Product> findByCategoryId(int categoryId, int offset, int pageSize) {
-        Connection connection = DbConnectionThreadLocal.getConnection();
+        Connection connection = DataSourceUtils.getConnection(dataSource);
 
         String sql = "SELECT p.*, c.category_id, c.category_name " +
                 "FROM Products p " +
@@ -249,6 +264,8 @@ public class ProductRepositoryImpl implements ProductRepository {
             }
         } catch (SQLException e) {
             throw new RuntimeException(e);
+        }finally {
+            DataSourceUtils.releaseConnection(connection,dataSource);
         }
 
         return new ArrayList<>(productMap.values());
@@ -256,7 +273,7 @@ public class ProductRepositoryImpl implements ProductRepository {
 
     @Override
     public int update(Product product) {
-        Connection connection = DbConnectionThreadLocal.getConnection();
+        Connection connection = DataSourceUtils.getConnection(dataSource);
         String sql1 = "UPDATE Products SET product_name=?, product_price=?, product_stock=?, product_image=? WHERE products_id=?";
         String sqlDeleteCat = "DELETE FROM products_category WHERE products_id=?";
         String sqlInsertCat = "INSERT INTO products_category(products_id, category_id) VALUES(?, ?)";
@@ -289,12 +306,14 @@ public class ProductRepositoryImpl implements ProductRepository {
             return 1;
         } catch (SQLException e) {
             throw new RuntimeException(e);
+        }finally {
+            DataSourceUtils.releaseConnection(connection,dataSource);
         }
     }
 
     @Override
     public int deleteByProductId(int productId) {
-        Connection connection = DbConnectionThreadLocal.getConnection();
+        Connection connection = DataSourceUtils.getConnection(dataSource);
         String sql1 = "DELETE FROM Order_Details WHERE products_id=?";
         String sql2 = "DELETE FROM products_category WHERE products_id=?";
         String sql3 = "DELETE FROM Products WHERE products_id=?";
@@ -316,12 +335,14 @@ public class ProductRepositoryImpl implements ProductRepository {
         } catch (SQLException e) {
             throw new RuntimeException(e);
 
+        }finally {
+            DataSourceUtils.releaseConnection(connection,dataSource);
         }
     }
 
     @Override
     public int count() {
-        Connection connection = DbConnectionThreadLocal.getConnection();
+        Connection connection = DataSourceUtils.getConnection(dataSource);
         String sql = "SELECT COUNT(*) FROM Products";
         try (PreparedStatement psmt = connection.prepareStatement(sql);
              ResultSet rs = psmt.executeQuery()) {
@@ -330,13 +351,15 @@ public class ProductRepositoryImpl implements ProductRepository {
             }
         } catch (SQLException e) {
             throw new RuntimeException(e);
+        }finally {
+            DataSourceUtils.releaseConnection(connection,dataSource);
         }
         return 0;
     }
 
     @Override
     public int countByKeyword(String keyword) {
-        Connection connection = DbConnectionThreadLocal.getConnection();
+        Connection connection = DataSourceUtils.getConnection(dataSource);
         String sql = "SELECT COUNT(*) FROM Products WHERE product_name LIKE ?";
         try (PreparedStatement psmt = connection.prepareStatement(sql);
              ) {
@@ -349,13 +372,15 @@ public class ProductRepositoryImpl implements ProductRepository {
 
         } catch (SQLException e) {
             throw new RuntimeException(e);
+        }finally {
+            DataSourceUtils.releaseConnection(connection,dataSource);
         }
         return 0;
     }
 
     @Override
     public int countByCategoryId(int categoryId) {
-        Connection connection = DbConnectionThreadLocal.getConnection();
+        Connection connection = DataSourceUtils.getConnection(dataSource);
         String sql = "SELECT COUNT(DISTINCT p.products_id) " +
                 "FROM Products p " +
                 "JOIN products_category pc ON p.products_id = pc.products_id " +
@@ -368,6 +393,8 @@ public class ProductRepositoryImpl implements ProductRepository {
             }
         } catch (SQLException e) {
             throw new RuntimeException(e);
+        }finally {
+            DataSourceUtils.releaseConnection(connection,dataSource);
         }
         return 0;
     }

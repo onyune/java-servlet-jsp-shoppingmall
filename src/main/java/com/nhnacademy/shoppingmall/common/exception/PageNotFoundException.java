@@ -1,4 +1,4 @@
-package com.nhnacademy.shoppingmall.common.mvc.exception;
+package com.nhnacademy.shoppingmall.common.exception;
 
 public class PageNotFoundException extends RuntimeException{
     public PageNotFoundException(String path){

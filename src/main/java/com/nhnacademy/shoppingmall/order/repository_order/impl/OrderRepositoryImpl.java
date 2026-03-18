@@ -1,6 +1,5 @@
 package com.nhnacademy.shoppingmall.order.repository_order.impl;
 
-import com.nhnacademy.shoppingmall.common.mvc.transaction.DbConnectionThreadLocal;
 import com.nhnacademy.shoppingmall.order.domain.Order;
 import com.nhnacademy.shoppingmall.order.repository_order.OrderRepository;
 import java.sql.Connection;
@@ -12,13 +11,17 @@ import java.sql.Timestamp;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import javax.sql.DataSource;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.jdbc.datasource.DataSourceUtils;
 
 public class OrderRepositoryImpl implements OrderRepository {
-
+    @Autowired
+    private DataSource dataSource;
 
     @Override
     public int save(Order order) {
-        Connection connection = DbConnectionThreadLocal.getConnection();
+        Connection connection = DataSourceUtils.getConnection(dataSource);
         String sql = "insert into Orders(order_date, total_amount, used_point, saved_point, status, user_id) values(?, ?, ?, ?, ?, ?)";
 
         try(PreparedStatement psmt = connection.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
@@ -41,13 +44,15 @@ public class OrderRepositoryImpl implements OrderRepository {
 
         } catch (SQLException e) {
             throw new RuntimeException(e);
+        }finally {
+            DataSourceUtils.releaseConnection(connection,dataSource);
         }
         return 0;
     }
 
     @Override
     public List<Order> findAllByUserId(String userId, int offset, int limit) {
-        Connection connection = DbConnectionThreadLocal.getConnection();
+        Connection connection = DataSourceUtils.getConnection(dataSource);
         String sql = "select * from Orders where user_id=? order by order_date DESC LIMIT ?, ?";
 
         List<Order> orderList = new ArrayList<>();
@@ -74,13 +79,15 @@ public class OrderRepositoryImpl implements OrderRepository {
 
         } catch (SQLException e) {
             throw new RuntimeException(e);
+        }finally {
+            DataSourceUtils.releaseConnection(connection,dataSource);
         }
         return orderList;
     }
 
     @Override
     public Optional<Order> findById(int orderId) {
-        Connection connection = DbConnectionThreadLocal.getConnection();
+        Connection connection = DataSourceUtils.getConnection(dataSource);
         String sql = "select * from Orders where order_id=?";
 
         try(PreparedStatement psmt = connection.prepareStatement(sql);
@@ -103,13 +110,15 @@ public class OrderRepositoryImpl implements OrderRepository {
 
         } catch (SQLException e) {
             throw new RuntimeException(e);
+        }finally {
+            DataSourceUtils.releaseConnection(connection,dataSource);
         }
         return Optional.empty();
     }
 
     @Override
     public List<Order> findAll(int offset, int limit) {
-        Connection connection = DbConnectionThreadLocal.getConnection();
+        Connection connection = DataSourceUtils.getConnection(dataSource);
         String sql = "select * from Orders order by order_date DESC LIMIT ? OFFSET ?";
 
         List<Order> orderList = new ArrayList<>();
@@ -134,13 +143,15 @@ public class OrderRepositoryImpl implements OrderRepository {
 
         } catch (SQLException e) {
             throw new RuntimeException(e);
+        }finally {
+            DataSourceUtils.releaseConnection(connection,dataSource);
         }
         return orderList;
     }
 
     @Override
     public int count() {
-        Connection connection = DbConnectionThreadLocal.getConnection();
+        Connection connection = DataSourceUtils.getConnection(dataSource);
         String sql = "SELECT COUNT(*) FROM Orders";
         try (PreparedStatement psmt = connection.prepareStatement(sql);
              ResultSet rs = psmt.executeQuery()) {
@@ -155,7 +166,7 @@ public class OrderRepositoryImpl implements OrderRepository {
 
     @Override
     public int countByUserId(String userId) {
-        Connection connection = DbConnectionThreadLocal.getConnection();
+        Connection connection = DataSourceUtils.getConnection(dataSource);
         String sql = "select COUNT(*) from Orders where user_id=?";
         try(PreparedStatement psmt = connection.prepareStatement(sql);){
             psmt.setString(1, userId);
@@ -164,13 +175,15 @@ public class OrderRepositoryImpl implements OrderRepository {
             }
         } catch (SQLException e) {
             throw new RuntimeException(e);
+        }finally {
+            DataSourceUtils.releaseConnection(connection,dataSource);
         }
         return 0;
     }
 
     @Override
     public int countById(int orderId) {
-        Connection connection = DbConnectionThreadLocal.getConnection();
+        Connection connection = DataSourceUtils.getConnection(dataSource);
         String sql = "select COUNT(*) from Orders where order_id=?";
         try(PreparedStatement psmt = connection.prepareStatement(sql);){
             psmt.setInt(1, orderId);
@@ -179,13 +192,15 @@ public class OrderRepositoryImpl implements OrderRepository {
             }
         } catch (SQLException e) {
             throw new RuntimeException(e);
+        }finally {
+            DataSourceUtils.releaseConnection(connection,dataSource);
         }
         return 0;
     }
 
     @Override
     public List<Order> findAllBySearch(String searchType, String keyword, int offset, int limit) {
-        Connection connection = DbConnectionThreadLocal.getConnection();
+        Connection connection = DataSourceUtils.getConnection(dataSource);
         String sql = "SELECT * FROM Orders WHERE ";
 
         if ("orderId".equals(searchType)) {
@@ -228,13 +243,15 @@ public class OrderRepositoryImpl implements OrderRepository {
             }
         } catch (SQLException e) {
             throw new RuntimeException(e);
+        }finally {
+            DataSourceUtils.releaseConnection(connection,dataSource);
         }
         return orderList;
     }
 
     @Override
     public int countBySearch(String searchType, String keyword) {
-        Connection connection = DbConnectionThreadLocal.getConnection();
+        Connection connection = DataSourceUtils.getConnection(dataSource);
         String sql = "SELECT COUNT(*) FROM Orders WHERE ";
 
         if ("orderId".equals(searchType)) {
@@ -263,6 +280,8 @@ public class OrderRepositoryImpl implements OrderRepository {
             }
         } catch (SQLException e) {
             throw new RuntimeException(e);
+        }finally {
+            DataSourceUtils.releaseConnection(connection,dataSource);
         }
         return 0;
     }

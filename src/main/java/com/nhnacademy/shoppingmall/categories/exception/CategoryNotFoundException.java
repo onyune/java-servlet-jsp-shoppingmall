@@ -1,6 +1,6 @@
 package com.nhnacademy.shoppingmall.categories.exception;
 
-import com.nhnacademy.shoppingmall.common.mvc.exception.BusinessException;
+import com.nhnacademy.shoppingmall.common.exception.BusinessException;
 
 public class CategoryNotFoundException extends BusinessException {
     public CategoryNotFoundException(int categoryId) {

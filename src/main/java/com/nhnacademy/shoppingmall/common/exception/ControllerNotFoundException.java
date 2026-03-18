@@ -1,4 +1,4 @@
-package com.nhnacademy.shoppingmall.common.mvc.exception;
+package com.nhnacademy.shoppingmall.common.exception;
 
 public class ControllerNotFoundException extends RuntimeException{
     public ControllerNotFoundException(String key){

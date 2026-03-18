@@ -1,6 +1,5 @@
 package com.nhnacademy.shoppingmall.user.repository.impl;
 
-import com.nhnacademy.shoppingmall.common.mvc.transaction.DbConnectionThreadLocal;
 import com.nhnacademy.shoppingmall.user.domain.User;
 import com.nhnacademy.shoppingmall.user.repository.UserRepository;
 import java.sql.Connection;
@@ -12,17 +11,23 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
+import javax.sql.DataSource;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.jdbc.datasource.DataSourceUtils;
+import org.springframework.stereotype.Repository;
 
 @Slf4j
+@Repository
 public class UserRepositoryImpl implements UserRepository {
+
+    @Autowired
+    private DataSource dataSource;
 
     @Override
     public Optional<User> findByUserIdAndUserPassword(String userId, String userPassword) {
-        /*todo#3-1 회원의 아이디와 비밀번호를 이용해서 조회하는 코드 입니다.(로그인)
-          해당 코드는 SQL Injection이 발생합니다. SQL Injection이 발생하지 않도록 수정하세요.
-         */
-        Connection connection = DbConnectionThreadLocal.getConnection();
+
+        Connection connection = DataSourceUtils.getConnection(dataSource);
         String sql = "select user_id, user_name, user_password, user_birth, user_auth, user_point, created_at, latest_login_at from Users where user_id=? and user_password =?";
 
         log.debug("sql:{}", sql);
@@ -49,6 +54,8 @@ public class UserRepositoryImpl implements UserRepository {
             }
         } catch (SQLException e) {
             throw new RuntimeException(e);
+        }finally {
+            DataSourceUtils.releaseConnection(connection,dataSource);
         }
 
         return Optional.empty();
@@ -57,7 +64,7 @@ public class UserRepositoryImpl implements UserRepository {
     @Override
     public Optional<User> findById(String userId) {
         //todo#3-2 회원조회
-        Connection connection = DbConnectionThreadLocal.getConnection();
+        Connection connection = DataSourceUtils.getConnection(dataSource);
         String sql = "select * from Users where user_id=?";
 
         ResultSet rs = null;
@@ -83,6 +90,8 @@ public class UserRepositoryImpl implements UserRepository {
             }
         } catch (SQLException e) {
             throw new RuntimeException(e);
+        }finally {
+            DataSourceUtils.releaseConnection(connection,dataSource);
         }
         return Optional.empty();
     }
@@ -90,7 +99,7 @@ public class UserRepositoryImpl implements UserRepository {
 
     @Override
     public List<User> findAllSummaryWithPaging(int offset, int pageSize) {
-        Connection connection = DbConnectionThreadLocal.getConnection();
+        Connection connection = DataSourceUtils.getConnection(dataSource);
         String sql = "SELECT user_id, user_name,  user_auth, created_at " +
                 "FROM Users " +
                 "ORDER BY user_auth ASC, created_at DESC " +
@@ -116,6 +125,8 @@ public class UserRepositoryImpl implements UserRepository {
             }
         } catch (SQLException e) {
             throw new RuntimeException(e);
+        }finally {
+            DataSourceUtils.releaseConnection(connection,dataSource);
         }
         return users;
     }
@@ -123,7 +134,7 @@ public class UserRepositoryImpl implements UserRepository {
     @Override
     public int save(User user) {
         //todo#3-3 회원등록, executeUpdate()을 반환합니다.
-        Connection connection = DbConnectionThreadLocal.getConnection();
+        Connection connection = DataSourceUtils.getConnection(dataSource);
         String sql = "insert into Users(user_id, user_name, user_password, user_birth, user_auth,user_point, created_at, latest_login_at) values(?,?,?,?,?,?,?,?)";
 
         try (PreparedStatement psmt = connection.prepareStatement(sql);
@@ -140,6 +151,8 @@ public class UserRepositoryImpl implements UserRepository {
             return psmt.executeUpdate();
         } catch (SQLException e) {
             throw new RuntimeException(e);
+        }finally {
+            DataSourceUtils.releaseConnection(connection,dataSource);
         }
 
     }
@@ -147,7 +160,7 @@ public class UserRepositoryImpl implements UserRepository {
     @Override
     public int deleteByUserId(String userId) {
         //todo#3-4 회원삭제, executeUpdate()을 반환합니다.
-        Connection connection = DbConnectionThreadLocal.getConnection();
+        Connection connection = DataSourceUtils.getConnection(dataSource);
         String sqlPoint = "DELETE FROM Point_Histories WHERE user_id = ?";
         String sql = "delete from Users where user_id=?";
         try (PreparedStatement psmt1 = connection.prepareStatement(sqlPoint)) {
@@ -162,6 +175,8 @@ public class UserRepositoryImpl implements UserRepository {
 
         } catch (SQLException e) {
             throw new RuntimeException(e);
+        }finally {
+            DataSourceUtils.releaseConnection(connection,dataSource);
         }
 
     }
@@ -169,7 +184,7 @@ public class UserRepositoryImpl implements UserRepository {
     @Override
     public int update(User user) {
         //todo#3-5 회원수정, executeUpdate()을 반환합니다.
-        Connection connection = DbConnectionThreadLocal.getConnection();
+        Connection connection = DataSourceUtils.getConnection(dataSource);
         String sql = "update Users set user_name=?, user_password=?, user_birth=? where user_id=?";
 
         try (PreparedStatement psmt = connection.prepareStatement(sql);
@@ -181,6 +196,8 @@ public class UserRepositoryImpl implements UserRepository {
             return psmt.executeUpdate();
         } catch (SQLException e) {
             throw new RuntimeException(e);
+        }finally {
+            DataSourceUtils.releaseConnection(connection,dataSource);
         }
 
     }
@@ -188,7 +205,7 @@ public class UserRepositoryImpl implements UserRepository {
     @Override
     public int updateLatestLoginAtByUserId(String userId, LocalDateTime latestLoginAt) {
         //todo#3-6, 마지막 로그인 시간 업데이트, executeUpdate()을 반환합니다.
-        Connection connection = DbConnectionThreadLocal.getConnection();
+        Connection connection = DataSourceUtils.getConnection(dataSource);
         String sql = "update Users set latest_login_at=? where user_id=?";
         try (PreparedStatement psmt = connection.prepareStatement(sql);
         ) {
@@ -198,13 +215,15 @@ public class UserRepositoryImpl implements UserRepository {
             return psmt.executeUpdate();
         } catch (SQLException e) {
             throw new RuntimeException(e);
+        }finally {
+            DataSourceUtils.releaseConnection(connection,dataSource);
         }
 
     }
 
     @Override
     public int updatePointByUserId(String userId, int point) {
-        Connection connection = DbConnectionThreadLocal.getConnection();
+        Connection connection = DataSourceUtils.getConnection(dataSource);
         if (point < 0) {
             throw new IllegalArgumentException("적립 포인트가 음수입니다.");
         }
@@ -217,13 +236,15 @@ public class UserRepositoryImpl implements UserRepository {
             return psmt.executeUpdate();
         } catch (SQLException e) {
             throw new RuntimeException(e);
+        }finally {
+            DataSourceUtils.releaseConnection(connection,dataSource);
         }
     }
 
     @Override
     public int usePointByUserId(String userId, int point) {
 
-        Connection connection = DbConnectionThreadLocal.getConnection();
+        Connection connection = DataSourceUtils.getConnection(dataSource);
         if (point < 0) {
             throw new IllegalArgumentException("사용 포인트가 음수입니다.");
         }
@@ -236,13 +257,15 @@ public class UserRepositoryImpl implements UserRepository {
             return psmt.executeUpdate();
         } catch (SQLException e) {
             throw new RuntimeException(e);
+        }finally {
+            DataSourceUtils.releaseConnection(connection,dataSource);
         }
     }
 
     @Override
     public int countByUserId(String userId) {
         //todo#3-7 userId와 일치하는 회원의 count를 반환합니다.
-        Connection connection = DbConnectionThreadLocal.getConnection();
+        Connection connection = DataSourceUtils.getConnection(dataSource);
         String sql = "select count(*) from Users where user_id=?";
 
         try (PreparedStatement psmt = connection.prepareStatement(sql);
@@ -256,13 +279,15 @@ public class UserRepositoryImpl implements UserRepository {
             }
         } catch (SQLException e) {
             throw new RuntimeException(e);
+        }finally {
+            DataSourceUtils.releaseConnection(connection,dataSource);
         }
         return 0;
     }
 
     @Override
     public int count() {
-        Connection connection = DbConnectionThreadLocal.getConnection();
+        Connection connection = DataSourceUtils.getConnection(dataSource);
         String sql = "select count(*) from Users";
         try (PreparedStatement psmt = connection.prepareStatement(sql)) {
             try (ResultSet rs = psmt.executeQuery()) {
@@ -272,6 +297,8 @@ public class UserRepositoryImpl implements UserRepository {
             }
         } catch (SQLException e) {
             throw new RuntimeException(e);
+        }finally {
+            DataSourceUtils.releaseConnection(connection,dataSource);
         }
 
         return 0;

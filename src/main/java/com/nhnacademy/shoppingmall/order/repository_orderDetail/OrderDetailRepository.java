@@ -1,6 +1,6 @@
 package com.nhnacademy.shoppingmall.order.repository_orderDetail;
 
-import com.nhnacademy.shoppingmall.cart.domain.CartItem;
+import com.nhnacademy.shoppingmall.cart.CartItem;
 import com.nhnacademy.shoppingmall.order.domain.OrderDetail;
 import java.util.List;
 

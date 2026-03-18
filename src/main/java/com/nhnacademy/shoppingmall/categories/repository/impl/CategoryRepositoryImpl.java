@@ -2,7 +2,6 @@ package com.nhnacademy.shoppingmall.categories.repository.impl;
 
 import com.nhnacademy.shoppingmall.categories.domain.Category;
 import com.nhnacademy.shoppingmall.categories.repository.CategoryRepository;
-import com.nhnacademy.shoppingmall.common.mvc.transaction.DbConnectionThreadLocal;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -10,12 +9,19 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import javax.sql.DataSource;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.jdbc.datasource.DataSourceUtils;
+import org.springframework.stereotype.Repository;
 
+@Repository
 public class CategoryRepositoryImpl implements CategoryRepository {
+    @Autowired
+    private DataSource dataSource;
 
     @Override
     public List<Category> findAll() {
-        Connection connection = DbConnectionThreadLocal.getConnection();
+        Connection connection = DataSourceUtils.getConnection(dataSource);
 
         String sql = "select category_id, category_name from Categories ";
         List<Category> categoryList = new ArrayList<>();
@@ -35,6 +41,8 @@ public class CategoryRepositoryImpl implements CategoryRepository {
 
         } catch (SQLException e) {
             throw new RuntimeException(e);
+        }finally {
+            DataSourceUtils.releaseConnection(connection,dataSource);
         }
 
         return categoryList;
@@ -42,7 +50,7 @@ public class CategoryRepositoryImpl implements CategoryRepository {
 
     @Override
     public List<Category> findAllPage(int offset, int pageSize) {
-        Connection connection = DbConnectionThreadLocal.getConnection();
+        Connection connection = DataSourceUtils.getConnection(dataSource);
 
         String sql = "select category_id, category_name from Categories "
                 + "ORDER BY category_name "
@@ -66,6 +74,8 @@ public class CategoryRepositoryImpl implements CategoryRepository {
 
         } catch (SQLException e) {
             throw new RuntimeException(e);
+        }finally {
+            DataSourceUtils.releaseConnection(connection,dataSource);
         }
 
         return categoryList;
@@ -73,7 +83,7 @@ public class CategoryRepositoryImpl implements CategoryRepository {
 
     @Override
     public Optional<Category> findById(int categoryId) {
-        Connection connection = DbConnectionThreadLocal.getConnection();
+        Connection connection = DataSourceUtils.getConnection(dataSource);
         String sql = "SELECT category_id, category_name FROM Categories WHERE category_id=?";
 
         try(PreparedStatement psmt = connection.prepareStatement(sql)){
@@ -86,13 +96,15 @@ public class CategoryRepositoryImpl implements CategoryRepository {
             }
         }catch (SQLException e){
             throw new RuntimeException(e);
+        }finally {
+            DataSourceUtils.releaseConnection(connection,dataSource);
         }
         return Optional.empty();
     }
 
     @Override
     public int save(Category category) {
-        Connection connection = DbConnectionThreadLocal.getConnection();
+        Connection connection = DataSourceUtils.getConnection(dataSource);
         String sql = "INSERT INTO Categories(category_name) VALUES (?)";
 
         try(PreparedStatement psmt = connection.prepareStatement(sql)){
@@ -100,12 +112,14 @@ public class CategoryRepositoryImpl implements CategoryRepository {
             return psmt.executeUpdate();
         } catch (SQLException e) {
             throw new RuntimeException(e);
+        }finally {
+            DataSourceUtils.releaseConnection(connection,dataSource);
         }
     }
 
     @Override
     public int update(Category category) {
-        Connection connection = DbConnectionThreadLocal.getConnection();
+        Connection connection = DataSourceUtils.getConnection(dataSource);
         String sql = "UPDATE Categories SET category_name=? WHERE category_id=?";
 
         try(PreparedStatement psmt = connection.prepareStatement(sql)){
@@ -114,13 +128,15 @@ public class CategoryRepositoryImpl implements CategoryRepository {
             return psmt.executeUpdate();
         } catch (SQLException e) {
             throw new RuntimeException(e);
+        }finally {
+            DataSourceUtils.releaseConnection(connection,dataSource);
         }
 
     }
 
     @Override
     public int deleteById(int categoryId) {
-        Connection connection = DbConnectionThreadLocal.getConnection();
+        Connection connection = DataSourceUtils.getConnection(dataSource);
         String sql = "DELETE FROM Categories WHERE category_id = ?";
 
         try(PreparedStatement psmt = connection.prepareStatement(sql)){
@@ -128,12 +144,14 @@ public class CategoryRepositoryImpl implements CategoryRepository {
             return psmt.executeUpdate();
         } catch (SQLException e) {
             throw new RuntimeException(e);
+        }finally {
+            DataSourceUtils.releaseConnection(connection,dataSource);
         }
     }
 
     @Override
     public int countById(int categoryId) {
-        Connection connection = DbConnectionThreadLocal.getConnection();
+        Connection connection = DataSourceUtils.getConnection(dataSource);
         String sql = "SELECT COUNT(*) as cnt FROM Categories where category_id=?";
 
         try(PreparedStatement psmt = connection.prepareStatement(sql)){
@@ -146,13 +164,15 @@ public class CategoryRepositoryImpl implements CategoryRepository {
             }
         } catch (SQLException e) {
             throw new RuntimeException(e);
+        }finally {
+            DataSourceUtils.releaseConnection(connection,dataSource);
         }
         return 0;
     }
 
     @Override
     public int count() {
-        Connection connection = DbConnectionThreadLocal.getConnection();
+        Connection connection = DataSourceUtils.getConnection(dataSource);
         String sql = "select count(*) from Categories";
         try(PreparedStatement psmt = connection.prepareStatement(sql)){
             try(ResultSet rs = psmt.executeQuery()){
@@ -162,6 +182,8 @@ public class CategoryRepositoryImpl implements CategoryRepository {
             }
         } catch (SQLException e) {
             throw new RuntimeException(e);
+        }finally {
+            DataSourceUtils.releaseConnection(connection,dataSource);
         }
 
         return 0;
@@ -169,7 +191,7 @@ public class CategoryRepositoryImpl implements CategoryRepository {
 
     @Override
     public boolean existsByName(String categoryName) {
-        Connection connection = DbConnectionThreadLocal.getConnection();
+        Connection connection = DataSourceUtils.getConnection(dataSource);
         String sql = "SELECT COUNT(*) FROM Categories WHERE category_name = ?";
 
         try(PreparedStatement psmt = connection.prepareStatement(sql)) {
@@ -181,6 +203,8 @@ public class CategoryRepositoryImpl implements CategoryRepository {
             }
         } catch (SQLException e) {
             throw new RuntimeException(e);
+        }finally {
+            DataSourceUtils.releaseConnection(connection,dataSource);
         }
         return false;
     }

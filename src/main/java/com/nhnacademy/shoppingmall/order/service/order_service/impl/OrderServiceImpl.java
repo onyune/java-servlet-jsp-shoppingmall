@@ -1,6 +1,6 @@
 package com.nhnacademy.shoppingmall.order.service.order_service.impl;
 
-import com.nhnacademy.shoppingmall.cart.domain.CartItem;
+import com.nhnacademy.shoppingmall.cart.CartItem;
 import com.nhnacademy.shoppingmall.common.page.Page;
 import com.nhnacademy.shoppingmall.order.domain.Order;
 import com.nhnacademy.shoppingmall.order.domain.OrderDetail;
@@ -12,30 +12,30 @@ import com.nhnacademy.shoppingmall.order.service.order_service.OrderService;
 import com.nhnacademy.shoppingmall.point.domain.PointHistory;
 import com.nhnacademy.shoppingmall.point.repository.PointHistoryRepository;
 import com.nhnacademy.shoppingmall.products.service.ProductService;
+import com.nhnacademy.shoppingmall.point.service.PointAsyncService;
 import com.nhnacademy.shoppingmall.user.service.UserService;
-
 import java.security.InvalidParameterException;
 import java.time.LocalDateTime;
-import java.util.InvalidPropertiesFormatException;
 import java.util.List;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Slf4j
+@Service
+@RequiredArgsConstructor
+@Transactional(readOnly = true)
 public class OrderServiceImpl implements OrderService {
     private final OrderRepository orderRepository;
     private final OrderDetailRepository orderDetailRepository;
     private final UserService userService;
     private final ProductService productService;
     private final PointHistoryRepository pointHistoryRepository;
+    private final PointAsyncService pointAsyncService;
 
-    public OrderServiceImpl(OrderRepository orderRepository, OrderDetailRepository orderDetailRepository, UserService userService, ProductService productService, PointHistoryRepository pointHistoryRepository) {
-        this.orderRepository = orderRepository;
-        this.orderDetailRepository = orderDetailRepository;
-        this.userService = userService;
-        this.productService = productService;
-        this.pointHistoryRepository = pointHistoryRepository;
-    }
 
+    @Transactional
     @Override
     public void placeOrder(String userId, List<CartItem> cartItems, int usedPoint) {
         if(userId == null || userId.isBlank()){
@@ -90,23 +90,7 @@ public class OrderServiceImpl implements OrderService {
             pointHistoryRepository.save(usedHistory);
         }
 
-        new Thread(() -> {
-            try {
-                userService.earnPoint(userId, rewardAmount);
-                PointHistory earnHistory = new PointHistory(
-                        rewardAmount,
-                        PointHistory.PointType.EARN,
-                        LocalDateTime.now(),
-                        userId,
-                        generatedOrderid,
-                        "상품 구매 리워드 적립"
-                );
-                pointHistoryRepository.save(earnHistory);
-                log.info("포인트 적립 성공 Point: +{}, User: {}", rewardAmount, userId);
-            } catch (Exception e) {
-                log.error("포인트 적립 실패 User ID: {}, Error = {}", userId, e.getMessage());
-            }
-        }).start();
+        pointAsyncService.earnPointAsync(userId, rewardAmount, generatedOrderid );
     }
 
     @Override

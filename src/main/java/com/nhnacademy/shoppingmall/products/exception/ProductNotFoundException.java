@@ -1,6 +1,6 @@
 package com.nhnacademy.shoppingmall.products.exception;
 
-import com.nhnacademy.shoppingmall.common.mvc.exception.BusinessException;
+import com.nhnacademy.shoppingmall.common.exception.BusinessException;
 
 public class ProductNotFoundException extends BusinessException {
     public ProductNotFoundException(int productId){

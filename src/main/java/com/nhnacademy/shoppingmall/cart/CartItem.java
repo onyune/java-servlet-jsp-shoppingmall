@@ -1,4 +1,4 @@
-package com.nhnacademy.shoppingmall.cart.domain;
+package com.nhnacademy.shoppingmall.cart;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;
