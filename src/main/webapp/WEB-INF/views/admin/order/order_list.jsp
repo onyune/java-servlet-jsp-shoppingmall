@@ -1,29 +1,28 @@
-<%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<%@ page contentType="text/html;charset=UTF-8" language="java" trimDirectiveWhitespaces="true" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
-<html>
-<head>
-  <title>주문 내역 관리</title>
-  <style>
-    table { width: 100%; border-collapse: collapse; margin-top: 20px; }
-    th, td { border: 1px solid #ddd; padding: 12px; text-align: center; vertical-align: middle; }
-    th { background-color: #f8f9fa; }
-    .clickable-row { cursor: pointer; transition: background-color 0.2s; }
-    .clickable-row:hover { background-color: #e9ecef; }
-    .pagination { display: inline-flex; border: 1px solid #dee2e6; border-radius: 4px; overflow: hidden; }
-    .page-item { padding: 8px 16px; border-right: 1px solid #dee2e6; text-decoration: none; color: #007bff; background-color: #fff; font-size: 14px; transition: background-color 0.2s; }
-    .page-item:hover { background-color: #adb5bd; color: #0056b3; }
-    .page-item.active { background-color: #0d6efd; color: white; border-color: #0d6efd; }
-    .page-item.disabled { color: #6c757d; pointer-events: none; background-color: #f8f9fa; }
-    .page-item:last-child { border-right: none; }
 
-    /* 검색 폼 스타일 */
-    .search-box { display: flex; gap: 10px; justify-content: flex-start; margin-bottom: 20px; }
-    .search-box select, .search-box input { padding: 8px; border: 1px solid #ccc; border-radius: 4px; }
-    .search-box button { padding: 8px 16px; background-color: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; }
-    .search-box button:hover { background-color: #0056b3; }
-  </style>
-</head>
-<body>
+<c:set var="pageTitle" value="주문 내역 관리"/>
+
+<jsp:include page="/WEB-INF/views/layout/header.jsp"/>
+
+<style>
+  table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+  th, td { border: 1px solid #ddd; padding: 12px; text-align: center; vertical-align: middle; }
+  th { background-color: #f8f9fa; }
+  .clickable-row { cursor: pointer; transition: background-color 0.2s; }
+  .clickable-row:hover { background-color: #e9ecef; }
+  .pagination { display: inline-flex; border: 1px solid #dee2e6; border-radius: 4px; overflow: hidden; }
+  .page-item { padding: 8px 16px; border-right: 1px solid #dee2e6; text-decoration: none; color: #007bff; background-color: #fff; font-size: 14px; transition: background-color 0.2s; }
+  .page-item:hover { background-color: #adb5bd; color: #0056b3; }
+  .page-item.active { background-color: #0d6efd; color: white; border-color: #0d6efd; }
+  .page-item.disabled { color: #6c757d; pointer-events: none; background-color: #f8f9fa; }
+  .page-item:last-child { border-right: none; }
+  .search-box { display: flex; gap: 10px; justify-content: flex-start; margin-bottom: 20px; }
+  .search-box select, .search-box input { padding: 8px; border: 1px solid #ccc; border-radius: 4px; }
+  .search-box button { padding: 8px 16px; background-color: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; }
+  .search-box button:hover { background-color: #0056b3; }
+</style>
+
 <div style="max-width: 900px; margin: auto; padding: 20px">
   <h2>📋 전체 주문 관리 (관리자)</h2>
 
@@ -36,7 +35,6 @@
       </select>
       <input type="text" name="keyword" value="${keyword}" placeholder="검색어를 입력하세요">
       <button type="submit">검색</button>
-
       <c:if test="${not empty keyword}">
         <a href="/admin/order/list.do" style="margin-left: 10px; line-height: 35px; color: gray; text-decoration: none;">초기화</a>
       </c:if>
@@ -80,9 +78,9 @@
     </tbody>
   </table>
 
-  <c:set var="query" value="" />
+  <c:set var="query" value=""/>
   <c:if test="${not empty keyword}">
-    <c:set var="query" value="&searchType=${searchType}&keyword=${keyword}" />
+    <c:set var="query" value="&searchType=${searchType}&keyword=${keyword}"/>
   </c:if>
 
   <c:if test="${totalPages > 0}">
@@ -99,9 +97,7 @@
 
         <c:forEach var="i" begin="1" end="${totalPages}">
           <a href="/admin/order/list.do?page=${i}${query}"
-             class="page-item ${i == currentPage ? 'active' : ''}">
-              ${i}
-          </a>
+             class="page-item ${i == currentPage ? 'active' : ''}">${i}</a>
         </c:forEach>
 
         <c:choose>
@@ -116,5 +112,5 @@
     </div>
   </c:if>
 </div>
-</body>
-</html>
+
+<jsp:include page="/WEB-INF/views/layout/footer.jsp"/>

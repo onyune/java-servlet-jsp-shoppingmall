@@ -1,6 +1,9 @@
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 
+<c:set var="pageTitle" value="카테고리 수정"/>
+<jsp:include page="/WEB-INF/views/layout/header.jsp"/>
+
 <div class="container mt-4 mb-5">
   <div class="row justify-content-center">
     <div class="col-lg-6 col-md-8">
@@ -47,3 +50,5 @@
   alert('${errorMessage}');
   </c:if>
 </script>
+<jsp:include page="/WEB-INF/views/layout/footer.jsp"/>
+

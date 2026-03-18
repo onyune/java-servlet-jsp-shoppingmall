@@ -1,24 +1,8 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
-<html>
-<head>
-  <title>주문 상세 내역</title>
-  <style>
-    table { width: 100%; border-collapse: collapse; margin-top: 20px; }
-    th, td { border: 1px solid #ddd; padding: 12px; text-align: center; vertical-align: middle; }
-    th { background-color: #f8f9fa; }
+<c:set var="pageTitle" value="주문 상세 내역"/>
 
-    .pagination { display: inline-flex; border: 1px solid #dee2e6; border-radius: 4px; overflow: hidden; }
-    .page-item { padding: 8px 16px; border-right: 1px solid #dee2e6; text-decoration: none; color: #007bff; background-color: #fff; font-size: 14px; transition: background-color 0.2s; }
-    .page-item:hover { background-color: #adb5bd; color: #0056b3; }
-    .page-item.active { background-color: #0d6efd; color: white; border-color: #0d6efd; }
-    .page-item.disabled { color: #6c757d; pointer-events: none; background-color: #f8f9fa; }
-    .page-item:last-child { border-right: none; }
-
-    .product-img { width: 60px; height: 60px; object-fit: cover; border-radius: 4px; border: 1px solid #ddd; }
-  </style>
-</head>
-<body>
+<jsp:include page="/WEB-INF/views/layout/header.jsp"/>
 <div style="max-width: 800px; margin: auto; padding: 20px">
   <h2>🔍 주문 상세 내역 (주문번호: ${param.order_id})</h2>
 
@@ -83,5 +67,4 @@
     </div>
   </c:if>
 </div>
-</body>
-</html>
+<jsp:include page="/WEB-INF/views/layout/footer.jsp"/>

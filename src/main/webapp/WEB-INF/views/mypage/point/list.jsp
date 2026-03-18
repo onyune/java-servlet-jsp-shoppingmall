@@ -1,13 +1,10 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" session="false" trimDirectiveWhitespaces="true" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
-<!DOCTYPE html>
-<html lang="ko">
-<head>
-  <meta charset="UTF-8">
-  <title>포인트 내역</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
-<body>
+
+<c:set var="pageTitle" value="포인트 내역"/>
+
+<jsp:include page="/WEB-INF/views/layout/header.jsp"/>
+
 <div class="container py-4">
 
   <div class="d-flex justify-content-between align-items-center mb-4">
@@ -94,6 +91,5 @@
   </c:if>
 
 </div>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-</body>
-</html>
+
+<jsp:include page="/WEB-INF/views/layout/footer.jsp"/>

@@ -1,4 +1,13 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" trimDirectiveWhitespaces="true" session="false" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+
+<c:set var="pageTitle" value="로그인"/>
+
+<jsp:include page="/WEB-INF/views/layout/header.jsp"/>
+
+<c:if test="${not empty errorMessage}">
+    <div class="alert alert-danger text-center">${errorMessage}</div>
+</c:if>
 
 <div style="margin: auto; width: 400px;">
     <div class="p-2">
@@ -23,3 +32,5 @@
         </form>
     </div>
 </div>
+
+<jsp:include page="/WEB-INF/views/layout/footer.jsp"/>
