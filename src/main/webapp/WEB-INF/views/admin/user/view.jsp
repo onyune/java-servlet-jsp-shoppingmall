@@ -5,6 +5,7 @@
 <c:set var="pageTitle" value="주문 내역 관리"/>
 
 <jsp:include page="/WEB-INF/views/layout/header.jsp"/>
+<jsp:include page="/WEB-INF/views/layout/admin_header.jsp"/>
 <div class="container py-4" style="max-width: 600px;">
 
   <div class="d-flex align-items-center gap-3 mb-4">
@@ -70,4 +71,5 @@
 
 </div>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<jsp:include page="/WEB-INF/views/layout/admin_footer.jsp"/>
 <jsp:include page="/WEB-INF/views/layout/footer.jsp"/>

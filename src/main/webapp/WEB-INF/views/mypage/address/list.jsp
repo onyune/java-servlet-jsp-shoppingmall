@@ -5,9 +5,11 @@
 
 <jsp:include page="/WEB-INF/views/layout/header.jsp"/>
 
+<div class="container my-5">
+
 <div class="row">
   <div class="col-md-3">
-    <jsp:include page="/WEB-INF/views/mypage/sidebar.jsp">
+    <jsp:include page="/WEB-INF/views/layout/mypage_sidebar.jsp">
       <jsp:param name="menu" value="home"/>
     </jsp:include>
   </div>
@@ -52,6 +54,7 @@
       </c:otherwise>
     </c:choose>
   </div>
+</div>
 </div>
 
 <jsp:include page="/WEB-INF/views/layout/footer.jsp"/>

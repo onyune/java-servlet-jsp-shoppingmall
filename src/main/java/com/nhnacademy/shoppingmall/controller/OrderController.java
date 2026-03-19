@@ -3,6 +3,7 @@ package com.nhnacademy.shoppingmall.controller;
 import com.nhnacademy.shoppingmall.cart.CartItem;
 import com.nhnacademy.shoppingmall.common.page.Page;
 import com.nhnacademy.shoppingmall.order.domain.Order;
+import com.nhnacademy.shoppingmall.order.exception.NotEnoughPointException;
 import com.nhnacademy.shoppingmall.order.exception.OutOfStockException;
 import com.nhnacademy.shoppingmall.order.service.order_detail_service.OrderDetailService;
 import com.nhnacademy.shoppingmall.order.service.order_service.OrderService;
@@ -104,6 +105,9 @@ public class OrderController {
             orderService.placeOrder(userId, cart, usedPoint);
         } catch (OutOfStockException e) {
             model.addAttribute("errorMessage",  e.getMessage());
+            return "shop/cart/cart_list";
+        }catch (NotEnoughPointException e){
+            model.addAttribute("errorMessage", "잔여 포인트가 부족합니다.");
             return "shop/cart/cart_list";
         }
 

@@ -4,6 +4,10 @@
 
 <c:set var="pageTitle" value="카테고리 관리"/>
 <jsp:include page="/WEB-INF/views/layout/header.jsp"/>
+<jsp:include page="/WEB-INF/views/layout/admin_header.jsp"/>
+
+<div class="container my-5">
+
 
 <div class="container-fluid px-4 py-4">
 
@@ -70,5 +74,7 @@
   </c:if>
 
 </div>
+</div>
 
+<jsp:include page="/WEB-INF/views/layout/admin_footer.jsp"/>
 <jsp:include page="/WEB-INF/views/layout/footer.jsp"/>

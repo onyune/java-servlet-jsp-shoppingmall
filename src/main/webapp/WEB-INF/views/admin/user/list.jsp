@@ -4,6 +4,11 @@
 <c:set var="pageTitle" value="관리자"/>
 
 <jsp:include page="/WEB-INF/views/layout/header.jsp"/>
+<jsp:include page="/WEB-INF/views/layout/admin_header.jsp"/>
+
+
+<div class="container my-5">
+
 
 <div class="container-fluid px-4 py-4">
 
@@ -96,5 +101,7 @@
   </nav>
 
 </div>
+</div>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<jsp:include page="/WEB-INF/views/layout/admin_footer.jsp"/>
 <jsp:include page="/WEB-INF/views/layout/footer.jsp"/>

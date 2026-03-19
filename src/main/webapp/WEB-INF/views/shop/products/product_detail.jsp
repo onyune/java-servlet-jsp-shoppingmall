@@ -5,6 +5,8 @@
 
 <jsp:include page="/WEB-INF/views/layout/header.jsp"/>
 
+<div class="container my-5">
+
 <div class="container mt-5 mb-5">
     <div class="row">
         <div class="col-md-6 text-center">
@@ -55,5 +57,7 @@
         alert('🛒 이미 장바구니에 담긴 상품입니다!\n장바구니에서 수량을 변경해 주세요.');
     }
 </script>
+
+</div>
 
 <jsp:include page="/WEB-INF/views/layout/footer.jsp"/>

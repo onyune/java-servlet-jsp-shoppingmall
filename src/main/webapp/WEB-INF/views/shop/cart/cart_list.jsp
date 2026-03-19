@@ -39,6 +39,7 @@
     </script>
 </c:if>
 
+
 <br>
 <h2>🛒 내 장바구니</h2>
 <a href="/index.do"
@@ -109,5 +110,6 @@
         </form>
     </div>
 </c:if>
+
 
 <jsp:include page="/WEB-INF/views/layout/footer.jsp"/>

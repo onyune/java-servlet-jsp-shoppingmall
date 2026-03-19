@@ -5,6 +5,8 @@
 
 <jsp:include page="/WEB-INF/views/layout/header.jsp"/>
 
+<div class="container my-5">
+
 <div class="row">
   <div class="col-md-3">
     <jsp:include page="/WEB-INF/views/mypage/sidebar.jsp">
@@ -34,4 +36,6 @@
     </form>
   </div>
 </div>
+</div>
+
 <jsp:include page="/WEB-INF/views/layout/footer.jsp"/>
