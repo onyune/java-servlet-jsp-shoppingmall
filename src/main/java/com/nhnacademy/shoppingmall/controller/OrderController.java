@@ -1,5 +1,7 @@
 package com.nhnacademy.shoppingmall.controller;
 
+import com.nhnacademy.shoppingmall.address.domain.Address;
+import com.nhnacademy.shoppingmall.address.service.AddressService;
 import com.nhnacademy.shoppingmall.cart.CartItem;
 import com.nhnacademy.shoppingmall.common.page.Page;
 import com.nhnacademy.shoppingmall.order.domain.Order;
@@ -25,6 +27,7 @@ public class OrderController {
 
     private final OrderDetailService orderDetailService;
     private final OrderService orderService;
+    private final AddressService addressService;
 
     @GetMapping("/order/complete.do")
     public String orderComplete(){
@@ -115,5 +118,24 @@ public class OrderController {
         session.removeAttribute("cart");
         log.info("주문 성공! 장바구니 비워짐 User: {}", loginUser);
         return "redirect:/order/complete.do";
+    }
+
+    @GetMapping("/order/form")
+    public String orderForm(HttpSession session, Model model){
+        User loginUser = (User) session.getAttribute("user");
+
+        List<Address> addresses = addressService.getAddressesByUserId(loginUser.getUserId());
+
+        List<CartItem> cart = (List<CartItem>) session.getAttribute("cart");
+
+        int totalPrice = cart.stream()
+                .mapToInt(item -> item.getProductPrice() * item.getQuantity()).sum();
+
+        model.addAttribute("cart",cart);
+        model.addAttribute("totalPrice", totalPrice);
+        model.addAttribute("userPoint", loginUser.getUserPoint());
+        model.addAttribute("addresses", addresses);
+        model.addAttribute("canOrder", loginUser.getUserPoint() >= totalPrice);
+        return "shop/order/order_form";
     }
 }
