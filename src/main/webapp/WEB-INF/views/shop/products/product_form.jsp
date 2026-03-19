@@ -3,7 +3,10 @@
 
 <c:set var="pageTitle" value="${empty product ? '신규 상품 등록' : '상품 수정'}"/>
 
-<jsp:include page="/WEB-INF/views/layout/admin_header.jsp"/>
+<jsp:include page="/WEB-INF/views/layout/header.jsp"/>
+
+<div class="container my-5">
+
 
 <h2>${empty product ? '신규 상품 등록' : '기존 상품 수정'}</h2>
 
@@ -119,4 +122,5 @@
     });
 </script>
 
-<jsp:include page="/WEB-INF/views/layout/admin_footer.jsp"/>
+
+<jsp:include page="/WEB-INF/views/layout/footer.jsp"/>

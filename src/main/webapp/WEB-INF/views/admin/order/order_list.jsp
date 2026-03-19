@@ -4,6 +4,10 @@
 <c:set var="pageTitle" value="주문 내역 관리"/>
 
 <jsp:include page="/WEB-INF/views/layout/header.jsp"/>
+<jsp:include page="/WEB-INF/views/layout/admin_header.jsp"/>
+
+<div class="container my-5">
+
 
 <style>
   table { width: 100%; border-collapse: collapse; margin-top: 20px; }
@@ -112,5 +116,8 @@
     </div>
   </c:if>
 </div>
+</div>
 
+
+<jsp:include page="/WEB-INF/views/layout/admin_footer.jsp"/>
 <jsp:include page="/WEB-INF/views/layout/footer.jsp"/>

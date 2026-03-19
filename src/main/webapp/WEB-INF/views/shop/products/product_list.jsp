@@ -3,7 +3,12 @@
 
 <c:set var="pageTitle" value="상품 목록"/>
 
+<jsp:include page="/WEB-INF/views/layout/header.jsp"/>
 <jsp:include page="/WEB-INF/views/layout/admin_header.jsp"/>
+
+
+<div class="container my-5">
+
 
 <div class="d-flex justify-content-between align-items-center mb-4">
   <h4 class="fw-bold mb-0">상품 목록</h4>
@@ -81,5 +86,7 @@
     </ul>
   </nav>
 </c:if>
+</div>
 
 <jsp:include page="/WEB-INF/views/layout/admin_footer.jsp"/>
+<jsp:include page="/WEB-INF/views/layout/footer.jsp"/>

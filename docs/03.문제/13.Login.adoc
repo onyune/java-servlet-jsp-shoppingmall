@@ -8,7 +8,7 @@
 
 [source,java]
 ----
-include::{docfile}/../../../src/main/java/com/nhnacademy/shoppingmall/controller/auth/LoginController.java[]
+//include::{docfile}/../../../src/main/java/com/nhnacademy/shoppingmall/controller/auth/LoginController.java[]
 ----
 
 === login_form.jsp
@@ -35,7 +35,7 @@ include::../../src/main/webapp/WEB-INF/views/shop/login/login_form.jsp[]
 
 [source,java]
 ----
-include::../../src/main/java/com/nhnacademy/shoppingmall/controller/auth/LoginPostController.java[]
+//include::../../src/main/java/com/nhnacademy/shoppingmall/controller/auth/LoginPostController.java[]
 ----
 
 == LogoutController
@@ -45,5 +45,5 @@ include::../../src/main/java/com/nhnacademy/shoppingmall/controller/auth/LoginPo
 
 [source,java]
 ----
-include::../../src/main/java/com/nhnacademy/shoppingmall/controller/auth/LogoutController.java[]
+//include::../../src/main/java/com/nhnacademy/shoppingmall/controller/auth/LogoutController.java[]
 ----

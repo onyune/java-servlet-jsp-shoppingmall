@@ -12,6 +12,13 @@
     <span class="text-muted small">전체 <strong>${pointHistories.totalCount}</strong> 건</span>
   </div>
 
+  <div style="margin-bottom: 20px; text-align: right;">
+    <a href="/mypage/index.do"
+       style="display: inline-block; padding: 8px 16px; font-size: 14px; color: #555; background-color: white; border: 1px solid #999; border-radius: 4px; text-decoration: none;"
+       onmouseover="this.style.backgroundColor='#f0f0f0';"
+       onmouseout="this.style.backgroundColor='white';">메인으로 돌아가기</a>
+  </div>
+
   <div class="table-responsive mb-4">
     <table class="table table-bordered table-hover align-middle">
       <thead class="table-light">

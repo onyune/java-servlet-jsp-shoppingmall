@@ -3,6 +3,10 @@
 
 <c:set var="pageTitle" value="카테고리 수정"/>
 <jsp:include page="/WEB-INF/views/layout/header.jsp"/>
+<jsp:include page="/WEB-INF/views/layout/admin_header.jsp"/>
+
+<div class="container my-5">
+
 
 <div class="container mt-4 mb-5">
   <div class="row justify-content-center">
@@ -45,10 +49,13 @@
     </div>
   </div>
 </div>
+</div>
+
 <script>
   <c:if test="${not empty errorMessage}">
   alert('${errorMessage}');
   </c:if>
 </script>
+<jsp:include page="/WEB-INF/views/layout/admin_footer.jsp"/>
 <jsp:include page="/WEB-INF/views/layout/footer.jsp"/>
 

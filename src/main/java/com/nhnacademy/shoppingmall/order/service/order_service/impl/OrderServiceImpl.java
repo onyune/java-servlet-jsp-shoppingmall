@@ -4,6 +4,7 @@ import com.nhnacademy.shoppingmall.cart.CartItem;
 import com.nhnacademy.shoppingmall.common.page.Page;
 import com.nhnacademy.shoppingmall.order.domain.Order;
 import com.nhnacademy.shoppingmall.order.domain.OrderDetail;
+import com.nhnacademy.shoppingmall.order.exception.NotEnoughPointException;
 import com.nhnacademy.shoppingmall.order.exception.OrderIdNotFoundException;
 import com.nhnacademy.shoppingmall.order.exception.OutOfStockException;
 import com.nhnacademy.shoppingmall.order.repository_order.OrderRepository;
@@ -61,7 +62,7 @@ public class OrderServiceImpl implements OrderService {
 
         int userCurrentPoint = userService.getUser(userId).getUserPoint();
         if(userCurrentPoint < usedPoint){
-            throw new RuntimeException("잔여 포인트가 부족합니다.");
+            throw new NotEnoughPointException("잔여 포인트가 부족합니다.");
         }
 
         int rewardAmount = (int) (totalAmount * 0.1);

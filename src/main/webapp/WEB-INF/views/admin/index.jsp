@@ -3,7 +3,11 @@
 
 <c:set var="pageTitle" value="관리자 대시보드"/>
 
+<jsp:include page="/WEB-INF/views/layout/header.jsp"/>
 <jsp:include page="/WEB-INF/views/layout/admin_header.jsp"/>
+
+<div class="container my-5">
+
 
 <div class="d-flex justify-content-between align-items-center mb-4">
   <h4 class="fw-bold mb-0">대시보드</h4>
@@ -76,8 +80,10 @@
     </div>
   </div>
 </div>
+</div>
 
 <jsp:include page="/WEB-INF/views/layout/admin_footer.jsp"/>
+<jsp:include page="/WEB-INF/views/layout/footer.jsp"/>
 ```
 
 ---
